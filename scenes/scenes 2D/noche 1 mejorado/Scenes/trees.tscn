@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ccnt0r5u5x0cr"]
+
+[ext_resource type="Texture2D" uid="uid://bx4r73cbka3lh" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/ModernGym_FreeSample_v1.0/ModernGym_FreeSample_v1.0/sprites/shadow/32px/decor/plant_ficus.png" id="1_bve00"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bka1"]
+size = Vector2(20, 49)
+
+[node name="Trees" type="StaticBody2D" unique_id=236823173]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=619656574]
+texture = ExtResource("1_bve00")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=25745171]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_8bka1")

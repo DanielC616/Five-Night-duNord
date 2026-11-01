@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cqf040lq6cmtu"]
+
+[ext_resource type="Texture2D" uid="uid://ctqr3oollb5cd" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/SuperRetroWorld_InteriorPack_Full/SuperRetroWorld_InteriorPack_Full/rpgmaker/mvmz/tileset_B.png" id="1_2ahk7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdt45"]
+size = Vector2(20, 27)
+
+[node name="Chairs" type="StaticBody2D" unique_id=1064133008]
+scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=699192880]
+texture = ExtResource("1_2ahk7")
+region_enabled = true
+region_rect = Rect2(723.07153, 287.26364, 42.40979, 49.478058)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2030275357]
+position = Vector2(2, 5.5)
+shape = SubResource("RectangleShape2D_cdt45")

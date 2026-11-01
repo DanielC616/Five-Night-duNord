@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dn1qup6ngt8nc"]
+
+[ext_resource type="Texture2D" uid="uid://srx37libbwoj" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/SuperRetroWorld_InteriorPack_Full/SuperRetroWorld_InteriorPack_Full/rpgmaker/mvmz/tileset_C.png" id="1_342vh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4m5pu"]
+size = Vector2(20, 42)
+
+[node name="Plants" type="StaticBody2D" unique_id=1905699364]
+scale = Vector2(0.7, 0.7)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1834589216]
+texture = ExtResource("1_342vh")
+region_enabled = true
+region_rect = Rect2(1.5607758, 654.40326, 47.35562, 66.93536)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1812804727]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_4m5pu")
