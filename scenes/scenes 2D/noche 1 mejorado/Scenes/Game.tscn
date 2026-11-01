@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ni052mx3jm07"]
+
+[ext_resource type="PackedScene" uid="uid://dswpd7g5b4rpg" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/Player.tscn" id="1_00254"]
+[ext_resource type="PackedScene" uid="uid://bgj8aur4irt3q" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/Collectible.tscn" id="2_i3ocl"]
+[ext_resource type="Script" uid="uid://qquxq2kne24y" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/score_manager.gd" id="3_er5pk"]
+[ext_resource type="PackedScene" uid="uid://bty8osynapuvf" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/hud.tscn" id="4_er5pk"]
+
+[node name="Game" type="Node2D" unique_id=1348613788]
+
+[node name="Player" parent="." unique_id=1067602157 instance=ExtResource("1_00254")]
+
+[node name="Collectible" parent="." unique_id=2079569357 instance=ExtResource("2_i3ocl")]
+
+[node name="ScoreManager" type="Node2D" parent="." unique_id=2090644895]
+script = ExtResource("3_er5pk")
+
+[node name="Hud" parent="." unique_id=592384955 instance=ExtResource("4_er5pk")]
+
+[connection signal="body_entered" from="Collectible" to="Collectible" method="_on_body_entered"]

@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://b3rt2508c00y8"]
 
-[ext_resource type="PackedScene" uid="uid://dq45vsb0sqbql" path="res://scenes/scenes 2D/noche 1/player.tscn" id="1_moyox"]
-[ext_resource type="Script" uid="uid://i1sl6k7vtb16" path="res://scenes/scenes 2D/noche 1/game.gd" id="1_uh8nr"]
-[ext_resource type="Texture2D" uid="uid://p5ai0l5rv8pd" path="res://scenes/scenes 2D/noche 1/assets/TilesetLogic.png" id="2_moyox"]
-[ext_resource type="PackedScene" uid="uid://bth8nxfolueo4" path="res://scenes/scenes 2D/noche 1/food.tscn" id="4_xvlto"]
+[ext_resource type="Script" uid="uid://i1sl6k7vtb16" path="res://scenes/scenes 2D/noche 1/game.gd" id="1_n7sk5"]
+[ext_resource type="PackedScene" uid="uid://dq45vsb0sqbql" path="res://scenes/scenes 2D/noche 1/scenes/player.tscn" id="2_08fei"]
+[ext_resource type="Texture2D" uid="uid://p5ai0l5rv8pd" path="res://scenes/scenes 2D/noche 1/assets/TilesetLogic.png" id="3_b64uw"]
+[ext_resource type="PackedScene" uid="uid://bth8nxfolueo4" path="res://scenes/scenes 2D/noche 1/scenes/food.tscn" id="4_cmkiv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uh8nr"]
-texture = ExtResource("2_moyox")
+texture = ExtResource("3_b64uw")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -95,9 +95,9 @@ physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_uh8nr")
 
 [node name="Game" type="Node2D" unique_id=399241731]
-script = ExtResource("1_uh8nr")
+script = ExtResource("1_n7sk5")
 
-[node name="player" parent="." unique_id=1876632931 instance=ExtResource("1_moyox")]
+[node name="player" parent="." unique_id=1876632931 instance=ExtResource("2_08fei")]
 position = Vector2(582, 344)
 
 [node name="Map" type="TileMapLayer" parent="." unique_id=961784186]
@@ -247,4 +247,5 @@ position = Vector2(769, 238)
 [node name="Marker2D47" type="Marker2D" parent="Locations" unique_id=83242161]
 position = Vector2(699, 239)
 
-[node name="food" parent="." unique_id=594277526 instance=ExtResource("4_xvlto")]
+[node name="food" parent="." unique_id=594277526 instance=ExtResource("4_cmkiv")]
+position = Vector2(-143, 29)
