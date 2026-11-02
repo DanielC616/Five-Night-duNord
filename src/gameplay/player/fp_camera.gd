@@ -10,6 +10,6 @@ func _input(event: InputEvent) -> void:
 		#Rotates the player's model
 		get_parent().rotate_y(deg_to_rad(-event.relative.x * sensitivity))
 		#Rotates the player's head
-		rotate_x(deg_to_rad(-event.relative.y*sensitivity))
+		rotate_x(deg_to_rad(-event.relative.y * sensitivity))
 		#limits player's rotation on x (up and down)
 		rotation.x = clamp(rotation.x,deg_to_rad(-90),deg_to_rad(90))
