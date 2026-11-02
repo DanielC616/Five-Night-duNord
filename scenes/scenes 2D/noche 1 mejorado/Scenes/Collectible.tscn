@@ -7,6 +7,8 @@
 size = Vector2(60, 61)
 
 [node name="Collectible" type="Area2D" unique_id=1208668253]
+z_index = 3
+scale = Vector2(0.2, 0.2)
 script = ExtResource("1_essrb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=538308372]
