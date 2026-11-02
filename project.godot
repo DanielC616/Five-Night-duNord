@@ -15,6 +15,11 @@ run/main_scene="uid://c3pcrel7dadiu"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+XRToolsUserSettings="*uid://bqgb8i74tm0t"
+XRToolsRumbleManager="*uid://by853dk86g1qw"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -103,6 +108,7 @@ move_backward={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
 
