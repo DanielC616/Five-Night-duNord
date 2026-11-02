@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bgj8aur4irt3q"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_c2ksp"]
+[ext_resource type="Script" uid="uid://d3ohtuv3c104q" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/collectible.gd" id="1_essrb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_essrb"]
+size = Vector2(60, 61)
+
+[node name="Collectible" type="Area2D" unique_id=1208668253]
+script = ExtResource("1_essrb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=538308372]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_c2ksp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1115189093]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_essrb")

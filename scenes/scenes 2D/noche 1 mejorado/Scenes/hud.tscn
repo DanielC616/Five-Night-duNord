@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bty8osynapuvf"]
+
+[ext_resource type="Script" uid="uid://y2h3v8d7l21c" path="res://hud.gd" id="1_w71m2"]
+
+[node name="Hud" type="Control" unique_id=592384955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=1091916237]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.007
+anchor_bottom = 0.0050000004
+offset_right = 31.936
+offset_bottom = 19.76
+text = "\"Puntos: 0\""
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=526662678]
+script = ExtResource("1_w71m2")

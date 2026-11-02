@@ -1,5 +1,5 @@
 extends Node2D
-var food_scene = preload("res://scenes/scenes 2D/noche 1/food.tscn")
+var food_scene = preload("res://scenes/scenes 2D/noche 1/scenes/food.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
