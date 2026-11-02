@@ -1,9 +1,7 @@
 extends Node
 
 class_name NodoMapa
-var nextA:NodoMapa
-var nextB:NodoMapa
+var next:Array[NodoMapa]
 
-func _init() -> void:
-	nextA = null
-	nextB = null
+func _init(paths:Array[NodoMapa]) -> void:
+	self.next = paths
