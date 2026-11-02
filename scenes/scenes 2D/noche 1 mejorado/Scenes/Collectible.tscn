@@ -2,19 +2,29 @@
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_c2ksp"]
 [ext_resource type="Script" uid="uid://d3ohtuv3c104q" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/collectible.gd" id="1_essrb"]
+[ext_resource type="Texture2D" uid="uid://qgtbcm08oigr" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pixel Platter/Pixel Platter/Burger.png" id="2_6ygfc"]
+[ext_resource type="Texture2D" uid="uid://b23m33jrbj0rk" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pixel Platter/Pixel Platter/French_fries.png" id="3_usufk"]
+[ext_resource type="Texture2D" uid="uid://dmwkca7omg32b" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pixel Platter/Pixel Platter/Hotdog.png" id="4_8teqa"]
+[ext_resource type="Texture2D" uid="uid://bn60084nx7ga0" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pixel Platter/Pixel Platter/IceCream_sandwich.png" id="5_emrt2"]
+[ext_resource type="Texture2D" uid="uid://c4uv2hnqdkb5i" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pixel Platter/Pixel Platter/Pizza.png" id="6_yrjqn"]
+[ext_resource type="Texture2D" uid="uid://ctlg58g3fdy2w" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pixel Platter/Pixel Platter/Soda.png" id="7_uqapl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_essrb"]
 size = Vector2(60, 61)
 
 [node name="Collectible" type="Area2D" unique_id=1208668253]
-z_index = 3
-scale = Vector2(0.2, 0.2)
+z_index = 10
+scale = Vector2(5, 5)
 script = ExtResource("1_essrb")
+textures = Array[Texture2D]([ExtResource("2_6ygfc"), ExtResource("3_usufk"), ExtResource("4_8teqa"), ExtResource("5_emrt2"), ExtResource("6_yrjqn"), ExtResource("7_uqapl")])
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=538308372]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1592675001]
+z_index = 3
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_c2ksp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1115189093]
+z_index = 3
 position = Vector2(0, -0.5)
+scale = Vector2(0.1, 0.1)
 shape = SubResource("RectangleShape2D_essrb")

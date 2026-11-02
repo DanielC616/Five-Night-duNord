@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dswpd7g5b4rpg"]
 
 [ext_resource type="Script" uid="uid://be5jyjctuaeyn" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/player.gd" id="1_jryj4"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_g2luc"]
+[ext_resource type="Texture2D" uid="uid://2s0vavofc43y" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pizza 64.png" id="2_jryj4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jryj4"]
 size = Vector2(119, 121)
@@ -11,7 +11,10 @@ scale = Vector2(0.3, 0.3)
 script = ExtResource("1_jryj4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1863636126]
-texture = ExtResource("2_g2luc")
+position = Vector2(-363.3333, -383.33334)
+scale = Vector2(2.3958333, 2.4479165)
+texture = ExtResource("2_jryj4")
+offset = Vector2(160, 160)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=725774006]
 position = Vector2(-0.5, -0.5)
