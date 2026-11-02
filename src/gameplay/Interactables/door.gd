@@ -74,3 +74,6 @@ func _on_movement_finished() -> void:
 	if impact_audio_player and slam_loop_sound:
 		impact_audio_player.stream = slam_loop_sound
 		impact_audio_player.play()
+		
+func get_isOpen() -> bool:
+	return isOpen

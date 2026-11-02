@@ -2,6 +2,7 @@ extends RayCast3D
 
 
 func _physics_process(delta: float) -> void:
+	force_raycast_update()
 	if is_colliding():
 		var hit = get_collider()
 		if hit.has_method("interact"):
