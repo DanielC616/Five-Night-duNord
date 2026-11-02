@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://vwsvrcad05ek" path="res://assets/World3D/Office_3D/FNAU_Office2_is-there-a-lore-reason-why-my-game-is-taking-a-long-time-to-v0-mdjpj2gs0ffe1.webp" id="2_66407"]
 [ext_resource type="Script" uid="uid://cmmk4sye1560d" path="res://src/gameplay/Interactables/door.gd" id="3_2v0ap"]
 [ext_resource type="PackedScene" uid="uid://c270wmx504krs" path="res://src/gameplay/player/player_3d.tscn" id="3_66407"]
+[ext_resource type="Script" uid="uid://cx58sp0ptfowc" path="res://src/gameplay/Interactables/door_switches.gd" id="3_x2xwr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4cpeg"]
 sky_top_color = Color(0.007254512, 0.03156883, 0.11096395, 1)
@@ -274,6 +275,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_qlv41")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ncu6q"]
+size = Vector3(2, 2, 2)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xe6bb"]
 resource_name = "active_material_index.001"
 cull_mode = 2
@@ -351,6 +355,61 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_jndtq")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oid6f"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="Animation" id="Animation_gv32j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.34585315, -3.1415927, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hc5lb"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.34585315, -3.1415927, 0), Vector3(-2.693043, -3.1415927, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_t0oaa"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666667, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-2.693043, -3.1415927, 0), Vector3(-0.34585315, -3.1415927, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r2veu"]
+_data = {
+&"RESET": SubResource("Animation_gv32j"),
+&"close": SubResource("Animation_hc5lb"),
+&"open": SubResource("Animation_t0oaa")
+}
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wdcf"]
 
@@ -1160,8 +1219,14 @@ transform = Transform3D(-0.35987175, 0, 0, 0, -0.4278132, 0, 0, 0, -0.14019734, 
 mesh = SubResource("ArrayMesh_vyq7l")
 
 [node name="Left_Lever" type="MeshInstance3D" parent="Office/Levers/Left" unique_id=925787439]
-transform = Transform3D(-0.11682241, 0.022106316, -0.015265917, -4.4602502e-10, -0.28012878, -0.025117705, 0.026221044, 0.098490104, -0.06801413, -1.3439276, 2.2673526, 4.211541)
+transform = Transform3D(-0.11682241, 0.022106318, -0.01526592, -4.4602497e-10, -0.28012878, -0.025117705, 0.026221044, 0.09849009, -0.06801414, -1.3439276, 2.2673526, 4.211541)
 mesh = SubResource("ArrayMesh_c7r3h")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Office/Levers/Left/Left_Lever" unique_id=1904167358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.536743e-07, -1, 3.8146973e-06)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Levers/Left/Left_Lever/StaticBody3D" unique_id=314610983]
+shape = SubResource("BoxShape3D_ncu6q")
 
 [node name="Right" type="Node3D" parent="Office/Levers" unique_id=1988123496]
 
@@ -1170,8 +1235,22 @@ transform = Transform3D(0.35987175, 0, 0, 0, -0.4278132, 0, 0, 0, 0.14019734, -1
 mesh = SubResource("ArrayMesh_qmpaf")
 
 [node name="Right_Lever" type="MeshInstance3D" parent="Office/Levers/Right" unique_id=899627331]
-transform = Transform3D(0.119728945, 0, 0, 0, -0.28012878, -0.025117708, 0, -0.10094053, 0.06970632, -1.3308511, 2.2673526, -4.665663)
+transform = Transform3D(0.119728945, 8.8245e-09, -6.09392e-09, 0, -0.28012878, -0.025117708, 1.0467037e-08, -0.10094052, 0.06970633, -1.3308511, 2.2673526, -4.665663)
 mesh = SubResource("ArrayMesh_0br45")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Office/Levers/Right/Right_Lever" unique_id=434070263 node_paths=PackedStringArray("door", "lever", "lever_static_body", "animation")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.536743e-07, -1, 3.8146973e-06)
+script = ExtResource("3_x2xwr")
+door = NodePath("../../../../Doors/Right_Door")
+lever = NodePath("..")
+lever_static_body = NodePath("../../../../Doors/Right_Door/StaticBody3D")
+animation = NodePath("../AnimationPlayer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Levers/Right/Right_Lever/StaticBody3D" unique_id=691119813]
+shape = SubResource("BoxShape3D_oid6f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Office/Levers/Right/Right_Lever" unique_id=2129116232]
+libraries/ = SubResource("AnimationLibrary_r2veu")
 
 [node name="Buttons" type="Node3D" parent="Office" unique_id=181569209]
 
@@ -1269,9 +1348,11 @@ mesh = SubResource("ArrayMesh_18qfq")
 
 [node name="Doors" type="Node3D" parent="Office" unique_id=1751795739]
 
-[node name="Left_Door" type="MeshInstance3D" parent="Office/Doors" unique_id=1015687852]
+[node name="Left_Door" type="MeshInstance3D" parent="Office/Doors" unique_id=1015687852 node_paths=PackedStringArray("door")]
 transform = Transform3D(1.4543759, 0, 0, 0, 2.2642117, 0, 0, 0, 0.21988402, -3.3478694, 2.3230782, 4.500823)
 mesh = SubResource("ArrayMesh_vx7y7")
+script = ExtResource("3_2v0ap")
+door = NodePath(".")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Office/Doors/Left_Door" unique_id=1779362856]
 
