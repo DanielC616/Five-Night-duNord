@@ -15,11 +15,6 @@ run/main_scene="uid://b3rt2508c00y8"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
-[autoload]
-
-XRToolsUserSettings="*uid://bqgb8i74tm0t"
-XRToolsRumbleManager="*uid://by853dk86g1qw"
-
 [display]
 
 window/stretch/mode="canvas_items"
