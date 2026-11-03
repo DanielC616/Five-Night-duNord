@@ -15,8 +15,7 @@ signal door_state_changed(isOpen:bool)
 @export var open_loop_sound:AudioStream
 @export var close_loop_sound:AudioStream
 @export var slam_loop_sound:AudioStream
-#the vertical offset is how high to push the door up
-var open_door_vertical_offset:float = 6.0
+
 var current_tween:Tween
 var isOpen:bool
 
@@ -75,3 +74,6 @@ func _on_movement_finished() -> void:
 	if impact_audio_player and slam_loop_sound:
 		impact_audio_player.stream = slam_loop_sound
 		impact_audio_player.play()
+		
+func get_isOpen() -> bool:
+	return isOpen
