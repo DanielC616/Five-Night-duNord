@@ -5734,7 +5734,7 @@ tile_set = SubResource("TileSet_ekic6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1071038015]
 z_index = 1
-position = Vector2(280, 580)
+position = Vector2(302.00003, 561)
 scale = Vector2(19.808594, 13.720215)
 texture = ExtResource("5_1awyt")
 
