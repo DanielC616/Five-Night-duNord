@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://r3kl547nf0yr"]
+
+[ext_resource type="Script" uid="uid://c5y4wpr7enjhd" path="res://debuff.gd" id="1_xtu10"]
+
+[node name="DebuffManager" type="Node" unique_id=332732195]
+
+[node name="Debuff" type="Node" parent="." unique_id=1994736969]
+script = ExtResource("1_xtu10")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctqr3oollb5cd"
-path="res://.godot/imported/tileset_B.png-e7063990caf343a863a94d1e5862505e.ctex"
+uid="uid://c6w6g6nkvu8tk"
+path="res://.godot/imported/table2.png-0158ec584e1fa0856dea40bdf67cf36f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 1 mejorado/Assets/SuperRetroWorld_InteriorPack_Full/SuperRetroWorld_InteriorPack_Full/rpgmaker/mvmz/tileset_B.png"
-dest_files=["res://.godot/imported/tileset_B.png-e7063990caf343a863a94d1e5862505e.ctex"]
+source_file="res://scenes/scenes 2D/noche 2/assets/Sprites/table2.png"
+dest_files=["res://.godot/imported/table2.png-0158ec584e1fa0856dea40bdf67cf36f.ctex"]
 
 [params]
 

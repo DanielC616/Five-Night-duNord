@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://srx37libbwoj"
-path="res://.godot/imported/tileset_C.png-a6cc66cc6f4546798ac8486a9437f8bc.ctex"
+uid="uid://dbxfp3c0phrd"
+path="res://.godot/imported/Pizza2.png-2b125a9aa3b884562ff75801b6b50490.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 1 mejorado/Assets/SuperRetroWorld_InteriorPack_Full/SuperRetroWorld_InteriorPack_Full/rpgmaker/mvmz/tileset_C.png"
-dest_files=["res://.godot/imported/tileset_C.png-a6cc66cc6f4546798ac8486a9437f8bc.ctex"]
+source_file="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pizza Front Animation/Pizza2.png"
+dest_files=["res://.godot/imported/Pizza2.png-2b125a9aa3b884562ff75801b6b50490.ctex"]
 
 [params]
 
