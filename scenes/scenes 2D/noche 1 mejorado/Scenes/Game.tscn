@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" uid="uid://c5xo8euuk84yn" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/furnaces.tscn" id="16_vsyl7"]
 [ext_resource type="PackedScene" uid="uid://bx85d6p0tl138" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/tables.tscn" id="17_cef21"]
 [ext_resource type="PackedScene" uid="uid://cqf040lq6cmtu" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/chairs.tscn" id="18_uq85h"]
+[ext_resource type="PackedScene" uid="uid://p7bhkx7qn8mm" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/countdown_timer.tscn" id="21_yr0wf"]
+[ext_resource type="Script" uid="uid://d0t58nwsst63d" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/debuff.gd" id="22_33g57"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mpb2c"]
 texture = ExtResource("5_7qs7c")
@@ -4005,5 +4007,10 @@ position = Vector2(918, 714)
 scale = Vector2(-0.6, 0.6)
 
 [node name="Hud" parent="." unique_id=592384955 instance=ExtResource("4_er5pk")]
+
+[node name="CountdownTimer" parent="." unique_id=1953039281 instance=ExtResource("21_yr0wf")]
+
+[node name="Debuff" type="Node" parent="." unique_id=1300680801]
+script = ExtResource("22_33g57")
 
 [connection signal="body_entered" from="Collectible" to="Collectible" method="_on_body_entered"]
