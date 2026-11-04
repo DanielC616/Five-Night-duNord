@@ -13,8 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://bni1160oblvrp" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/SideWall.png" id="9_vd5rv"]
 [ext_resource type="Texture2D" uid="uid://cn4koiwiyfkfk" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/ModernGym_FreeSample_v1.0/ModernGym_FreeSample_v1.0/sprites/noshadow/32px/decor/plant_ficus.png" id="10_djid8"]
 [ext_resource type="PackedScene" uid="uid://ccnt0r5u5x0cr" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/trees.tscn" id="11_fspm1"]
-[ext_resource type="Texture2D" uid="uid://ctqr3oollb5cd" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/SuperRetroWorld_InteriorPack_Full/SuperRetroWorld_InteriorPack_Full/rpgmaker/mvmz/tileset_B.png" id="11_mpb2c"]
-[ext_resource type="Texture2D" uid="uid://srx37libbwoj" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/SuperRetroWorld_InteriorPack_Full/SuperRetroWorld_InteriorPack_Full/rpgmaker/mvmz/tileset_C.png" id="12_mpb2c"]
+[ext_resource type="Texture2D" uid="uid://ctqr3oollb5cd" path="res://scenes/scenes 2D/noche 2/assets/mvmz/tileset_B.png" id="11_mpb2c"]
+[ext_resource type="Texture2D" uid="uid://srx37libbwoj" path="res://scenes/scenes 2D/noche 2/assets/mvmz/tileset_C.png" id="12_mpb2c"]
 [ext_resource type="PackedScene" uid="uid://coxpiwa0nrnua" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/sofa.tscn" id="14_vjoxf"]
 [ext_resource type="PackedScene" uid="uid://dn1qup6ngt8nc" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/plants.tscn" id="15_db83i"]
 [ext_resource type="PackedScene" uid="uid://c5xo8euuk84yn" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/furnaces.tscn" id="16_vsyl7"]
@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://cqf040lq6cmtu" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/chairs.tscn" id="18_uq85h"]
 [ext_resource type="PackedScene" uid="uid://p7bhkx7qn8mm" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/countdown_timer.tscn" id="21_yr0wf"]
 [ext_resource type="Script" uid="uid://d0t58nwsst63d" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/debuff.gd" id="22_33g57"]
+[ext_resource type="PackedScene" uid="uid://bqd6dxibm5xmn" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/debuff_overlay.tscn" id="23_e3jta"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mpb2c"]
 texture = ExtResource("5_7qs7c")
@@ -4012,5 +4013,7 @@ scale = Vector2(-0.6, 0.6)
 
 [node name="Debuff" type="Node" parent="." unique_id=1300680801]
 script = ExtResource("22_33g57")
+
+[node name="DebuffOverlay" parent="." unique_id=766832543 instance=ExtResource("23_e3jta")]
 
 [connection signal="body_entered" from="Collectible" to="Collectible" method="_on_body_entered"]

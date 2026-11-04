@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b2mrn0e4jsir5"]
+
+[node name="Background" type="CanvasLayer" unique_id=158971869]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1267719850]
+offset_left = 658.0
+offset_top = -2.0
+offset_right = 698.0
+offset_bottom = 39.191154
+scale = Vector2(9.665607, 16.144243)
+color = Color(0, 0, 0, 0.1882353)

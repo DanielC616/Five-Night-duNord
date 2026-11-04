@@ -16,18 +16,18 @@ func show_effect(effect_name: String) -> void:
 	$EffectLabel.text = effect_name
 	$EffectLabel.visible = true
 	
-	$Comments.text = COMMENTS.pick_random()
+	#$Comments.text = COMMENTS.pick_random()
 	$EffectLabel.visible = true
 	
-	$MessageBox.play("MessageAppear")
-	await $MessageBox.animation_finished 
-	$MessageBox.frame = 14
+	#$MessageBox.play("MessageAppear")
+	#await $MessageBox.animation_finished 
+	#$MessageBox.frame = 14
 	await get_tree().create_timer(2.0, false).timeout
 	$EffectLabel.visible = false
 	
 func hide_effect() -> void:
 	$Tint.visible = false
 	$EffectLabel.visible = false
-	$MessageBox.play("MessageDisappear")
-	$MessageBox.visible = false
-	$Comments.visible = false
+	#$MessageBox.play("MessageDisappear")
+	#$MessageBox.visible = false
+	#$Comments.visible = false
