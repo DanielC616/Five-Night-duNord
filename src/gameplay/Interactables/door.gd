@@ -1,5 +1,5 @@
 class_name Door
-extends MeshInstance3D
+extends Node3D
 
 signal door_state_changed(isOpen:bool)
 
