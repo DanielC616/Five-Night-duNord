@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dnqvg5fiwxttx" path="res://scenes/scenes 2D/noche 2/assets/mvmz/tileset_D.png" id="3_1awyt"]
 [ext_resource type="PackedScene" uid="uid://b2mrn0e4jsir5" path="res://scenes/scenes 2D/noche 2/scenes/background.tscn" id="4_vmvov"]
 [ext_resource type="Texture2D" uid="uid://c6w6g6nkvu8tk" path="res://scenes/scenes 2D/noche 2/assets/Sprites/table2.png" id="5_1awyt"]
-[ext_resource type="Texture2D" uid="uid://b8trdu23xwi0g" path="res://scenes/scenes 2D/noche 2/assets/Sprites/CR BOT (1).png" id="6_cd0lw"]
+[ext_resource type="PackedScene" uid="uid://dbw3yjvwp5guk" path="res://scenes/scenes 2D/noche 2/scenes/player.tscn" id="6_cd0lw"]
+[ext_resource type="PackedScene" uid="uid://bdgvx7cweuoq" path="res://scenes/scenes 2D/noche 2/scenes/book.tscn" id="7_0ceda"]
+[ext_resource type="PackedScene" uid="uid://c1xcc551x4lhs" path="res://scenes/scenes 2D/noche 2/scenes/boombox.tscn" id="8_cg2le"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cd0lw"]
 texture = ExtResource("1_20jol")
@@ -5722,6 +5724,14 @@ sources/0 = SubResource("TileSetAtlasSource_cd0lw")
 sources/1 = SubResource("TileSetAtlasSource_0ceda")
 sources/2 = SubResource("TileSetAtlasSource_cg2le")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cg2le"]
+blend_mode = 1
+light_mode = 1
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
 [node name="Game" type="Node2D" unique_id=325339209]
 
 [node name="Map" type="Node2D" parent="." unique_id=1888421836]
@@ -5738,7 +5748,16 @@ position = Vector2(302.00003, 561)
 scale = Vector2(19.808594, 13.720215)
 texture = ExtResource("5_1awyt")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1889561236]
-position = Vector2(273, 384.00006)
-scale = Vector2(4.304688, 4.164063)
-texture = ExtResource("6_cd0lw")
+[node name="Player" parent="." unique_id=115254019 instance=ExtResource("6_cd0lw")]
+position = Vector2(325, 438)
+scale = Vector2(2, 2)
+
+[node name="Book" parent="." unique_id=29403136 instance=ExtResource("7_0ceda")]
+position = Vector2(318.00003, 551)
+scale = Vector2(3.1883063, 2.2914305)
+
+[node name="Boombox" parent="." unique_id=1541587946 instance=ExtResource("8_cg2le")]
+z_index = 3
+material = SubResource("CanvasItemMaterial_cg2le")
+position = Vector2(483, 522)
+scale = Vector2(3, 2.5688353)
