@@ -1,6 +1,6 @@
 class_name camera_button
 
-extends InteractableObject
+extends Node3D
 
 func interact():
 	pass

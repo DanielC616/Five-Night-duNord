@@ -1,6 +1,7 @@
 class_name Switch
 
-extends StaticBody3D
+extends InteractableNode
+
 @export_group("Connections")
 @export var door:Door
 @export var animation:AnimationPlayer

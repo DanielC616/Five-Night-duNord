@@ -28,6 +28,6 @@ script = ExtResource("2_i2ubx")
 [node name="RayCast3D" type="RayCast3D" parent="head" unique_id=1742834112]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 target_position = Vector3(0, -5, 0)
+collision_mask = 8
 collide_with_areas = true
-collide_with_bodies = false
 script = ExtResource("3_v7w0p")

@@ -104,7 +104,12 @@ RightRhythmInput={
 [layer_names]
 
 2d_physics/layer_1="Terrain"
+3d_physics/layer_1="floor"
 2d_physics/layer_2="Player"
+3d_physics/layer_2="walls"
+3d_physics/layer_3="player"
+3d_physics/layer_4="interactables"
+3d_physics/layer_5="other_entities"
 
 [physics]
 

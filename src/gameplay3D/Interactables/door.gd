@@ -6,8 +6,8 @@ enum Side {LEFT,RIGHT}
 @export var door_side:Door.Side = Side.RIGHT
 
 @export_group("Transitions")
-@export var door:MeshInstance3D
-@export var open_pos:Vector3 = Vector3(0,6,0)
+@export var door_mesh:MeshInstance3D
+@export var open_pos:Vector3 = Vector3(0,4,0)
 @export var closed_pos:Vector3 = Vector3.ZERO
 @export var door_speed:float
 
@@ -38,13 +38,13 @@ var is_open:bool:
 func _ready() -> void:
 	if owner and "event_bus" in owner:
 		bus = owner.event_bus
-	door.position = open_pos
+	door_mesh.position = open_pos
 	is_open = true
 
 func toggle_door() -> void:
 	
 	#security verification for valid mesh
-	if not is_instance_valid(door):
+	if not is_instance_valid(door_mesh):
 		return
 	#inverts boolean
 	is_open = !is_open
@@ -63,11 +63,11 @@ func toggle_door() -> void:
 	#ahora a lo serio, set trans crea una curva cubica
 	#esta curva es aplicada con el set_ease que hace que empiece lento y termine rapido
 	#esto es basicamente decorando la mini animación de la puerta cerrando
-	current_tween = door.create_tween()
+	current_tween = door_mesh.create_tween()
 	current_tween.set_trans(Tween.TRANS_CUBIC)
 	current_tween.set_ease(Tween.EASE_IN)
 	
-	current_tween.tween_property(door,"position",target_pos,door_speed)
+	current_tween.tween_property(door_mesh,"position",target_pos,door_speed)
 	#le hace delay, llama on_movement_finished apenas acabe la animacion de abrir/cerrar
 	current_tween.tween_callback(_on_movement_finished)
 
