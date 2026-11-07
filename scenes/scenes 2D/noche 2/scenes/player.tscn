@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dbw3yjvwp5guk"]
+
+[ext_resource type="Script" uid="uid://0ctviyytug8s" path="res://player.gd" id="1_ui5m4"]
+[ext_resource type="Texture2D" uid="uid://b8trdu23xwi0g" path="res://scenes/scenes 2D/noche 2/assets/Sprites/CR BOT (1).png" id="2_ou82o"]
+
+[node name="Player" type="Node2D" unique_id=115254019]
+position = Vector2(401, 217)
+script = ExtResource("1_ui5m4")
+
+[node name="CRBOT" type="Sprite2D" parent="." unique_id=1857924310]
+position = Vector2(0, -24)
+scale = Vector2(1.9765625, 2.015625)
+texture = ExtResource("2_ou82o")

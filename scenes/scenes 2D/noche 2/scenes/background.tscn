@@ -9,3 +9,11 @@ offset_right = 698.0
 offset_bottom = 39.191154
 scale = Vector2(9.665607, 16.144243)
 color = Color(0, 0, 0, 0.1882353)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1602730336]
+offset_left = 658.0
+offset_top = 525.00006
+offset_right = 698.20764
+offset_bottom = 565.00006
+scale = Vector2(9.63194, 2.1444588)
+color = Color(0.32941177, 1, 1, 0.22352941)
