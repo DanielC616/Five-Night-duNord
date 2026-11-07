@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cy5vu2cneajaq" path="res://src/levels3D/fnau_3d_level.gd" id="1_dwe22"]
 [ext_resource type="Texture2D" uid="uid://vwsvrcad05ek" path="res://assets/World3D/Office_3D/FNAU_Office2_is-there-a-lore-reason-why-my-game-is-taking-a-long-time-to-v0-mdjpj2gs0ffe1.webp" id="2_37a8p"]
-[ext_resource type="Script" uid="uid://cx58sp0ptfowc" path="res://src/gameplay/Interactables/door_switches.gd" id="3_mob33"]
-[ext_resource type="Script" uid="uid://cmmk4sye1560d" path="res://src/gameplay/Interactables/door.gd" id="4_kslrv"]
+[ext_resource type="Script" uid="uid://cx58sp0ptfowc" path="res://src/gameplay3D/Interactables/door_switches.gd" id="3_mob33"]
+[ext_resource type="Script" uid="uid://cmmk4sye1560d" path="res://src/gameplay3D/Interactables/door.gd" id="4_kslrv"]
 [ext_resource type="Texture2D" uid="uid://dguxmvpqs2353" path="res://assets/World3D/Office_3D/FNAU_Office2_mapa FNAU.png" id="5_4ecr4"]
-[ext_resource type="Script" uid="uid://d11fb3xmt7ybh" path="res://src/gameplay/Interactables/cam_button.gd" id="6_viqry"]
-[ext_resource type="PackedScene" uid="uid://c270wmx504krs" path="res://src/gameplay/player/player_3d.tscn" id="7_i8yvm"]
-[ext_resource type="Script" uid="uid://ndok2jn1ktbi" path="res://src/gameplay/Interactables/camera_screen.gd" id="8_ft0hr"]
+[ext_resource type="Script" uid="uid://d11fb3xmt7ybh" path="res://src/gameplay3D/Interactables/cam_button.gd" id="6_viqry"]
+[ext_resource type="PackedScene" uid="uid://c270wmx504krs" path="res://src/gameplay3D/player/player_3d.tscn" id="7_i8yvm"]
+[ext_resource type="Script" uid="uid://ndok2jn1ktbi" path="res://src/gameplay3D/Interactables/camera_screen.gd" id="8_ft0hr"]
 [ext_resource type="PackedScene" uid="uid://u23y6rjh50yk" path="res://assets/characters3D/animatronics/lowpoly_robots/scene.gltf" id="9_i77n8"]
-[ext_resource type="Script" uid="uid://bke5crvbrw3n3" path="res://src/gameplay/office_message_bus.gd" id="10_7h6wj"]
+[ext_resource type="Script" uid="uid://bke5crvbrw3n3" path="res://src/gameplay3D/office_message_bus.gd" id="10_7h6wj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4cpeg"]
 sky_top_color = Color(0.007254512, 0.03156883, 0.11096395, 1)

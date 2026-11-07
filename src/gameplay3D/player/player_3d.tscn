@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c270wmx504krs"]
 
-[ext_resource type="Script" uid="uid://ba10mo8dialdp" path="res://src/gameplay/player/player_3d.gd" id="1_dow44"]
-[ext_resource type="Script" uid="uid://bbf5e0kea2208" path="res://src/gameplay/player/fp_camera.gd" id="2_i2ubx"]
-[ext_resource type="Script" uid="uid://c78prhorxgrd3" path="res://src/gameplay/player/player_interact.gd" id="3_v7w0p"]
+[ext_resource type="Script" uid="uid://ba10mo8dialdp" path="res://src/gameplay3D/player/player_3d.gd" id="1_dow44"]
+[ext_resource type="Script" uid="uid://bbf5e0kea2208" path="res://src/gameplay3D/player/fp_camera.gd" id="2_i2ubx"]
+[ext_resource type="Script" uid="uid://c78prhorxgrd3" path="res://src/gameplay3D/player/player_interact.gd" id="3_v7w0p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jlijp"]
 height = 1.8
