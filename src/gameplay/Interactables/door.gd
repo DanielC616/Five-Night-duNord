@@ -1,7 +1,9 @@
 class_name Door
 extends Node3D
 
-signal door_state_changed(isOpen:bool)
+enum Side {LEFT,RIGHT}
+
+@export var door_side:Door.Side = Side.RIGHT
 
 @export_group("Transitions")
 @export var door:MeshInstance3D
@@ -16,17 +18,28 @@ signal door_state_changed(isOpen:bool)
 @export var close_loop_sound:AudioStream
 @export var slam_loop_sound:AudioStream
 
+
+
 var current_tween:Tween
-var isOpen:bool
+var bus:Node
+
+var _is_open:bool
+
+var is_open:bool:
+	get:
+		return _is_open
+	set(value):
+		if _is_open != value:
+			_is_open = value
+			_sync_with_bus()
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if owner and "event_bus" in owner:
+		bus = owner.event_bus
 	door.position = open_pos
-	isOpen = true
-	door_state_changed.emit(isOpen)
-	
-	
+	is_open = true
 
 func toggle_door() -> void:
 	
@@ -34,9 +47,7 @@ func toggle_door() -> void:
 	if not is_instance_valid(door):
 		return
 	#inverts boolean
-	isOpen = !isOpen
-	
-	door_state_changed.emit(isOpen)
+	is_open = !is_open
 	
 	#checks if its created and running, and stops it if so
 	if current_tween and current_tween.is_running():
@@ -46,7 +57,7 @@ func toggle_door() -> void:
 		
 	_play_movement_sound()
 	
-	var target_pos:Vector3 = open_pos if isOpen else closed_pos
+	var target_pos:Vector3 = open_pos if _is_open else closed_pos
 	
 	#set trans pone la trans que se come migue
 	#ahora a lo serio, set trans crea una curva cubica
@@ -63,7 +74,7 @@ func toggle_door() -> void:
 func _play_movement_sound() -> void:
 	if not movement_audio_player:
 		return
-	movement_audio_player.stream = open_loop_sound if isOpen else close_loop_sound
+	movement_audio_player.stream = open_loop_sound if _is_open else close_loop_sound
 	movement_audio_player.play()
 	
 	
@@ -75,5 +86,10 @@ func _on_movement_finished() -> void:
 		impact_audio_player.stream = slam_loop_sound
 		impact_audio_player.play()
 		
-func get_isOpen() -> bool:
-	return isOpen
+func _sync_with_bus() -> void:
+	if not bus:
+		return
+	if door_side == Side.LEFT:
+		bus.is_left_door_open = _is_open
+	elif door_side == Side.RIGHT:
+		bus.is_right_door_open = _is_open
