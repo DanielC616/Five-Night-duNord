@@ -3,12 +3,18 @@
 [ext_resource type="Script" uid="uid://ba10mo8dialdp" path="res://src/gameplay3D/player/player_3d.gd" id="1_dow44"]
 [ext_resource type="Script" uid="uid://bbf5e0kea2208" path="res://src/gameplay3D/player/fp_camera.gd" id="2_i2ubx"]
 [ext_resource type="Script" uid="uid://c78prhorxgrd3" path="res://src/gameplay3D/player/player_interact.gd" id="3_v7w0p"]
+[ext_resource type="Shader" uid="uid://dsh4flk3vi521" path="res://assets/materials_3D/attempt3.gdshader" id="4_b7kje"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jlijp"]
 height = 1.8
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jlijp"]
 height = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jlijp"]
+shader = ExtResource("4_b7kje")
+shader_parameter/target_resolution = Vector2(320, 180)
+shader_parameter/color_depth = 16.0
 
 [node name="player_3D" type="CharacterBody3D" unique_id=1968174067]
 script = ExtResource("1_dow44")
@@ -31,3 +37,23 @@ target_position = Vector3(0, -5, 0)
 collision_mask = 8
 collide_with_areas = true
 script = ExtResource("3_v7w0p")
+
+[node name="FlashLight" type="SpotLight3D" parent="head" unique_id=1987229333]
+light_color = Color(0.7899043, 0.6977078, 0.5543006, 1)
+light_energy = 4.0
+light_volumetric_fog_energy = 0.1
+spot_range = 10.0
+spot_attenuation = 2.0
+spot_angle = 30.0
+spot_angle_attenuation = 3.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=457025436]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1633465381]
+material = SubResource("ShaderMaterial_jlijp")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
