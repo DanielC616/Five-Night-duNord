@@ -15,6 +15,10 @@ run/main_scene="uid://c3pcrel7dadiu"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+CommonInputManager="*uid://4lwe01yw2vr4"
+
 [display]
 
 window/size/borderless=true
