@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ba10mo8dialdp" path="res://src/gameplay3D/player/player_3d.gd" id="1_dow44"]
 [ext_resource type="Script" uid="uid://bbf5e0kea2208" path="res://src/gameplay3D/player/fp_camera.gd" id="2_i2ubx"]
 [ext_resource type="Script" uid="uid://c78prhorxgrd3" path="res://src/gameplay3D/player/player_interact.gd" id="3_v7w0p"]
+[ext_resource type="PackedScene" uid="uid://bgq18p6plhpg3" path="res://src/gameplay3D/player/flash_light_controller.tscn" id="4_3uc31"]
 [ext_resource type="Shader" uid="uid://dsh4flk3vi521" path="res://assets/materials_3D/attempt3.gdshader" id="4_b7kje"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jlijp"]
@@ -46,6 +47,9 @@ spot_range = 10.0
 spot_attenuation = 2.0
 spot_angle = 30.0
 spot_angle_attenuation = 3.0
+
+[node name="FlashLightController" parent="head" unique_id=268094023 instance=ExtResource("4_3uc31")]
+unique_name_in_owner = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=457025436]
 visible = false

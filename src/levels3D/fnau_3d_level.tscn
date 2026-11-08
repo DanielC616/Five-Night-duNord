@@ -941,7 +941,7 @@ data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1,
 [sub_resource type="ViewportTexture" id="ViewportTexture_jlijp"]
 viewport_path = NodePath("SubViewport1")
 
-[node name="FNAU_3D_Level" type="Node3D" unique_id=1276114765]
+[node name="FNAU_3D_Level" type="Node3D" unique_id=1276114765 groups=["world"]]
 script = ExtResource("1_dwe22")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=340809121]
@@ -1173,6 +1173,9 @@ mesh = SubResource("ArrayMesh_55hfa")
 [node name="player_3D" parent="." unique_id=1968174067 instance=ExtResource("7_i8yvm")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.3948666, 1.8194404, 0)
 
+[node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="3" unique_id=268094023 node_paths=PackedStringArray("event_bus")]
+event_bus = NodePath("../../../Office_Message_Bus")
+
 [node name="SubViewport1" type="SubViewport" parent="." unique_id=1649124874]
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -1198,3 +1201,5 @@ script = ExtResource("10_7h6wj")
 
 [node name="Temporary_Gameplay_Holder" type="Node3D" parent="." unique_id=2002594916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2624118)
+
+[editable path="player_3D"]

@@ -1,9 +1,15 @@
 extends CharacterBody3D
 
+@onready var flash_light_controller: Node3D = %FlashLightController
+
+
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
+
+func _ready() -> void:
+	pass
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -32,8 +38,5 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
 	if Input.is_action_just_pressed("FlashLight_Button"):
-		if $head/FlashLight.visible == true:
-			$head/FlashLight.visible = false
-		else:
-			$head/FlashLight.visible = true
+		flash_light_controller.toggle_flashlight()
 			
