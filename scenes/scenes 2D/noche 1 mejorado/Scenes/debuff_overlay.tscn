@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bqd6dxibm5xmn"]
 
-[ext_resource type="Script" uid="uid://b0ns3mvk23unc" path="res://debuff_overlay.gd" id="1_rx3od"]
+[ext_resource type="Script" uid="uid://b0ns3mvk23unc" path="res://scenes/scenes 2D/noche 1 mejorado/debuff_overlay.gd" id="1_rx3od"]
 [ext_resource type="Texture2D" uid="uid://d1vt18osoqh1j" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Message/Message.png" id="2_ao0ar"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_upjoi"]

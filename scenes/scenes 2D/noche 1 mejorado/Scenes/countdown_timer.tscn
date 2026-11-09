@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://p7bhkx7qn8mm"]
 
-[ext_resource type="Script" uid="uid://n1rc6lyvko44" path="res://countdown_timer.gd" id="1_bxqii"]
+[ext_resource type="Script" uid="uid://n1rc6lyvko44" path="res://scenes/scenes 2D/noche 1 mejorado/countdown_timer.gd" id="1_bxqii"]
 
 [node name="CountdownTimer" type="CanvasLayer" unique_id=1953039281]
 script = ExtResource("1_bxqii")

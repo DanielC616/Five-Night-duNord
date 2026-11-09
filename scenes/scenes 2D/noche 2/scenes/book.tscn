@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bdgvx7cweuoq"]
 
-[ext_resource type="Script" uid="uid://bwglsk4bmit88" path="res://book.gd" id="1_nyjtq"]
+[ext_resource type="Script" uid="uid://bwglsk4bmit88" path="res://scenes/scenes 2D/noche 2/book.gd" id="1_nyjtq"]
 [ext_resource type="Texture2D" uid="uid://dcgkgjn5vdtvr" path="res://scenes/scenes 2D/noche 2/assets/Sprites/Book.png" id="2_nr55v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3pt6w"]

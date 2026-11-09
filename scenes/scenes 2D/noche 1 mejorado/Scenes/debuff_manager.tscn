@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://r3kl547nf0yr"]
 
-[ext_resource type="Script" uid="uid://c5y4wpr7enjhd" path="res://debuff.gd" id="1_xtu10"]
+[ext_resource type="Script" uid="uid://c5y4wpr7enjhd" path="res://scenes/scenes 2D/noche 1 mejorado/debuff.gd" id="1_xtu10"]
 
 [node name="DebuffManager" type="Node" unique_id=332732195]
 

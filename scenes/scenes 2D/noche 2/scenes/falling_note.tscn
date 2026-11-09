@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3pv2j1bbwog8"]
 
-[ext_resource type="Script" uid="uid://cj2j75fq7oe1c" path="res://falling_note.gd" id="1_ctogr"]
+[ext_resource type="Script" uid="uid://cj2j75fq7oe1c" path="res://scenes/scenes 2D/noche 2/falling_note.gd" id="1_ctogr"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ibp0"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
@@ -16,7 +16,7 @@ one_shot = true
 autostart = true
 
 [node name="DestroyTimer" type="Timer" parent="." unique_id=1372705993]
-wait_time = 5.0
+wait_time = 10.0
 one_shot = true
 autostart = true
 
