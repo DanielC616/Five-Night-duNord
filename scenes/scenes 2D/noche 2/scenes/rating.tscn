@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b8q3qr4sjvo7i"]
+
+[ext_resource type="Script" uid="uid://gb1kgbitsvci" path="res://scenes/scenes 2D/noche 2/rating_label.gd" id="1_dnlbs"]
+
+[node name="Rating" type="Control" unique_id=1354608218]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RatingLabel" type="Label" parent="." unique_id=1460450017]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 32
+script = ExtResource("1_dnlbs")
+
+[node name="Timer" type="Timer" parent="." unique_id=322795657]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="RatingLabel" method="_on_timer_timeout"]

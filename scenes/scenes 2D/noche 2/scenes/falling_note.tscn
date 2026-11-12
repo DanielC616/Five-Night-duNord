@@ -5,6 +5,9 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ibp0"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga66r"]
+size = Vector2(117.99999, 111.66666)
+
 [node name="FallingNote" type="Sprite2D" unique_id=954190425]
 scale = Vector2(1.5, 0.6)
 texture = SubResource("CompressedTexture2D_5ibp0")
@@ -19,5 +22,13 @@ autostart = true
 wait_time = 10.0
 one_shot = true
 autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=700699663]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2078303848]
+position = Vector2(-0.99999756, -2.5)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_ga66r")
 
 [connection signal="timeout" from="DestroyTimer" to="." method="_on_destroy_timer_timeout"]
