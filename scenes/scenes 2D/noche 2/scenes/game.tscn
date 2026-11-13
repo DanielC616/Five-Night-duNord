@@ -6,10 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://dnqvg5fiwxttx" path="res://scenes/scenes 2D/noche 2/assets/mvmz/tileset_D.png" id="3_1awyt"]
 [ext_resource type="PackedScene" uid="uid://b2mrn0e4jsir5" path="res://scenes/scenes 2D/noche 2/scenes/background.tscn" id="4_vmvov"]
 [ext_resource type="Texture2D" uid="uid://c6w6g6nkvu8tk" path="res://scenes/scenes 2D/noche 2/assets/Sprites/table2.png" id="5_1awyt"]
+[ext_resource type="Script" uid="uid://btr6l2glkrcd2" path="res://scenes/scenes 2D/noche 2/scenes/detector.gd" id="6_214r2"]
 [ext_resource type="PackedScene" uid="uid://dbw3yjvwp5guk" path="res://scenes/scenes 2D/noche 2/scenes/player.tscn" id="6_cd0lw"]
 [ext_resource type="PackedScene" uid="uid://bdgvx7cweuoq" path="res://scenes/scenes 2D/noche 2/scenes/book.tscn" id="7_0ceda"]
 [ext_resource type="PackedScene" uid="uid://c1xcc551x4lhs" path="res://scenes/scenes 2D/noche 2/scenes/boombox.tscn" id="8_cg2le"]
 [ext_resource type="PackedScene" uid="uid://c3pv2j1bbwog8" path="res://scenes/scenes 2D/noche 2/scenes/falling_note.tscn" id="10_214r2"]
+[ext_resource type="PackedScene" uid="uid://b8q3qr4sjvo7i" path="res://scenes/scenes 2D/noche 2/scenes/rating.tscn" id="12_a4ehq"]
+[ext_resource type="PackedScene" uid="uid://dooy6vrn7obtr" path="res://scenes/scenes 2D/noche 2/scenes/points.tscn" id="13_klyab"]
+[ext_resource type="PackedScene" uid="uid://bqeqp5cr8km1a" path="res://scenes/scenes 2D/noche 2/scenes/highlight.tscn" id="14_iwaul"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cd0lw"]
 texture = ExtResource("1_20jol")
@@ -5726,6 +5730,15 @@ sources/0 = SubResource("TileSetAtlasSource_cd0lw")
 sources/1 = SubResource("TileSetAtlasSource_0ceda")
 sources/2 = SubResource("TileSetAtlasSource_cg2le")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga66r"]
+size = Vector2(154.5, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mrjva"]
+size = Vector2(184, 71)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftgux"]
+size = Vector2(378.5, 20)
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cg2le"]
 blend_mode = 1
 light_mode = 1
@@ -5733,9 +5746,6 @@ particles_animation = true
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga66r"]
-size = Vector2(385.5, 83)
 
 [node name="Game" type="Node2D" unique_id=325339209]
 script = ExtResource("1_pluph")
@@ -5748,34 +5758,77 @@ tile_set = SubResource("TileSet_ekic6")
 
 [node name="Background" parent="Map" unique_id=158971869 instance=ExtResource("4_vmvov")]
 
-[node name="Table" type="Sprite2D" parent="." unique_id=1071038015]
+[node name="Detector" type="Node2D" parent="." unique_id=671778759]
+script = ExtResource("6_214r2")
+
+[node name="LeftArea" type="Area2D" parent="Detector" unique_id=1254136382]
+
+[node name="LeftCollision" type="CollisionShape2D" parent="Detector/LeftArea" unique_id=47326947]
+position = Vector2(752, 561)
+scale = Vector2(1.0684006, 0.7714433)
+shape = SubResource("RectangleShape2D_ga66r")
+
+[node name="RightArea" type="Area2D" parent="Detector" unique_id=844384692]
+
+[node name="RightCollision" type="CollisionShape2D" parent="Detector/RightArea" unique_id=1969754807]
+position = Vector2(944, 563)
+shape = SubResource("RectangleShape2D_mrjva")
+
+[node name="MissArea" type="Area2D" parent="Detector" unique_id=130478236]
+
+[node name="MissCollision" type="CollisionShape2D" parent="Detector/MissArea" unique_id=201385433]
+position = Vector2(852, 642)
+shape = SubResource("RectangleShape2D_ftgux")
+
+[node name="FallingNote" parent="." unique_id=954190425 instance=ExtResource("10_214r2")]
+position = Vector2(1434, -65)
+scale = Vector2(1.5546875, 0.6796875)
+
+[node name="RandomSpawnTimer" type="Timer" parent="." unique_id=1024143372]
+one_shot = true
+autostart = true
+
+[node name="Objects" type="Node2D" parent="." unique_id=1226738357]
+
+[node name="Player" parent="Objects" unique_id=115254019 instance=ExtResource("6_cd0lw")]
+position = Vector2(325, 438)
+scale = Vector2(2, 2)
+
+[node name="Table" type="Sprite2D" parent="Objects" unique_id=1071038015]
 z_index = 1
 position = Vector2(302.00003, 561)
 scale = Vector2(19.808594, 13.720215)
 texture = ExtResource("5_1awyt")
 
-[node name="Player" parent="." unique_id=115254019 instance=ExtResource("6_cd0lw")]
-position = Vector2(325, 438)
-scale = Vector2(2, 2)
-
-[node name="Book" parent="." unique_id=29403136 instance=ExtResource("7_0ceda")]
+[node name="Book" parent="Objects" unique_id=29403136 instance=ExtResource("7_0ceda")]
 position = Vector2(318.00003, 551)
 scale = Vector2(3.1883063, 2.2914305)
 
-[node name="Boombox" parent="." unique_id=1541587946 instance=ExtResource("8_cg2le")]
+[node name="Boombox" parent="Objects" unique_id=1541587946 instance=ExtResource("8_cg2le")]
 z_index = 3
 material = SubResource("CanvasItemMaterial_cg2le")
 position = Vector2(483, 522)
 scale = Vector2(3, 2.5688353)
 
-[node name="Detector" type="Node2D" parent="." unique_id=671778759]
+[node name="Rating" parent="." unique_id=1354608218 instance=ExtResource("12_a4ehq")]
+z_index = 10
+offset_left = 538.0
+offset_top = 463.0
+offset_right = 538.0
+offset_bottom = 463.0
 
-[node name="Area2D" type="Area2D" parent="Detector" unique_id=1254136382]
+[node name="Points" parent="." unique_id=1831128771 instance=ExtResource("13_klyab")]
+offset_left = 101.0
+offset_top = 81.0
+offset_right = 101.0
+offset_bottom = 81.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector/Area2D" unique_id=47326947]
-position = Vector2(852.25, 569.5)
-shape = SubResource("RectangleShape2D_ga66r")
+[node name="Highlight" parent="." unique_id=481000383 instance=ExtResource("14_iwaul")]
+offset_left = 661.00006
+offset_top = 525.0
+offset_right = 661.00006
+offset_bottom = 525.0
+scale = Vector2(1.0498836, 1.180942)
 
-[node name="FallingNote" parent="." unique_id=954190425 instance=ExtResource("10_214r2")]
-position = Vector2(1434, -65)
-scale = Vector2(1.5546875, 0.6796875)
+[connection signal="area_shape_entered" from="Detector/MissArea" to="Detector" method="_on_miss_area_area_shape_entered"]
+[connection signal="timeout" from="RandomSpawnTimer" to="." method="_on_random_spawn_timer_timeout"]

@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://c3pv2j1bbwog8"]
 
-[ext_resource type="Script" uid="uid://cj2j75fq7oe1c" path="res://falling_note.gd" id="1_ctogr"]
+[ext_resource type="Script" uid="uid://cj2j75fq7oe1c" path="res://scenes/scenes 2D/noche 2/falling_note.gd" id="1_ctogr"]
+[ext_resource type="Texture2D" uid="uid://bschhd3vx5e8y" path="res://scenes/scenes 2D/noche 2/assets/Sprites/RedBook.png" id="2_5ibp0"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5ibp0"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga66r"]
+size = Vector2(117.99999, 111.66666)
 
-[node name="FallingNote" type="Sprite2D" unique_id=954190425]
+[node name="FallingNote" type="Node2D" unique_id=1468767495]
 scale = Vector2(1.5, 0.6)
-texture = SubResource("CompressedTexture2D_5ibp0")
 script = ExtResource("1_ctogr")
 
 [node name="Timer" type="Timer" parent="." unique_id=1993685462]
@@ -16,8 +16,21 @@ one_shot = true
 autostart = true
 
 [node name="DestroyTimer" type="Timer" parent="." unique_id=1372705993]
-wait_time = 5.0
+wait_time = 10.0
 one_shot = true
 autostart = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=700699663]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2078303848]
+position = Vector2(-0.99999756, -2.5)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_ga66r")
+
+[node name="FallingNoteSprite" type="Sprite2D" parent="." unique_id=1058953858]
+position = Vector2(-11.666657, 8.333317)
+scale = Vector2(3.0729167, 6.25)
+texture = ExtResource("2_5ibp0")
 
 [connection signal="timeout" from="DestroyTimer" to="." method="_on_destroy_timer_timeout"]
