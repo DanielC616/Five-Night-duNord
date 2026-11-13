@@ -17,8 +17,10 @@ func CreateFallingNote():
 	get_tree().get_root().call_deferred("add_child",note_inst)
 	if(randi() % 2 == 0):
 		note_position.x = 754.5
+		
 	else:
 		note_position.x = 950
+		
 	note_inst.Setup(note_position.x)
 
 func _on_random_spawn_timer_timeout():
