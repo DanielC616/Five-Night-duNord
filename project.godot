@@ -11,9 +11,11 @@ config_version=5
 [application]
 
 config/name="5 nights at UN"
-run/main_scene="uid://c3pcrel7dadiu"
+run/main_scene="uid://dmld32ppm0aen"
+run/print_header=false
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+boot_splash/image="uid://32tgjq4v330p"
+config/icon="uid://32tgjq4v330p"
 
 [autoload]
 
@@ -21,6 +23,7 @@ CommonInputManager="*uid://4lwe01yw2vr4"
 
 [display]
 
+window/size/mode=3
 window/size/borderless=true
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"

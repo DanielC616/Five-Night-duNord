@@ -39,20 +39,10 @@ collision_mask = 8
 collide_with_areas = true
 script = ExtResource("3_v7w0p")
 
-[node name="FlashLight" type="SpotLight3D" parent="head" unique_id=1987229333]
-light_color = Color(0.7899043, 0.6977078, 0.5543006, 1)
-light_energy = 4.0
-light_volumetric_fog_energy = 0.1
-spot_range = 10.0
-spot_attenuation = 2.0
-spot_angle = 30.0
-spot_angle_attenuation = 3.0
-
 [node name="FlashLightController" parent="head" unique_id=268094023 instance=ExtResource("4_3uc31")]
 unique_name_in_owner = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=457025436]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1633465381]
 material = SubResource("ShaderMaterial_jlijp")

@@ -17,6 +17,7 @@ var is_on:bool:
 
 func _ready() -> void:
 	is_on = false
+	$FlashLight.visible = false
 
 
 func toggle_flashlight() -> void:

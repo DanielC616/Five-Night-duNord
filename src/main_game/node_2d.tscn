@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dmld32ppm0aen"]
+
+[ext_resource type="Script" uid="uid://bvflqk3hlnyjl" path="res://src/main_game/world3D.gd" id="1_78fwv"]
+[ext_resource type="Texture2D" uid="uid://b34v6hbh21ttx" path="res://assets/ui/Imagen2.png" id="2_2nu2l"]
+[ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="3_w23vr"]
+
+[node name="Node2D" type="Node2D" unique_id=1205428173 node_paths=PackedStringArray("new_game_b", "continue_b", "sixth_night_b", "custom_night_b", "settings_b", "fifth_night")]
+script = ExtResource("1_78fwv")
+new_game_b = NodePath("CanvasLayer/New_game")
+continue_b = NodePath("CanvasLayer/Continue")
+sixth_night_b = NodePath("CanvasLayer/6th_Night")
+custom_night_b = NodePath("CanvasLayer/Custom_night")
+settings_b = NodePath("CanvasLayer/Settings")
+fifth_night = NodePath("CanvasLayer/5th_Night")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=2050989249]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=295570658]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Imagen2" type="Sprite2D" parent="CanvasLayer2" unique_id=680698869]
+position = Vector2(579.5, 336.50003)
+scale = Vector2(0.525, 0.525)
+texture = ExtResource("2_2nu2l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1593832707]
+
+[node name="New_game" type="Button" parent="CanvasLayer" unique_id=9356008]
+offset_left = 69.0
+offset_top = 298.0
+offset_right = 269.0
+offset_bottom = 352.0
+theme_override_fonts/font = ExtResource("3_w23vr")
+theme_override_font_sizes/font_size = 32
+text = "New Game"
+
+[node name="Continue" type="Button" parent="CanvasLayer" unique_id=384258973]
+offset_left = 60.0
+offset_top = 357.0
+offset_right = 260.0
+offset_bottom = 411.0
+theme_override_fonts/font = ExtResource("3_w23vr")
+theme_override_font_sizes/font_size = 32
+text = "Continue"
+
+[node name="6th_Night" type="Button" parent="CanvasLayer" unique_id=207192165]
+offset_left = 58.0
+offset_top = 474.0
+offset_right = 282.0
+offset_bottom = 528.0
+theme_override_fonts/font = ExtResource("3_w23vr")
+theme_override_font_sizes/font_size = 32
+text = "6th Night"
+
+[node name="Custom_night" type="Button" parent="CanvasLayer" unique_id=2117925041]
+offset_left = 52.0
+offset_top = 552.0
+offset_right = 348.0
+offset_bottom = 606.0
+theme_override_fonts/font = ExtResource("3_w23vr")
+theme_override_font_sizes/font_size = 32
+text = "Custom Night"
+
+[node name="Settings" type="Button" parent="CanvasLayer" unique_id=106501629]
+offset_left = 918.0
+offset_top = 577.0
+offset_right = 1118.0
+offset_bottom = 631.0
+theme_override_fonts/font = ExtResource("3_w23vr")
+text = "Settings"
+
+[node name="5th_Night" type="Button" parent="CanvasLayer" unique_id=549127967]
+offset_left = 57.0
+offset_top = 411.0
+offset_right = 281.0
+offset_bottom = 465.0
+theme_override_fonts/font = ExtResource("3_w23vr")
+theme_override_font_sizes/font_size = 32
+text = "5th Night"
