@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy5vu2cneajaq" path="res://src/levels3D/fnau_3d_level.gd" id="1_dwe22"]
 [ext_resource type="Texture2D" uid="uid://vwsvrcad05ek" path="res://assets/World3D/Office_3D/FNAU_Office2_is-there-a-lore-reason-why-my-game-is-taking-a-long-time-to-v0-mdjpj2gs0ffe1.webp" id="2_37a8p"]
-[ext_resource type="PackedScene" uid="uid://bh7fg2i4dvkcl" path="res://src/levels3D/lever.tscn" id="4_37a8p"]
+[ext_resource type="PackedScene" uid="uid://bh7fg2i4dvkcl" path="res://src/gameplay3D/Interactables/lever.tscn" id="4_37a8p"]
 [ext_resource type="Texture2D" uid="uid://dguxmvpqs2353" path="res://assets/World3D/Office_3D/FNAU_Office2_mapa FNAU.png" id="5_4ecr4"]
 [ext_resource type="PackedScene" uid="uid://dijvpj5s3rxax" path="res://src/gameplay3D/Interactables/door.tscn" id="5_37a8p"]
 [ext_resource type="Script" uid="uid://d11fb3xmt7ybh" path="res://src/gameplay3D/Interactables/cam_button.gd" id="6_viqry"]
@@ -1201,5 +1201,7 @@ script = ExtResource("10_7h6wj")
 
 [node name="Temporary_Gameplay_Holder" type="Node3D" parent="." unique_id=2002594916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2624118)
+
+[node name="Cameras" type="Node" parent="." unique_id=48013231]
 
 [editable path="player_3D"]
