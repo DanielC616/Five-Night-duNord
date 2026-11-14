@@ -8,6 +8,7 @@ var note_position = Vector2(0,0)
 func _ready() -> void:
 	$Detector.note_hit.connect($Rating/RatingLabel.show_rating)
 	$Detector.note_hit.connect($Points/PointLabel.show_rating)
+	$NoteSpawner.start()
 	
 func _process(delta: float) -> void:
 	pass
@@ -24,6 +25,5 @@ func CreateFallingNote():
 	note_inst.Setup(note_position.x)
 
 func _on_random_spawn_timer_timeout():
-	CreateFallingNote()
 	$RandomSpawnTimer.wait_time = randf_range(0.4,0.9)
 	$RandomSpawnTimer.start()

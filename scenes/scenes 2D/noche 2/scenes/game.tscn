@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://b8q3qr4sjvo7i" path="res://scenes/scenes 2D/noche 2/scenes/rating.tscn" id="12_a4ehq"]
 [ext_resource type="PackedScene" uid="uid://dooy6vrn7obtr" path="res://scenes/scenes 2D/noche 2/scenes/points.tscn" id="13_klyab"]
 [ext_resource type="PackedScene" uid="uid://bqeqp5cr8km1a" path="res://scenes/scenes 2D/noche 2/scenes/highlight.tscn" id="14_iwaul"]
+[ext_resource type="PackedScene" uid="uid://b1wn458d4b5l7" path="res://scenes/scenes 2D/noche 2/scenes/note_spawner.tscn" id="15_mmky4"]
+[ext_resource type="AudioStream" uid="uid://dvh876535mwg6" path="res://scenes/scenes 2D/noche 2/music/Minigame2V2.wav" id="16_hav82"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cd0lw"]
 texture = ExtResource("1_20jol")
@@ -5829,6 +5831,13 @@ offset_top = 525.0
 offset_right = 661.00006
 offset_bottom = 525.0
 scale = Vector2(1.0498836, 1.180942)
+
+[node name="NoteSpawner" parent="." unique_id=1706744329 instance=ExtResource("15_mmky4")]
+note_scene = ExtResource("10_214r2")
+beatmap_path = "res://scenes/scenes 2D/noche 2/music/Beatmap Notes.txt"
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1339889340]
+stream = ExtResource("16_hav82")
 
 [connection signal="area_shape_entered" from="Detector/MissArea" to="Detector" method="_on_miss_area_area_shape_entered"]
 [connection signal="timeout" from="RandomSpawnTimer" to="." method="_on_random_spawn_timer_timeout"]

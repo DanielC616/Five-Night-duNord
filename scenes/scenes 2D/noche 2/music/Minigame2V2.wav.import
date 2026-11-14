@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dvh876535mwg6"
+path="res://.godot/imported/Minigame2V2.wav-c813a0add73aba33c5523bdb6722046b.sample"
+
+[deps]
+
+source_file="res://scenes/scenes 2D/noche 2/music/Minigame2V2.wav"
+dest_files=["res://.godot/imported/Minigame2V2.wav-c813a0add73aba33c5523bdb6722046b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
