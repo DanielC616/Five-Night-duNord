@@ -602,11 +602,6 @@ transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062
 [node name="Placeholder_bots" parent="." unique_id=1391954374 instance=ExtResource("9_i77n8")]
 transform = Transform3D(-0.014220865, 0, -0.9994435, 0, 0.48372713, 0, 0.42602402, 0, -0.033361845, -8.995016, -0.23241484, -0.29353237)
 
-[node name="SubViewport" type="SubViewport" parent="." unique_id=188470212]
-
-[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1471644895]
-transform = Transform3D(-0.65118444, 0, -0.7589196, 0, 1, 0, 0.7589196, 0, -0.65118444, 6.7472005, 0.97785234, 0)
-
 [node name="Office_Message_Bus" type="Node" parent="." unique_id=507865706]
 script = ExtResource("10_7h6wj")
 

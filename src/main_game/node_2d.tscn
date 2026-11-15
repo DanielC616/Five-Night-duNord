@@ -31,6 +31,7 @@ texture = ExtResource("2_2nu2l")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1593832707]
 
 [node name="New_game" type="Button" parent="CanvasLayer" unique_id=9356008]
+anchors_preset = -1
 offset_left = 69.0
 offset_top = 298.0
 offset_right = 269.0

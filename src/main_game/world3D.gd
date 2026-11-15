@@ -1,11 +1,13 @@
 extends Node2D
 
-@export var new_game_b:Button
-@export var continue_b: Button
-@export var sixth_night_b: Button
-@export var custom_night_b: Button
-@export var settings_b: Button
-@export var fifth_night: Button
+@onready var new_game_b: Button = $CanvasLayer/New_game
+@onready var continue_b: Button = $CanvasLayer/Continue
+@onready var sifth_night: Button = $"CanvasLayer/6th_Night"
+@onready var custom_night: Button = $CanvasLayer/Custom_night
+@onready var settings: Button = $CanvasLayer/Settings
+@onready var fixth_night: Button = $"CanvasLayer/5th_Night"
+
+
 
 func _ready() -> void:
 	new_game_b.pressed.connect(start_game)
