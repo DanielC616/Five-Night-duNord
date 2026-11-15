@@ -236,7 +236,8 @@ script = ExtResource("1_rx3od")
 visible = false
 modulate = Color(0.7254902, 0, 0, 1)
 offset_right = 1150.0
-offset_bottom = 647.0
+offset_bottom = 1871.0
+scale = Vector2(4, 1)
 color = Color(1, 0, 0, 0.1882353)
 
 [node name="EffectLabel" type="Label" parent="." unique_id=1054663906]
