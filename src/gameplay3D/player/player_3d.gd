@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 @onready var flash_light_controller: Node3D = %FlashLightController
-
+@export var monitor:MonitorController
 
 
 const SPEED = 5.0
@@ -9,7 +9,8 @@ const JUMP_VELOCITY = 4.5
 
 
 func _ready() -> void:
-	pass
+	monitor.opened.connect(set_active.bind(false))
+	monitor.closed.connect(set_active.bind(true))
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
