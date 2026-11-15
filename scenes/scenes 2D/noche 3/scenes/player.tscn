@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1r13f4mphpot"]
 
 [ext_resource type="Script" uid="uid://cntxg4knvrs4f" path="res://scenes/scenes 2D/noche 3/scenes/player.gd" id="1_rnfdn"]
+[ext_resource type="PackedScene" uid="uid://drvcpnf2pxs2f" path="res://scenes/scenes 2D/noche 3/scenes/bullet.tscn" id="2_hoicu"]
 [ext_resource type="Texture2D" uid="uid://cxn7jlsaeirtu" path="res://scenes/scenes 2D/noche 3/Assets/Paco Base 2.png" id="2_j8cl4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hoicu"]
@@ -24,6 +25,7 @@ height = 82.0
 
 [node name="Player" type="CharacterBody2D" unique_id=71390244]
 script = ExtResource("1_rnfdn")
+bullet_scene = ExtResource("2_hoicu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1995074284]
 sprite_frames = SubResource("SpriteFrames_3bh6l")
@@ -32,3 +34,5 @@ animation = &"Base"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=557316008]
 position = Vector2(-9, 11)
 shape = SubResource("CapsuleShape2D_mrjva")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1854281228]

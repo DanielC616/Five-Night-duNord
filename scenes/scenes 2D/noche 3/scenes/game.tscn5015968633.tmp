@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://deapbw55nx4v2"]
+
+[ext_resource type="Script" uid="uid://clrh3450wvm28" path="res://scenes/scenes 2D/noche 3/scenes/game.gd" id="1_3bh6l"]
+[ext_resource type="PackedScene" uid="uid://c1r13f4mphpot" path="res://scenes/scenes 2D/noche 3/scenes/player.tscn" id="1_8lbrc"]
+[ext_resource type="PackedScene" uid="uid://rad47ymcft5e" path="res://scenes/scenes 2D/noche 3/scenes/enemy.tscn" id="2_2tikk"]
+[ext_resource type="PackedScene" uid="uid://drvcpnf2pxs2f" path="res://scenes/scenes 2D/noche 3/scenes/bullet.tscn" id="4_jfobn"]
+
+[node name="Game" type="Node2D" unique_id=1391699851]
+script = ExtResource("1_3bh6l")
+
+[node name="Player" parent="." unique_id=240484291 instance=ExtResource("1_8lbrc")]
+position = Vector2(596, 213)
+scale = Vector2(2, 2)
+
+[node name="Enemy" parent="." unique_id=1655984016 instance=ExtResource("2_2tikk")]
+position = Vector2(228, 200)
+scale = Vector2(3, 3)
+
+[node name="Bullet" parent="." unique_id=452362238 instance=ExtResource("4_jfobn")]
+position = Vector2(1600, -293)
+scale = Vector2(3, 3)
+
+[node name="Subject" type="Node2D" parent="." unique_id=745165874]
