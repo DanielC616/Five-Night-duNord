@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://c1r13f4mphpot"]
+
+[ext_resource type="Script" uid="uid://cntxg4knvrs4f" path="res://scenes/scenes 2D/noche 3/scenes/player.gd" id="1_rnfdn"]
+[ext_resource type="Texture2D" uid="uid://cxn7jlsaeirtu" path="res://scenes/scenes 2D/noche 3/Assets/Paco Base 2.png" id="2_j8cl4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hoicu"]
+atlas = ExtResource("2_j8cl4")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3bh6l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hoicu")
+}],
+"loop": 1,
+"name": &"Base",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mrjva"]
+radius = 16.0
+height = 82.0
+
+[node name="Player" type="CharacterBody2D" unique_id=71390244]
+script = ExtResource("1_rnfdn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1995074284]
+sprite_frames = SubResource("SpriteFrames_3bh6l")
+animation = &"Base"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=557316008]
+position = Vector2(-9, 11)
+shape = SubResource("CapsuleShape2D_mrjva")
