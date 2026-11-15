@@ -708,7 +708,7 @@ position = Vector2(577.75, 329)
 scale = Vector2(10.11062, 12.84375)
 sprite_frames = SubResource("SpriteFrames_l7oo8")
 autoplay = "default"
-frame_progress = 0.6818363
+frame_progress = 0.95168054
 
 [node name="Camera_Layout" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=1915054478]
 position = Vector2(868, 490)
@@ -834,19 +834,6 @@ text = "CAM
 script = ExtResource("31_qlhlv")
 camera = 8
 
-[node name="Cam_08_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=875591432]
-offset_left = 641.0
-offset_top = 442.0
-offset_right = 697.0
-offset_bottom = 497.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-08"
-script = ExtResource("31_qlhlv")
-camera = 10
-
 [node name="Cam_07_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=797368122]
 offset_left = 652.0
 offset_top = 528.0
@@ -859,6 +846,19 @@ text = "CAM
 07"
 script = ExtResource("31_qlhlv")
 camera = 9
+
+[node name="Cam_08_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=875591432]
+offset_left = 641.0
+offset_top = 442.0
+offset_right = 697.0
+offset_bottom = 497.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+08"
+script = ExtResource("31_qlhlv")
+camera = 10
 
 [node name="Cam_09_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=2046772033]
 offset_left = 838.0
@@ -908,7 +908,8 @@ theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_font_sizes/font_size = 21
 text = "12 AM"
 
-[node name="camera_system" type="Node" parent="." unique_id=140659196]
+[node name="camera_system" type="Node" parent="." unique_id=140659196 node_paths=PackedStringArray("cam_buttons")]
 script = ExtResource("29_3ll12")
+cam_buttons = [NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_01_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_2A_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_2B_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_3A_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_3B_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_4A_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_4B_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_05_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_06_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_07_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_08_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_09_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_10_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_11_btn")]
 
 [editable path="player_3D"]
