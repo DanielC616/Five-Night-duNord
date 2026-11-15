@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rad47ymcft5e"]
 
-[ext_resource type="Script" uid="uid://bnxoe8pcu2i25" path="res://scenes/scenes 2D/noche 3/scenes/enemy.gd" id="1_d2wji"]
+[ext_resource type="Script" uid="uid://bnxoe8pcu2i25" path="res://scenes/scenes 2D/noche 3/scenes/Subject/enemy.gd" id="1_d2wji"]
 [ext_resource type="Texture2D" uid="uid://bpighcgrtpyva" path="res://scenes/scenes 2D/noche 3/Assets/SkibidiCelularAnimation.png" id="1_v1jhg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2wji"]

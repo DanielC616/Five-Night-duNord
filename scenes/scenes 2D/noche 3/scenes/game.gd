@@ -1,13 +1,15 @@
 extends Node2D
 
+var score_observer: ScoreObserver
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	score_observer = ScoreObserver.new($ScoreManager)
 	$Enemy/AnimatedSprite2D.play("Walk")
-	pass # Replace with function body.
+	
+	for enemy in get_tree().get_nodes_in_group("enemy"):
+		attach_observers(enemy)
 
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	
+func attach_observers(enemy: Enemy) -> void:
+	enemy.attach(score_observer)
