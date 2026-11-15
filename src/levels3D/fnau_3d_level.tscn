@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://cb1728rnn6a8c" path="res://assets/ui/MonitorSprites/12.png" id="23_22jn4"]
 [ext_resource type="Texture2D" uid="uid://5cic230fvi3t" path="res://assets/ui/MonitorSprites/13.png" id="24_xyl13"]
 [ext_resource type="Texture2D" uid="uid://sodjedugrp50" path="res://assets/ui/MonitorSprites/14.png" id="25_exeyv"]
+[ext_resource type="Texture2D" uid="uid://0n7aakwura3i" path="res://assets/ui/TVStatic_exported.png" id="26_3ll12"]
 [ext_resource type="Texture2D" uid="uid://cfkiky6aisaa" path="res://assets/ui/MonitorSprites/15.png" id="26_dkcnw"]
 [ext_resource type="Texture2D" uid="uid://de5hr0els5chs" path="res://assets/ui/FNAUNMAPAGRUESO.drawio.png" id="26_lr7x4"]
 [ext_resource type="Texture2D" uid="uid://c4rtful0i5jln" path="res://assets/ui/MonitorSprites/16.png" id="27_fsw4j"]
@@ -29,6 +30,8 @@
 [ext_resource type="StyleBox" uid="uid://b1qi1638b6yqg" path="res://assets/ui/btn_normal.tres" id="28_3ptae"]
 [ext_resource type="Texture2D" uid="uid://b03sxqyrmg360" path="res://assets/ui/MonitorSprites/17.png" id="28_sv3py"]
 [ext_resource type="Script" uid="uid://dwh857j41pxsa" path="res://src/gameplay3D/Interactables/camera_system.gd" id="29_3ll12"]
+[ext_resource type="StyleBox" uid="uid://cjjdfdcuqut1y" path="res://assets/ui/btn_hover.tres" id="30_4guc2"]
+[ext_resource type="Script" uid="uid://d3nmjk2ct2m06" path="res://src/levels3D/camera_button.gd" id="31_qlhlv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -490,6 +493,70 @@ animations = [{
 [sub_resource type="ViewportTexture" id="ViewportTexture_c7bbg"]
 viewport_path = NodePath("SubViewport1")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4guc2"]
+atlas = ExtResource("26_3ll12")
+region = Rect2(0, 0, 113, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlhlv"]
+atlas = ExtResource("26_3ll12")
+region = Rect2(0, 64, 113, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq7qh"]
+atlas = ExtResource("26_3ll12")
+region = Rect2(0, 128, 113, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kjb1p"]
+atlas = ExtResource("26_3ll12")
+region = Rect2(0, 192, 113, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ara2l"]
+atlas = ExtResource("26_3ll12")
+region = Rect2(0, 256, 113, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r12lx"]
+atlas = ExtResource("26_3ll12")
+region = Rect2(0, 320, 113, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7gac"]
+atlas = ExtResource("26_3ll12")
+region = Rect2(0, 384, 113, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mid3t"]
+atlas = ExtResource("26_3ll12")
+region = Rect2(0, 448, 113, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7oo8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4guc2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlhlv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq7qh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kjb1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ara2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r12lx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7gac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mid3t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="FNAU_3D_Level" type="Node3D" unique_id=1276114765 groups=["world"]]
 script = ExtResource("1_dwe22")
 
@@ -635,7 +702,15 @@ scale = Vector2(1.000434, 1.2753906)
 texture = SubResource("ViewportTexture_c7bbg")
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=1915054478]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734]
+modulate = Color(1, 1, 1, 0.42352942)
+position = Vector2(577.75, 329)
+scale = Vector2(10.11062, 12.84375)
+sprite_frames = SubResource("SpriteFrames_l7oo8")
+autoplay = "default"
+frame_progress = 0.6057094
+
+[node name="Camera_Layout" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=1915054478]
 position = Vector2(868, 490)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("26_lr7x4")
@@ -648,8 +723,10 @@ offset_right = 899.0
 offset_bottom = 649.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
+script = ExtResource("31_qlhlv")
 
 [node name="Button2" type="Button" parent="UI/CAMERA_UI" unique_id=301447134]
 layout_mode = 0
@@ -659,6 +736,7 @@ offset_right = 1005.0
 offset_bottom = 683.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -670,6 +748,7 @@ offset_right = 1006.0
 offset_bottom = 575.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -681,6 +760,7 @@ offset_right = 916.0
 offset_bottom = 575.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -692,6 +772,7 @@ offset_right = 797.0
 offset_bottom = 574.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -703,6 +784,7 @@ offset_right = 821.0
 offset_bottom = 497.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -714,6 +796,7 @@ offset_right = 697.0
 offset_bottom = 497.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -725,6 +808,7 @@ offset_right = 894.0
 offset_bottom = 424.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -736,6 +820,7 @@ offset_right = 809.0
 offset_bottom = 347.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -747,6 +832,7 @@ offset_right = 943.0
 offset_bottom = 326.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -758,6 +844,7 @@ offset_right = 1019.0
 offset_bottom = 456.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -769,6 +856,7 @@ offset_right = 891.0
 offset_bottom = 494.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -780,6 +868,7 @@ offset_right = 708.0
 offset_bottom = 583.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 
@@ -791,6 +880,7 @@ offset_right = 798.0
 offset_bottom = 646.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 

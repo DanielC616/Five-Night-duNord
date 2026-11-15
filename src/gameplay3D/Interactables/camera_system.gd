@@ -3,6 +3,8 @@ extends Node
 
 enum Camera{CAM_01,CAM_2A,CAM_2B,CAM_3A,CAM_3B,CAM_4A,CAM_4B,CAM_05,CAM_06,CAM_07,CAM_08,CAM_09,CAM_10,CAM_11,CAM_12}
 
+@export var cam_buttons:Array[Button]
+
 @onready var camera_ui: Control = $"../UI/CAMERA_UI"
 @onready var monitor: AnimatedSprite2D = $"../UI/Monitor"
 @onready var player_3d: CharacterBody3D = $"../player_3D"

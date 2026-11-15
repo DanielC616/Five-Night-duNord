@@ -5,7 +5,7 @@ extends Node2D
 @onready var sifth_night: Button = $"CanvasLayer/6th_Night"
 @onready var custom_night: Button = $CanvasLayer/Custom_night
 @onready var settings: Button = $CanvasLayer/Settings
-@onready var fixth_night: Button = $"CanvasLayer/5th_Night"
+@onready var fifth_night: Button = $"CanvasLayer/5th_Night"
 
 
 
