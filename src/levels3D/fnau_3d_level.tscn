@@ -708,15 +708,94 @@ position = Vector2(577.75, 329)
 scale = Vector2(10.11062, 12.84375)
 sprite_frames = SubResource("SpriteFrames_l7oo8")
 autoplay = "default"
-frame_progress = 0.6057094
+frame_progress = 0.6818363
 
 [node name="Camera_Layout" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=1915054478]
 position = Vector2(868, 490)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("26_lr7x4")
+metadata/_edit_lock_ = true
 
-[node name="Button" type="Button" parent="UI/CAMERA_UI" unique_id=296339058]
-layout_mode = 0
+[node name="CameraButtonHolder" type="Node" parent="UI/CAMERA_UI" unique_id=8321820]
+
+[node name="Cam_01_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1969648413]
+offset_left = 963.0
+offset_top = 401.0
+offset_right = 1019.0
+offset_bottom = 456.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+01"
+script = ExtResource("31_qlhlv")
+
+[node name="Cam_2A_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=2096009520]
+offset_left = 765.0
+offset_top = 442.0
+offset_right = 821.0
+offset_bottom = 497.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+2A"
+script = ExtResource("31_qlhlv")
+camera = 1
+
+[node name="Cam_2B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=530225925]
+offset_left = 835.0
+offset_top = 439.0
+offset_right = 891.0
+offset_bottom = 494.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+2B"
+script = ExtResource("31_qlhlv")
+camera = 2
+
+[node name="Cam_3A_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1549529270]
+offset_left = 741.0
+offset_top = 519.0
+offset_right = 797.0
+offset_bottom = 574.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+3A"
+script = ExtResource("31_qlhlv")
+camera = 3
+
+[node name="Cam_3B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1358777532]
+offset_left = 742.0
+offset_top = 591.0
+offset_right = 798.0
+offset_bottom = 646.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+3B"
+script = ExtResource("31_qlhlv")
+camera = 4
+
+[node name="Cam_4A_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=739483195]
+offset_left = 860.0
+offset_top = 520.0
+offset_right = 916.0
+offset_bottom = 575.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+4A"
+script = ExtResource("31_qlhlv")
+camera = 5
+
+[node name="Cam_4B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=296339058]
 offset_left = 843.0
 offset_top = 595.0
 offset_right = 899.0
@@ -727,21 +806,9 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 script = ExtResource("31_qlhlv")
+camera = 6
 
-[node name="Button2" type="Button" parent="UI/CAMERA_UI" unique_id=301447134]
-layout_mode = 0
-offset_left = 949.0
-offset_top = 628.0
-offset_right = 1005.0
-offset_bottom = 683.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-4B"
-
-[node name="Button3" type="Button" parent="UI/CAMERA_UI" unique_id=1747247459]
-layout_mode = 0
+[node name="Cam_05_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1747247459]
 offset_left = 950.0
 offset_top = 520.0
 offset_right = 1006.0
@@ -750,46 +817,24 @@ theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
 theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
-4B"
+05"
+script = ExtResource("31_qlhlv")
+camera = 7
 
-[node name="Button4" type="Button" parent="UI/CAMERA_UI" unique_id=739483195]
-layout_mode = 0
-offset_left = 860.0
-offset_top = 520.0
-offset_right = 916.0
-offset_bottom = 575.0
+[node name="Cam_06_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=301447134]
+offset_left = 949.0
+offset_top = 628.0
+offset_right = 1005.0
+offset_bottom = 683.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
 theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
-4B"
+06"
+script = ExtResource("31_qlhlv")
+camera = 8
 
-[node name="Button5" type="Button" parent="UI/CAMERA_UI" unique_id=1549529270]
-layout_mode = 0
-offset_left = 741.0
-offset_top = 519.0
-offset_right = 797.0
-offset_bottom = 574.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-4B"
-
-[node name="Button8" type="Button" parent="UI/CAMERA_UI" unique_id=2096009520]
-layout_mode = 0
-offset_left = 765.0
-offset_top = 442.0
-offset_right = 821.0
-offset_bottom = 497.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-4B"
-
-[node name="Button10" type="Button" parent="UI/CAMERA_UI" unique_id=875591432]
-layout_mode = 0
+[node name="Cam_08_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=875591432]
 offset_left = 641.0
 offset_top = 442.0
 offset_right = 697.0
@@ -798,70 +843,11 @@ theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
 theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
-4B"
+08"
+script = ExtResource("31_qlhlv")
+camera = 10
 
-[node name="Button11" type="Button" parent="UI/CAMERA_UI" unique_id=2046772033]
-layout_mode = 0
-offset_left = 838.0
-offset_top = 369.0
-offset_right = 894.0
-offset_bottom = 424.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-4B"
-
-[node name="Button12" type="Button" parent="UI/CAMERA_UI" unique_id=659679422]
-layout_mode = 0
-offset_left = 753.0
-offset_top = 292.0
-offset_right = 809.0
-offset_bottom = 347.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-4B"
-
-[node name="Button13" type="Button" parent="UI/CAMERA_UI" unique_id=1460339130]
-layout_mode = 0
-offset_left = 887.0
-offset_top = 271.0
-offset_right = 943.0
-offset_bottom = 326.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-4B"
-
-[node name="Button14" type="Button" parent="UI/CAMERA_UI" unique_id=1969648413]
-layout_mode = 0
-offset_left = 963.0
-offset_top = 401.0
-offset_right = 1019.0
-offset_bottom = 456.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-4B"
-
-[node name="Button9" type="Button" parent="UI/CAMERA_UI" unique_id=530225925]
-layout_mode = 0
-offset_left = 835.0
-offset_top = 439.0
-offset_right = 891.0
-offset_bottom = 494.0
-theme_override_fonts/font = ExtResource("27_urcbu")
-theme_override_styles/normal = ExtResource("28_3ptae")
-theme_override_styles/hover = ExtResource("30_4guc2")
-text = "CAM
-4B"
-
-[node name="Button7" type="Button" parent="UI/CAMERA_UI" unique_id=797368122]
-layout_mode = 0
+[node name="Cam_07_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=797368122]
 offset_left = 652.0
 offset_top = 528.0
 offset_right = 708.0
@@ -870,19 +856,48 @@ theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
 theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
-4B"
+07"
+script = ExtResource("31_qlhlv")
+camera = 9
 
-[node name="Button6" type="Button" parent="UI/CAMERA_UI" unique_id=1358777532]
-layout_mode = 0
-offset_left = 742.0
-offset_top = 591.0
-offset_right = 798.0
-offset_bottom = 646.0
+[node name="Cam_09_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=2046772033]
+offset_left = 838.0
+offset_top = 369.0
+offset_right = 894.0
+offset_bottom = 424.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_styles/normal = ExtResource("28_3ptae")
 theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
-4B"
+09"
+script = ExtResource("31_qlhlv")
+camera = 11
+
+[node name="Cam_10_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=659679422]
+offset_left = 753.0
+offset_top = 292.0
+offset_right = 809.0
+offset_bottom = 347.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+10"
+script = ExtResource("31_qlhlv")
+camera = 12
+
+[node name="Cam_11_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1460339130]
+offset_left = 887.0
+offset_top = 271.0
+offset_right = 943.0
+offset_bottom = 326.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "CAM
+11"
+script = ExtResource("31_qlhlv")
+camera = 13
 
 [node name="Label" type="Label" parent="UI" unique_id=951086653]
 offset_left = 1045.0
