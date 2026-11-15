@@ -32,9 +32,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+func _input(_event: InputEvent) -> void:
+	#if Input.is_action_just_pressed("Jump") and is_on_floor():
+	#	velocity.y = JUMP_VELOCITY
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
 	if Input.is_action_just_pressed("FlashLight_Button"):

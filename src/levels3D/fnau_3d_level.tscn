@@ -3,13 +3,32 @@
 [ext_resource type="Script" uid="uid://cy5vu2cneajaq" path="res://src/levels3D/fnau_3d_level.gd" id="1_dwe22"]
 [ext_resource type="Texture2D" uid="uid://vwsvrcad05ek" path="res://assets/World3D/Office_3D/FNAU_Office2_is-there-a-lore-reason-why-my-game-is-taking-a-long-time-to-v0-mdjpj2gs0ffe1.webp" id="2_37a8p"]
 [ext_resource type="PackedScene" uid="uid://bh7fg2i4dvkcl" path="res://src/gameplay3D/Interactables/lever.tscn" id="4_37a8p"]
-[ext_resource type="Texture2D" uid="uid://dguxmvpqs2353" path="res://assets/World3D/Office_3D/FNAU_Office2_mapa FNAU.png" id="5_4ecr4"]
 [ext_resource type="PackedScene" uid="uid://dijvpj5s3rxax" path="res://src/gameplay3D/Interactables/door.tscn" id="5_37a8p"]
-[ext_resource type="Script" uid="uid://d11fb3xmt7ybh" path="res://src/gameplay3D/Interactables/cam_button.gd" id="6_viqry"]
 [ext_resource type="PackedScene" uid="uid://c270wmx504krs" path="res://src/gameplay3D/player/player_3d.tscn" id="7_i8yvm"]
-[ext_resource type="Script" uid="uid://ndok2jn1ktbi" path="res://src/gameplay3D/Interactables/camera_screen.gd" id="8_ft0hr"]
 [ext_resource type="PackedScene" uid="uid://u23y6rjh50yk" path="res://assets/characters3D/animatronics/lowpoly_robots/scene.gltf" id="9_i77n8"]
 [ext_resource type="Script" uid="uid://bke5crvbrw3n3" path="res://src/gameplay3D/office_message_bus.gd" id="10_7h6wj"]
+[ext_resource type="Texture2D" uid="uid://d3d6a1xgwafcq" path="res://assets/ui/MonitorSprites/0.png" id="11_kos6s"]
+[ext_resource type="Texture2D" uid="uid://bce7oh28k25tq" path="res://assets/ui/MonitorSprites/1.png" id="12_3ptae"]
+[ext_resource type="Texture2D" uid="uid://q2uininjhrcc" path="res://assets/ui/MonitorSprites/2.png" id="13_3ll12"]
+[ext_resource type="Texture2D" uid="uid://dxfd6mbqqjq3c" path="res://assets/ui/MonitorSprites/3.png" id="14_4guc2"]
+[ext_resource type="Texture2D" uid="uid://dagamt0ne5lww" path="res://assets/ui/MonitorSprites/4.png" id="15_qlhlv"]
+[ext_resource type="Texture2D" uid="uid://di5e4ufd57ut8" path="res://assets/ui/MonitorSprites/5.png" id="16_pq7qh"]
+[ext_resource type="Texture2D" uid="uid://cddeo1227p1di" path="res://assets/ui/MonitorSprites/6.png" id="17_kjb1p"]
+[ext_resource type="Texture2D" uid="uid://nkt4pku76x40" path="res://assets/ui/MonitorSprites/7.png" id="18_ara2l"]
+[ext_resource type="Texture2D" uid="uid://dyi65idw428q4" path="res://assets/ui/MonitorSprites/8.png" id="19_r12lx"]
+[ext_resource type="Texture2D" uid="uid://775lnytwldut" path="res://assets/ui/MonitorSprites/9.png" id="20_v7gac"]
+[ext_resource type="Texture2D" uid="uid://bu33clmamwlqo" path="res://assets/ui/MonitorSprites/10.png" id="21_mid3t"]
+[ext_resource type="Texture2D" uid="uid://crho2gak75p38" path="res://assets/ui/MonitorSprites/11.png" id="22_ms0kf"]
+[ext_resource type="Texture2D" uid="uid://cb1728rnn6a8c" path="res://assets/ui/MonitorSprites/12.png" id="23_22jn4"]
+[ext_resource type="Texture2D" uid="uid://5cic230fvi3t" path="res://assets/ui/MonitorSprites/13.png" id="24_xyl13"]
+[ext_resource type="Texture2D" uid="uid://sodjedugrp50" path="res://assets/ui/MonitorSprites/14.png" id="25_exeyv"]
+[ext_resource type="Texture2D" uid="uid://cfkiky6aisaa" path="res://assets/ui/MonitorSprites/15.png" id="26_dkcnw"]
+[ext_resource type="Texture2D" uid="uid://de5hr0els5chs" path="res://assets/ui/FNAUNMAPAGRUESO.drawio.png" id="26_lr7x4"]
+[ext_resource type="Texture2D" uid="uid://c4rtful0i5jln" path="res://assets/ui/MonitorSprites/16.png" id="27_fsw4j"]
+[ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="27_urcbu"]
+[ext_resource type="StyleBox" uid="uid://b1qi1638b6yqg" path="res://assets/ui/btn_normal.tres" id="28_3ptae"]
+[ext_resource type="Texture2D" uid="uid://b03sxqyrmg360" path="res://assets/ui/MonitorSprites/17.png" id="28_sv3py"]
+[ext_resource type="Script" uid="uid://dwh857j41pxsa" path="res://src/gameplay3D/Interactables/camera_system.gd" id="29_3ll12"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -24,7 +43,6 @@ sky_material = SubResource("ProceduralSkyMaterial_dwe22")
 background_mode = 2
 sky = SubResource("Sky_37a8p")
 tonemap_mode = 3
-sdfgi_enabled = true
 glow_enabled = true
 fog_enabled = true
 fog_light_color = Color(0.1360642, 0.115125395, 0.06469044, 1)
@@ -407,538 +425,69 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_m8epq")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj4vo"]
-resource_name = "Camera_Reference"
-transparency = 4
-cull_mode = 2
-albedo_texture = ExtResource("5_4ecr4")
-roughness = 0.5
-texture_repeat = false
-metadata/_gltf_primary_texture_coord = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ghnks"]
-_surfaces = [{
-"aabb": AABB(-2.5, 0, -1.9694767, 5, 1e-05, 3.9389534),
-"format": 34896613377,
-"index_count": 6,
-"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
-"name": "Camera_Reference",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 4,
-"vertex_data": PackedByteArray("AAAAAP//AAD//wAAAAAAAP//AAD//wAAAAAAAAAAAAA=")
+[sub_resource type="SpriteFrames" id="SpriteFrames_jlijp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_kos6s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_3ptae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_3ll12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4guc2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qlhlv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_pq7qh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_kjb1p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ara2l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_r12lx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_v7gac")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_mid3t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_ms0kf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_22jn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_xyl13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_exeyv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_dkcnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_fsw4j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_sv3py")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
 }]
-blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_rrei8"]
-resource_name = "FNAU_Office2_Camera_Reference"
-_surfaces = [{
-"aabb": AABB(-2.5, 0, -1.9694767, 5, 1e-05, 3.9389534),
-"attribute_data": PackedByteArray("AAD/////AAD/////AAAAAA=="),
-"format": 34896613399,
-"index_count": 6,
-"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
-"material": SubResource("StandardMaterial3D_fj4vo"),
-"name": "Camera_Reference",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 4,
-"vertex_data": PackedByteArray("AAAAAP///7///wAAAAD/v///AAD///+/AAAAAAAA/7////9/////f////3////9/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ghnks")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wdcf"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_b3mjd"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_0rwef"]
-resource_name = "FNAU_Office2_Cube_013"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_1wdcf"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_b3mjd")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_r2veu"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pjd7y"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_1i3wh"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_2mf2j"]
-resource_name = "FNAU_Office2_Cube_017"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_pjd7y"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_1i3wh")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_tieaw"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkltp"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_r7q02"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_7ohor"]
-resource_name = "FNAU_Office2_Cube_016"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_mkltp"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_r7q02")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_v2pwn"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ci38"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_nksfo"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_um0ym"]
-resource_name = "FNAU_Office2_Cube_018"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_4ci38"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_nksfo")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_vo53w"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_46638"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ru3kg"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_veg32"]
-resource_name = "FNAU_Office2_Cube_020"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_46638"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ru3kg")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_heapo"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24mg0"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_civtm"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_17fxy"]
-resource_name = "FNAU_Office2_Cube_019"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_24mg0"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_civtm")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3smd5"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_thtpn"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_i5o5i"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_s6d3a"]
-resource_name = "FNAU_Office2_Cube_010"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_thtpn"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_i5o5i")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kb8k7"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_866ve"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_5rbyp"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ge6jm"]
-resource_name = "FNAU_Office2_Cube_012"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_866ve"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_5rbyp")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_n5mei"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbq5w"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_24gkq"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_qifj4"]
-resource_name = "FNAU_Office2_Cube_011"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_hbq5w"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_24gkq")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_0hqae"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hj03l"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_5faww"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_tuh4w"]
-resource_name = "FNAU_Office2_Cube_021"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_hj03l"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_5faww")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2x70q"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_var1g"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ggics"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_f2yf1"]
-resource_name = "FNAU_Office2_Cube_022"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_var1g"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ggics")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_0s4rh"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sjl1k"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_oyrj7"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_8fhav"]
-resource_name = "FNAU_Office2_Cube_015"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_sjl1k"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_oyrj7")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7sqm3"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m5h3o"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_pdr8q"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_sri7l"]
-resource_name = "FNAU_Office2_Cube_023"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_m5h3o"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_pdr8q")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xs0i0"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kk38q"]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_ndwls"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIAAwAAAAUABAAGAAIABQACAAYAAwAHAAQAAwAFAAcABwAGAAQABwAFAAYA"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAD/////AAAAAP//AAD//wAA////////AAD//wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_j2rlc"]
-resource_name = "FNAU_Office2_Cube_014"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/1////+f/7//n////1//v/9f/7//n/9//5//v/9f/3//X/9//5//P/+f/3//X/8//1//P/+fAAD/n/8//18AAP8f/3//X/8//1//f/8f/z//n/9//9//P//f/3//n/8/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_kk38q"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//VNUAAP//AABU1QAA/////1TVAAAAAAAAVNUAAAAAAAD///////8AAP//AAD//wAA/////wAAAAD/////AAAAAFTV////////VNX/////AABU1f//AAD//1TV//8AAP///78AAP//////v/////////+/AAAAAP///78AAAAAAAD/v///AAD///+///8AAAAA/78AAAAA////v/////8AAP//AAD///////8AAP//AAD/////////////VNVU1VTVVNVU1VTVVNVU1f+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq/////////////////////wAA/38AAP9/AAD/fwAA/3//f/+//3//v/9//7//f/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_ndwls")
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uwvgi"]
-data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, 1, 1, -1, 1, -1, -1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, 1, 1, 1, -1, 1, -1, 1, 1, 1, 1, 1, 1, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, -1, 1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1, 1, 1, -1, 1, 1, 1, -1, -1, 1, 1, -1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_jlijp"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_c7bbg"]
 viewport_path = NodePath("SubViewport1")
 
 [node name="FNAU_3D_Level" type="Node3D" unique_id=1276114765 groups=["world"]]
@@ -1025,143 +574,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.385783, 2.2772105, -4.9933
 [node name="Left_Door" parent="Office/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
 transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, -3.4353726, 2.2535734, 4.489829)
 
-[node name="Camera_Layout2" type="Node3D" parent="Office" unique_id=210185015]
-transform = Transform3D(1.9730844, 0, 0, 0, 1, 0, 0, 0, 1.9032763, 2.626691, 0, 0.8355602)
-
-[node name="Camera_Layout" type="MeshInstance3D" parent="Office/Camera_Layout2" unique_id=1715926561]
-transform = Transform3D(5.5105e-08, 0, 0.30816948, 0, 0.30816948, 0, -0.30816948, 0, 5.5105e-08, -3.3907146, 0.9051114, 0.23487806)
-mesh = SubResource("ArrayMesh_rrei8")
-
-[node name="Buttons" type="Node3D" parent="Office/Camera_Layout2" unique_id=181569209]
-transform = Transform3D(0.99999994, 0, 2.4868996e-14, 0, 2.8401713, 0, -1.7763568e-14, 0, 1.0000004, 0, -1.5964761, 0)
-
-[node name="Cam1_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1816700122]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.4073677, 0.91626203, -0.19568267)
-mesh = SubResource("ArrayMesh_0rwef")
-script = ExtResource("6_viqry")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam1_Button" unique_id=1981067859]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam1_Button/StaticBody3D" unique_id=1764351199]
-shape = SubResource("ConcavePolygonShape3D_r2veu")
-
-[node name="Cam2A_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1379109676]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.372996, 0.91626203, 0.46390647)
-mesh = SubResource("ArrayMesh_2mf2j")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam2A_Button" unique_id=879849801]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam2A_Button/StaticBody3D" unique_id=1251599073]
-shape = SubResource("ConcavePolygonShape3D_tieaw")
-
-[node name="Cam2B_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1274225855]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.372996, 0.91626203, 0.29822403)
-mesh = SubResource("ArrayMesh_7ohor")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam2B_Button" unique_id=1728251686]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam2B_Button/StaticBody3D" unique_id=1536658920]
-shape = SubResource("ConcavePolygonShape3D_v2pwn")
-
-[node name="Cam3A_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1978671158]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.1481168, 0.91626203, 0.5897027)
-mesh = SubResource("ArrayMesh_um0ym")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam3A_Button" unique_id=785194005]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam3A_Button/StaticBody3D" unique_id=1354452151]
-shape = SubResource("ConcavePolygonShape3D_vo53w")
-
-[node name="Cam3B_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1024129462]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -2.893597, 0.91626203, 0.59695137)
-mesh = SubResource("ArrayMesh_veg32")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam3B_Button" unique_id=1676790583]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam3B_Button/StaticBody3D" unique_id=1159976025]
-shape = SubResource("ConcavePolygonShape3D_heapo")
-
-[node name="Cam4A_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1557686320]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.1481168, 0.91626203, 0.14417064)
-mesh = SubResource("ArrayMesh_17fxy")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam4A_Button" unique_id=152582922]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam4A_Button/StaticBody3D" unique_id=849791964]
-shape = SubResource("ConcavePolygonShape3D_3smd5")
-
-[node name="Cam4B_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=665637614]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -2.8905766, 0.91626203, 0.1575674)
-mesh = SubResource("ArrayMesh_s6d3a")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam4B_Button" unique_id=926868549]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam4B_Button/StaticBody3D" unique_id=448536778]
-shape = SubResource("ConcavePolygonShape3D_kb8k7")
-
-[node name="Cam5_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1345107961]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.1297572, 0.91626203, -0.0837352)
-mesh = SubResource("ArrayMesh_ge6jm")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam5_Button" unique_id=1790695473]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam5_Button/StaticBody3D" unique_id=1504682273]
-shape = SubResource("ConcavePolygonShape3D_n5mei")
-
-[node name="Cam6_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=2123163153]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -2.8288383, 0.91626203, -0.0837352)
-mesh = SubResource("ArrayMesh_qifj4")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam6_Button" unique_id=1730027495]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam6_Button/StaticBody3D" unique_id=1303992720]
-shape = SubResource("ConcavePolygonShape3D_0hqae")
-
-[node name="Cam7_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1658281596]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.1118014, 0.91626203, 0.79387724)
-mesh = SubResource("ArrayMesh_tuh4w")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam7_Button" unique_id=1591037793]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam7_Button/StaticBody3D" unique_id=596648079]
-shape = SubResource("ConcavePolygonShape3D_2x70q")
-
-[node name="Cam8_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=41283874]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.4160173, 0.91626203, 0.8595513)
-mesh = SubResource("ArrayMesh_f2yf1")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam8_Button" unique_id=639533876]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam8_Button/StaticBody3D" unique_id=712300411]
-shape = SubResource("ConcavePolygonShape3D_0s4rh")
-
-[node name="Cam9_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1060610515]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.6034148, 0.91626203, 0.33087853)
-mesh = SubResource("ArrayMesh_8fhav")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam9_Button" unique_id=2145902555]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam9_Button/StaticBody3D" unique_id=1076957449]
-shape = SubResource("ConcavePolygonShape3D_7sqm3")
-
-[node name="Cam10_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=703708874]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.7987657, 0.91626203, 0.5801034)
-mesh = SubResource("ArrayMesh_sri7l")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam10_Button" unique_id=1487399729]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam10_Button/StaticBody3D" unique_id=171986729]
-shape = SubResource("ConcavePolygonShape3D_xs0i0")
-
-[node name="Cam13_Button" type="MeshInstance3D" parent="Office/Camera_Layout2/Buttons" unique_id=1556227832]
-transform = Transform3D(0.03918352, 0, 0, 0, 0.03918352, 0, 0, 0, 0.03918352, -3.8746674, 0.91626203, 0.16732389)
-mesh = SubResource("ArrayMesh_j2rlc")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Office/Camera_Layout2/Buttons/Cam13_Button" unique_id=1433862304]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Office/Camera_Layout2/Buttons/Cam13_Button/StaticBody3D" unique_id=1811148990]
-shape = SubResource("ConcavePolygonShape3D_uwvgi")
-
 [node name="Testing_animatronic2" type="MeshInstance3D" parent="Office" unique_id=1061676034]
 transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, -13.864884, 3.8194847, 17.684368)
 mesh = SubResource("ArrayMesh_55hfa")
@@ -1171,22 +583,21 @@ transform = Transform3D(0.942875, 0.33314663, 0, 0, 0, -1, -0.33314663, 0.942875
 mesh = SubResource("ArrayMesh_55hfa")
 
 [node name="player_3D" parent="." unique_id=1968174067 instance=ExtResource("7_i8yvm")]
-transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.3948666, 1.8194404, 0)
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.47157156, 1.8194404, 0)
 
-[node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="3" unique_id=268094023 node_paths=PackedStringArray("event_bus")]
+[node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="2" unique_id=268094023 node_paths=PackedStringArray("event_bus")]
 event_bus = NodePath("../../../Office_Message_Bus")
 
+[node name="ColorRect" parent="player_3D/CanvasLayer" parent_id_path=PackedInt32Array(1968174067, 457025436) index="0" unique_id=1633465381]
+metadata/_edit_lock_ = true
+
 [node name="SubViewport1" type="SubViewport" parent="." unique_id=1649124874]
+size = Vector2i(1152, 648)
 size_2d_override_stretch = true
 render_target_update_mode = 4
 
 [node name="Temporary Camera 1" type="Camera3D" parent="SubViewport1" unique_id=1047066808]
 transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
-
-[node name="Camera_Screen" type="Sprite3D" parent="." unique_id=1544559340]
-transform = Transform3D(0.20377806, 0.016064057, -0.44110247, 0.00016052868, 0.21887705, 0.16337356, 0.10182971, -0.032491874, 0.88246125, 1.1802355, 1.0841631, -1.8319752)
-texture = SubResource("ViewportTexture_jlijp")
-script = ExtResource("8_ft0hr")
 
 [node name="Placeholder_bots" parent="." unique_id=1391954374 instance=ExtResource("9_i77n8")]
 transform = Transform3D(-0.014220865, 0, -0.9994435, 0, 0.48372713, 0, 0.42602402, 0, -0.033361845, -8.995016, -0.23241484, -0.29353237)
@@ -1203,5 +614,201 @@ script = ExtResource("10_7h6wj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2624118)
 
 [node name="Cameras" type="Node" parent="." unique_id=48013231]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=214569946]
+
+[node name="Monitor" type="AnimatedSprite2D" parent="UI" unique_id=306732580]
+position = Vector2(549, 258)
+sprite_frames = SubResource("SpriteFrames_jlijp")
+frame = 17
+frame_progress = 1.0
+metadata/_edit_lock_ = true
+
+[node name="CAMERA_UI" type="Control" parent="UI" unique_id=1418218243]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="CameraOutput" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=992215562]
+position = Vector2(575.75, 327.5)
+scale = Vector2(1.000434, 1.2753906)
+texture = SubResource("ViewportTexture_c7bbg")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=1915054478]
+position = Vector2(868, 490)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("26_lr7x4")
+
+[node name="Button" type="Button" parent="UI/CAMERA_UI" unique_id=296339058]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 595.0
+offset_right = 899.0
+offset_bottom = 649.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button2" type="Button" parent="UI/CAMERA_UI" unique_id=301447134]
+layout_mode = 0
+offset_left = 949.0
+offset_top = 628.0
+offset_right = 1005.0
+offset_bottom = 683.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button3" type="Button" parent="UI/CAMERA_UI" unique_id=1747247459]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 520.0
+offset_right = 1006.0
+offset_bottom = 575.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button4" type="Button" parent="UI/CAMERA_UI" unique_id=739483195]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 520.0
+offset_right = 916.0
+offset_bottom = 575.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button5" type="Button" parent="UI/CAMERA_UI" unique_id=1549529270]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 519.0
+offset_right = 797.0
+offset_bottom = 574.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button8" type="Button" parent="UI/CAMERA_UI" unique_id=2096009520]
+layout_mode = 0
+offset_left = 765.0
+offset_top = 442.0
+offset_right = 821.0
+offset_bottom = 497.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button10" type="Button" parent="UI/CAMERA_UI" unique_id=875591432]
+layout_mode = 0
+offset_left = 641.0
+offset_top = 442.0
+offset_right = 697.0
+offset_bottom = 497.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button11" type="Button" parent="UI/CAMERA_UI" unique_id=2046772033]
+layout_mode = 0
+offset_left = 838.0
+offset_top = 369.0
+offset_right = 894.0
+offset_bottom = 424.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button12" type="Button" parent="UI/CAMERA_UI" unique_id=659679422]
+layout_mode = 0
+offset_left = 753.0
+offset_top = 292.0
+offset_right = 809.0
+offset_bottom = 347.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button13" type="Button" parent="UI/CAMERA_UI" unique_id=1460339130]
+layout_mode = 0
+offset_left = 887.0
+offset_top = 271.0
+offset_right = 943.0
+offset_bottom = 326.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button14" type="Button" parent="UI/CAMERA_UI" unique_id=1969648413]
+layout_mode = 0
+offset_left = 963.0
+offset_top = 401.0
+offset_right = 1019.0
+offset_bottom = 456.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button9" type="Button" parent="UI/CAMERA_UI" unique_id=530225925]
+layout_mode = 0
+offset_left = 835.0
+offset_top = 439.0
+offset_right = 891.0
+offset_bottom = 494.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button7" type="Button" parent="UI/CAMERA_UI" unique_id=797368122]
+layout_mode = 0
+offset_left = 652.0
+offset_top = 528.0
+offset_right = 708.0
+offset_bottom = 583.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Button6" type="Button" parent="UI/CAMERA_UI" unique_id=1358777532]
+layout_mode = 0
+offset_left = 742.0
+offset_top = 591.0
+offset_right = 798.0
+offset_bottom = 646.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+text = "CAM
+4B"
+
+[node name="Label" type="Label" parent="UI" unique_id=951086653]
+offset_left = 1045.0
+offset_top = -64.0
+offset_right = 1124.0
+offset_bottom = -33.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_font_sizes/font_size = 21
+text = "12 AM"
+
+[node name="camera_system" type="Node" parent="." unique_id=140659196]
+script = ExtResource("29_3ll12")
 
 [editable path="player_3D"]
