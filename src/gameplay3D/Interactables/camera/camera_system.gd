@@ -10,11 +10,14 @@ enum Camera{CAM_01,CAM_2A,CAM_2B,CAM_3A,CAM_3B,CAM_4A,CAM_4B,CAM_05,CAM_06,CAM_0
 @onready var player_3d: CharacterBody3D = $"../player_3D"
 
 var on_monitor:bool
+@onready var current_camera:Camera = CameraSystem.Camera.CAM_01
 
 func _ready() -> void:
 	monitor.hide()
 	monitor.stop()
 	camera_ui.hide()
+	for button in cam_buttons:
+		cam_buttons[button].pressed.connect(switch_camera.bind(button.camera))
 	
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Monitor"):
@@ -42,4 +45,9 @@ func toggle_monitor() -> void:
 		await monitor.animation_finished
 		monitor.hide()
 		
-		
+func switch_camera(val:Camera):
+	current_camera = val
+
+
+func change_camera():
+	pass

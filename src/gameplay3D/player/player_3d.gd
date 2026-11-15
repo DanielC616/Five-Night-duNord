@@ -40,3 +40,8 @@ func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("FlashLight_Button"):
 		flash_light_controller.toggle_flashlight()
 			
+
+# el siguiente func es para pausar al jugador
+func set_active(active: bool) -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if active else Input.MOUSE_MODE_VISIBLE
