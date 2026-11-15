@@ -29,9 +29,9 @@
 [ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="27_urcbu"]
 [ext_resource type="StyleBox" uid="uid://b1qi1638b6yqg" path="res://assets/ui/btn_normal.tres" id="28_3ptae"]
 [ext_resource type="Texture2D" uid="uid://b03sxqyrmg360" path="res://assets/ui/MonitorSprites/17.png" id="28_sv3py"]
-[ext_resource type="Script" uid="uid://dwh857j41pxsa" path="res://src/gameplay3D/Interactables/camera_system.gd" id="29_3ll12"]
+[ext_resource type="Script" uid="uid://dwh857j41pxsa" path="res://src/gameplay3D/Interactables/camera/camera_system.gd" id="29_3ll12"]
 [ext_resource type="StyleBox" uid="uid://cjjdfdcuqut1y" path="res://assets/ui/btn_hover.tres" id="30_4guc2"]
-[ext_resource type="Script" uid="uid://d3nmjk2ct2m06" path="res://src/levels3D/camera_button.gd" id="31_qlhlv"]
+[ext_resource type="Script" uid="uid://d3nmjk2ct2m06" path="res://src/gameplay3D/Interactables/camera/camera_button.gd" id="31_qlhlv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -666,6 +666,8 @@ render_target_update_mode = 4
 [node name="Temporary Camera 1" type="Camera3D" parent="SubViewport1" unique_id=1047066808]
 transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
 
+[node name="Camera3D" type="Camera3D" parent="SubViewport1" unique_id=2146688177]
+
 [node name="Placeholder_bots" parent="." unique_id=1391954374 instance=ExtResource("9_i77n8")]
 transform = Transform3D(-0.014220865, 0, -0.9994435, 0, 0.48372713, 0, 0.42602402, 0, -0.033361845, -8.995016, -0.23241484, -0.29353237)
 
@@ -708,7 +710,7 @@ position = Vector2(577.75, 329)
 scale = Vector2(10.11062, 12.84375)
 sprite_frames = SubResource("SpriteFrames_l7oo8")
 autoplay = "default"
-frame_progress = 0.95168054
+frame_progress = 0.20174523
 
 [node name="Camera_Layout" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=1915054478]
 position = Vector2(868, 490)
@@ -741,7 +743,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 2A"
 script = ExtResource("31_qlhlv")
-camera = 1
 
 [node name="Cam_2B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=530225925]
 offset_left = 835.0
@@ -754,7 +755,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 2B"
 script = ExtResource("31_qlhlv")
-camera = 2
 
 [node name="Cam_3A_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1549529270]
 offset_left = 741.0
@@ -767,7 +767,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 3A"
 script = ExtResource("31_qlhlv")
-camera = 3
 
 [node name="Cam_3B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1358777532]
 offset_left = 742.0
@@ -780,7 +779,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 3B"
 script = ExtResource("31_qlhlv")
-camera = 4
 
 [node name="Cam_4A_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=739483195]
 offset_left = 860.0
@@ -793,7 +791,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4A"
 script = ExtResource("31_qlhlv")
-camera = 5
 
 [node name="Cam_4B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=296339058]
 offset_left = 843.0
@@ -806,7 +803,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 script = ExtResource("31_qlhlv")
-camera = 6
 
 [node name="Cam_05_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1747247459]
 offset_left = 950.0
@@ -819,7 +815,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 05"
 script = ExtResource("31_qlhlv")
-camera = 7
 
 [node name="Cam_06_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=301447134]
 offset_left = 949.0
@@ -832,7 +827,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 06"
 script = ExtResource("31_qlhlv")
-camera = 8
 
 [node name="Cam_07_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=797368122]
 offset_left = 652.0
@@ -845,7 +839,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 07"
 script = ExtResource("31_qlhlv")
-camera = 9
 
 [node name="Cam_08_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=875591432]
 offset_left = 641.0
@@ -858,7 +851,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 08"
 script = ExtResource("31_qlhlv")
-camera = 10
 
 [node name="Cam_09_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=2046772033]
 offset_left = 838.0
@@ -871,7 +863,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 09"
 script = ExtResource("31_qlhlv")
-camera = 11
 
 [node name="Cam_10_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=659679422]
 offset_left = 753.0
@@ -884,7 +875,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 10"
 script = ExtResource("31_qlhlv")
-camera = 12
 
 [node name="Cam_11_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1460339130]
 offset_left = 887.0
@@ -897,7 +887,6 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 11"
 script = ExtResource("31_qlhlv")
-camera = 13
 
 [node name="Label" type="Label" parent="UI" unique_id=951086653]
 offset_left = 1045.0

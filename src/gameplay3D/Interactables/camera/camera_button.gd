@@ -4,4 +4,13 @@ extends Button
 #most of the logic is already dealt with the basic button
 #Cam 01 is just a fallback default just in case, better to have
 #a fallback then an execution error
-@export var camera:CameraSystem.Camera = CameraSystem.Camera.CAM_01
+
+signal camera_selected(id:CameraID.Id)
+
+@export var id: CameraID.Id = CameraID.Id.CAM_01
+
+func _ready() -> void:
+	pressed.connect(_on_pressed)
+
+func _on_pressed() -> void:
+	camera_selected.emit(id)
