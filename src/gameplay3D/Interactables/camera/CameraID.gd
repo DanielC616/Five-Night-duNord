@@ -5,4 +5,4 @@ class_name CameraID
 # originalmente este estaba en un nodo llamado camera system
 extends RefCounted
 
-enum Id {CAM_01,CAM_2A,CAM_2B,CAM_3A,CAM_3B,CAM_4A,CAM_4B,CAM_05,CAM_06,CAM_07,CAM_08,CAM_09,CAM_10,CAM_11,CAM_12}
+enum Id {CAM_01,CAM_2A,CAM_2B,CAM_3A,CAM_3B,CAM_4A,CAM_4B,CAM_05,CAM_06,CAM_07,CAM_08,CAM_09,CAM_10,CAM_11,LEFT_DOOR,RIGHT_DOOR,OFFICE}

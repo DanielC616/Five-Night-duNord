@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://vwsvrcad05ek" path="res://assets/World3D/Office_3D/FNAU_Office2_is-there-a-lore-reason-why-my-game-is-taking-a-long-time-to-v0-mdjpj2gs0ffe1.webp" id="2_37a8p"]
 [ext_resource type="PackedScene" uid="uid://bh7fg2i4dvkcl" path="res://src/gameplay3D/Interactables/lever.tscn" id="4_37a8p"]
 [ext_resource type="PackedScene" uid="uid://dijvpj5s3rxax" path="res://src/gameplay3D/Interactables/door.tscn" id="5_37a8p"]
+[ext_resource type="Script" uid="uid://24exeuli2nfa" path="res://src/gameplay3D/Interactables/camera/security_camera.gd" id="6_kjb1p"]
 [ext_resource type="PackedScene" uid="uid://c270wmx504krs" path="res://src/gameplay3D/player/player_3d.tscn" id="7_i8yvm"]
 [ext_resource type="PackedScene" uid="uid://u23y6rjh50yk" path="res://assets/characters3D/animatronics/lowpoly_robots/scene.gltf" id="9_i77n8"]
 [ext_resource type="Script" uid="uid://bke5crvbrw3n3" path="res://src/gameplay3D/office_message_bus.gd" id="10_7h6wj"]
@@ -26,12 +27,14 @@
 [ext_resource type="Texture2D" uid="uid://cfkiky6aisaa" path="res://assets/ui/MonitorSprites/15.png" id="26_dkcnw"]
 [ext_resource type="Texture2D" uid="uid://de5hr0els5chs" path="res://assets/ui/FNAUNMAPAGRUESO.drawio.png" id="26_lr7x4"]
 [ext_resource type="Texture2D" uid="uid://c4rtful0i5jln" path="res://assets/ui/MonitorSprites/16.png" id="27_fsw4j"]
+[ext_resource type="Script" uid="uid://cfbn6u1yaap7i" path="res://src/gameplay3D/Interactables/camera/camera_ui.gd" id="27_r12lx"]
 [ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="27_urcbu"]
 [ext_resource type="StyleBox" uid="uid://b1qi1638b6yqg" path="res://assets/ui/btn_normal.tres" id="28_3ptae"]
 [ext_resource type="Texture2D" uid="uid://b03sxqyrmg360" path="res://assets/ui/MonitorSprites/17.png" id="28_sv3py"]
-[ext_resource type="Script" uid="uid://dwh857j41pxsa" path="res://src/gameplay3D/Interactables/camera/camera_system.gd" id="29_3ll12"]
 [ext_resource type="StyleBox" uid="uid://cjjdfdcuqut1y" path="res://assets/ui/btn_hover.tres" id="30_4guc2"]
 [ext_resource type="Script" uid="uid://d3nmjk2ct2m06" path="res://src/gameplay3D/Interactables/camera/camera_button.gd" id="31_qlhlv"]
+[ext_resource type="Script" uid="uid://gsnbyfwbyx0y" path="res://src/gameplay3D/Interactables/camera/monitor_controller.gd" id="32_pq7qh"]
+[ext_resource type="Script" uid="uid://b8t1ydp0lhobk" path="res://src/gameplay3D/Interactables/camera/camera_switcher.gd" id="35_ara2l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -557,8 +560,10 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="FNAU_3D_Level" type="Node3D" unique_id=1276114765 groups=["world"]]
+[node name="FNAU_3D_Level" type="Node3D" unique_id=1276114765 node_paths=PackedStringArray("camera_ui", "switcher") groups=["world"]]
 script = ExtResource("1_dwe22")
+camera_ui = NodePath("UI/CAMERA_UI")
+switcher = NodePath("CameraSystem/CameraSwitcher")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=340809121]
 environment = SubResource("Environment_mob33")
@@ -649,8 +654,9 @@ mesh = SubResource("ArrayMesh_55hfa")
 transform = Transform3D(0.942875, 0.33314663, 0, 0, 0, -1, -0.33314663, 0.942875, 0, -5.1802535, 3.8194847, -9.744389)
 mesh = SubResource("ArrayMesh_55hfa")
 
-[node name="player_3D" parent="." unique_id=1968174067 instance=ExtResource("7_i8yvm")]
+[node name="player_3D" parent="." unique_id=1968174067 node_paths=PackedStringArray("monitor") instance=ExtResource("7_i8yvm")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.47157156, 1.8194404, 0)
+monitor = NodePath("../CameraSystem/MonitorController")
 
 [node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="2" unique_id=268094023 node_paths=PackedStringArray("event_bus")]
 event_bus = NodePath("../../../Office_Message_Bus")
@@ -663,10 +669,13 @@ size = Vector2i(1152, 648)
 size_2d_override_stretch = true
 render_target_update_mode = 4
 
+[node name="Camera3D" type="Camera3D" parent="SubViewport1" unique_id=2146688177]
+script = ExtResource("6_kjb1p")
+id = 1
+
 [node name="Temporary Camera 1" type="Camera3D" parent="SubViewport1" unique_id=1047066808]
 transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
-
-[node name="Camera3D" type="Camera3D" parent="SubViewport1" unique_id=2146688177]
+script = ExtResource("6_kjb1p")
 
 [node name="Placeholder_bots" parent="." unique_id=1391954374 instance=ExtResource("9_i77n8")]
 transform = Transform3D(-0.014220865, 0, -0.9994435, 0, 0.48372713, 0, 0.42602402, 0, -0.033361845, -8.995016, -0.23241484, -0.29353237)
@@ -677,8 +686,6 @@ script = ExtResource("10_7h6wj")
 [node name="Temporary_Gameplay_Holder" type="Node3D" parent="." unique_id=2002594916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2624118)
 
-[node name="Cameras" type="Node" parent="." unique_id=48013231]
-
 [node name="UI" type="CanvasLayer" parent="." unique_id=214569946]
 
 [node name="Monitor" type="AnimatedSprite2D" parent="UI" unique_id=306732580]
@@ -688,7 +695,7 @@ frame = 17
 frame_progress = 1.0
 metadata/_edit_lock_ = true
 
-[node name="CAMERA_UI" type="Control" parent="UI" unique_id=1418218243]
+[node name="CAMERA_UI" type="Control" parent="UI" unique_id=1418218243 node_paths=PackedStringArray("monitor")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -696,6 +703,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("27_r12lx")
+monitor = NodePath("../../CameraSystem/MonitorController")
 metadata/_edit_lock_ = true
 
 [node name="CameraOutput" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=992215562]
@@ -704,7 +713,7 @@ scale = Vector2(1.000434, 1.2753906)
 texture = SubResource("ViewportTexture_c7bbg")
 metadata/_edit_lock_ = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734]
+[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734]
 modulate = Color(1, 1, 1, 0.42352942)
 position = Vector2(577.75, 329)
 scale = Vector2(10.11062, 12.84375)
@@ -712,15 +721,11 @@ sprite_frames = SubResource("SpriteFrames_l7oo8")
 autoplay = "default"
 frame_progress = 0.20174523
 
-[node name="Camera_Layout" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=1915054478]
-position = Vector2(868, 490)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("26_lr7x4")
-metadata/_edit_lock_ = true
-
-[node name="CameraButtonHolder" type="Node" parent="UI/CAMERA_UI" unique_id=8321820]
+[node name="CameraButtonHolder" type="Control" parent="UI/CAMERA_UI" unique_id=2017036331]
+anchors_preset = 0
 
 [node name="Cam_01_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1969648413]
+layout_mode = 0
 offset_left = 963.0
 offset_top = 401.0
 offset_right = 1019.0
@@ -733,6 +738,7 @@ text = "CAM
 script = ExtResource("31_qlhlv")
 
 [node name="Cam_2A_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=2096009520]
+layout_mode = 0
 offset_left = 765.0
 offset_top = 442.0
 offset_right = 821.0
@@ -743,8 +749,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 2A"
 script = ExtResource("31_qlhlv")
+id = 1
 
 [node name="Cam_2B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=530225925]
+layout_mode = 0
 offset_left = 835.0
 offset_top = 439.0
 offset_right = 891.0
@@ -755,8 +763,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 2B"
 script = ExtResource("31_qlhlv")
+id = 2
 
 [node name="Cam_3A_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1549529270]
+layout_mode = 0
 offset_left = 741.0
 offset_top = 519.0
 offset_right = 797.0
@@ -767,8 +777,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 3A"
 script = ExtResource("31_qlhlv")
+id = 3
 
 [node name="Cam_3B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1358777532]
+layout_mode = 0
 offset_left = 742.0
 offset_top = 591.0
 offset_right = 798.0
@@ -779,8 +791,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 3B"
 script = ExtResource("31_qlhlv")
+id = 4
 
 [node name="Cam_4A_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=739483195]
+layout_mode = 0
 offset_left = 860.0
 offset_top = 520.0
 offset_right = 916.0
@@ -791,8 +805,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4A"
 script = ExtResource("31_qlhlv")
+id = 5
 
 [node name="Cam_4B_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=296339058]
+layout_mode = 0
 offset_left = 843.0
 offset_top = 595.0
 offset_right = 899.0
@@ -803,8 +819,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 4B"
 script = ExtResource("31_qlhlv")
+id = 6
 
 [node name="Cam_05_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1747247459]
+layout_mode = 0
 offset_left = 950.0
 offset_top = 520.0
 offset_right = 1006.0
@@ -815,8 +833,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 05"
 script = ExtResource("31_qlhlv")
+id = 7
 
 [node name="Cam_06_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=301447134]
+layout_mode = 0
 offset_left = 949.0
 offset_top = 628.0
 offset_right = 1005.0
@@ -827,8 +847,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 06"
 script = ExtResource("31_qlhlv")
+id = 8
 
 [node name="Cam_07_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=797368122]
+layout_mode = 0
 offset_left = 652.0
 offset_top = 528.0
 offset_right = 708.0
@@ -839,8 +861,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 07"
 script = ExtResource("31_qlhlv")
+id = 9
 
 [node name="Cam_08_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=875591432]
+layout_mode = 0
 offset_left = 641.0
 offset_top = 442.0
 offset_right = 697.0
@@ -851,8 +875,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 08"
 script = ExtResource("31_qlhlv")
+id = 10
 
 [node name="Cam_09_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=2046772033]
+layout_mode = 0
 offset_left = 838.0
 offset_top = 369.0
 offset_right = 894.0
@@ -863,8 +889,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 09"
 script = ExtResource("31_qlhlv")
+id = 11
 
 [node name="Cam_10_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=659679422]
+layout_mode = 0
 offset_left = 753.0
 offset_top = 292.0
 offset_right = 809.0
@@ -875,8 +903,10 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 10"
 script = ExtResource("31_qlhlv")
+id = 12
 
 [node name="Cam_11_btn" type="Button" parent="UI/CAMERA_UI/CameraButtonHolder" unique_id=1460339130]
+layout_mode = 0
 offset_left = 887.0
 offset_top = 271.0
 offset_right = 943.0
@@ -887,18 +917,30 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "CAM
 11"
 script = ExtResource("31_qlhlv")
+id = 13
+
+[node name="Camera_Layout" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=1915054478]
+position = Vector2(868, 490)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("26_lr7x4")
+metadata/_edit_lock_ = true
 
 [node name="Label" type="Label" parent="UI" unique_id=951086653]
-offset_left = 1045.0
-offset_top = -64.0
-offset_right = 1124.0
-offset_bottom = -33.0
+offset_left = 1041.0
+offset_top = 25.0
+offset_right = 1120.0
+offset_bottom = 56.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_font_sizes/font_size = 21
 text = "12 AM"
 
-[node name="camera_system" type="Node" parent="." unique_id=140659196 node_paths=PackedStringArray("cam_buttons")]
-script = ExtResource("29_3ll12")
-cam_buttons = [NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_01_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_2A_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_2B_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_3A_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_3B_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_4A_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_4B_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_05_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_06_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_07_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_08_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_09_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_10_btn"), NodePath("../UI/CAMERA_UI/CameraButtonHolder/Cam_11_btn")]
+[node name="CameraSystem" type="Node" parent="." unique_id=1924851642]
+
+[node name="MonitorController" type="Node" parent="CameraSystem" unique_id=414815894 node_paths=PackedStringArray("sprite")]
+script = ExtResource("32_pq7qh")
+sprite = NodePath("../../UI/Monitor")
+
+[node name="CameraSwitcher" type="Node" parent="CameraSystem" unique_id=772134747]
+script = ExtResource("35_ara2l")
 
 [editable path="player_3D"]
