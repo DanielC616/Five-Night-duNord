@@ -18,6 +18,8 @@ signal usage_changed(stacks:int)
 # and have a reference of it for a method
 var initial_power:float = 100
 var power:float
+var usage:int
+var _out_of_energy:bool = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -33,7 +35,43 @@ func _is_closed(location:CameraID.Id) -> bool:
 			if door.is_open:
 				return false
 	return true
+	
+func _count_stacks() -> int:
+	var stacks:int = 0
+	for door in doors:
+		if not door.is_open:
+			stacks +=1
+	if monitor.is_open:
+		stacks +=1
+	if flashlight.is_on:
+		stacks +=1
+	return stacks
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if _out_of_energy:
+		return
+	var stacks:int = _count_stacks()
+	if stacks != usage:
+		usage = stacks
+		usage_changed.emit(usage)
+	#in case of "why delta": its because _process runs every frame, so *delta
+	# effectively makes it drain per second
+	power = maxf(0.0,power-(base_drain + usage * drain_per_stack) * delta)
+	var percentage = _calculate_power_percentage(power)
+	power_changed.emit(percentage)
+	if power <= 0.0:
+		_blackout()
+
+func _calculate_power_percentage(val_power:float) -> int:
+	return roundi(val_power/initial_power)
+
+
+func _blackout():
+	_out_of_energy = true
+	usage = 0
+	usage_changed.emit(usage)
+	for door in doors:
+		door.lock_open()
+	flashlight.disable()
+	power_out.emit()

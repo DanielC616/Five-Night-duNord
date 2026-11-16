@@ -6,6 +6,7 @@ extends Node3D
 @onready var flash_light_clicked_off: AudioStreamPlayer = $FlashLightClickedOff
 @export var office:OfficeManager
 var _is_on:bool
+var _disabled:bool = false
 
 var is_on:bool:
 	get:
@@ -21,6 +22,9 @@ func _ready() -> void:
 
 
 func toggle_flashlight() -> void:
+	if _disabled:
+		return
+	
 	is_on = !is_on
 	if is_on:
 		#flashlight turning on
@@ -33,3 +37,11 @@ func toggle_flashlight() -> void:
 
 	
 		
+
+func disable():
+	if is_on:
+		toggle_flashlight()
+	_disabled = true
+
+func enable():
+	_disabled = false

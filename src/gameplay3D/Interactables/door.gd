@@ -21,8 +21,8 @@ extends Node3D
 
 
 var current_tween:Tween
-var bus:Node
 
+var _disabled:bool = false
 var _is_open:bool
 
 var is_open:bool:
@@ -35,12 +35,13 @@ var is_open:bool:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if owner and "event_bus" in owner:
-		bus = owner.event_bus
 	door_mesh.position = open_pos
 	is_open = true
 
 func toggle_door() -> void:
+	if _disabled:
+		#note for later, in this line, add a disabled door sound
+		return
 	
 	#security verification for valid mesh
 	if not is_instance_valid(door_mesh):
@@ -84,4 +85,9 @@ func _on_movement_finished() -> void:
 	if impact_audio_player and slam_loop_sound:
 		impact_audio_player.stream = slam_loop_sound
 		impact_audio_player.play()
-		
+
+
+func lock_open() -> void:
+	if not _is_open:
+		toggle_door()
+	_disabled = true
