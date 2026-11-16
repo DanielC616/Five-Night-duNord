@@ -9,5 +9,5 @@ func _init(manager: ScoreManager) -> void:
 func on_notify(event: StringName, _data: Dictionary) -> void:
 	if event == &"enemy_died":
 		score_manager.add_points(1)
-		print(1)
+		print(score_manager)
 		

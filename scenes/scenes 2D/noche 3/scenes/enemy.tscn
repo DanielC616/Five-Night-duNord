@@ -128,6 +128,7 @@ radius = 24.0
 height = 78.0
 
 [node name="Enemy" type="Node2D" unique_id=1655984016]
+scale = Vector2(3, 3)
 script = ExtResource("1_d2wji")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=585001608]

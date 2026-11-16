@@ -4,7 +4,18 @@ extends Subject
 
 var _observers: Array[Observer] = []
 
-# Called when the node enters the scene tree for the first time.
+@export var speed := 80.0
+var target: CharacterBody2D
+
+func _physics_process(delta: float) -> void:
+	if target:
+		if global_position > target.global_position:
+			$AnimatedSprite2D.flip_h = true
+			global_position += global_position.direction_to(target.global_position) * 200 * delta
+		else:
+			$AnimatedSprite2D.flip_h = false
+			global_position += global_position.direction_to(target.global_position) * 200 * delta
+		
 func _ready() -> void:
 	add_to_group("enemy")
 	var tween := create_tween().set_loops()
