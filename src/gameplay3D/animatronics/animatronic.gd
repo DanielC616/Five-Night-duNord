@@ -34,15 +34,20 @@ func _on_timer() -> void:
 		return
 	_on_opportunity()
 
+
 func _passes_roll() -> bool:
 	return randi_range(1,MAX_AI_LEVEL) <= ai_level
 	
+
+
 func _move_to(new_location:CameraID.Id) -> void:
 	var old_location = location
 	location = new_location
 	_show_pose()
 	_play_step_sound()
 	moved.emit(old_location, new_location)
+
+
 func enter_office() -> void:
 	_move_to(CameraID.Id.OFFICE)
 	entered_office.emit(self)
