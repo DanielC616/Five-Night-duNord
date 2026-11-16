@@ -31,6 +31,7 @@
 [ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="27_urcbu"]
 [ext_resource type="StyleBox" uid="uid://b1qi1638b6yqg" path="res://assets/ui/btn_normal.tres" id="28_3ptae"]
 [ext_resource type="Texture2D" uid="uid://b03sxqyrmg360" path="res://assets/ui/MonitorSprites/17.png" id="28_sv3py"]
+[ext_resource type="Script" uid="uid://bklqjp2sumy40" path="res://src/gameplay3D/Interactables/camera/static_overlay.gd" id="29_r12lx"]
 [ext_resource type="StyleBox" uid="uid://cjjdfdcuqut1y" path="res://assets/ui/btn_hover.tres" id="30_4guc2"]
 [ext_resource type="Script" uid="uid://d3nmjk2ct2m06" path="res://src/gameplay3D/Interactables/camera/camera_button.gd" id="31_qlhlv"]
 [ext_resource type="Script" uid="uid://gsnbyfwbyx0y" path="res://src/gameplay3D/Interactables/camera/monitor_controller.gd" id="32_pq7qh"]
@@ -713,13 +714,15 @@ scale = Vector2(1.000434, 1.2753906)
 texture = SubResource("ViewportTexture_c7bbg")
 metadata/_edit_lock_ = true
 
-[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734]
+[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734 node_paths=PackedStringArray("switcher")]
 modulate = Color(1, 1, 1, 0.42352942)
 position = Vector2(577.75, 329)
 scale = Vector2(10.11062, 12.84375)
 sprite_frames = SubResource("SpriteFrames_l7oo8")
 autoplay = "default"
 frame_progress = 0.20174523
+script = ExtResource("29_r12lx")
+switcher = NodePath("../../../CameraSystem/CameraSwitcher")
 
 [node name="CameraButtonHolder" type="Control" parent="UI/CAMERA_UI" unique_id=2017036331]
 anchors_preset = 0
