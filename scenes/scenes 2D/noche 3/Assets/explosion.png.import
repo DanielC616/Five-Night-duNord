@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctqr3oollb5cd"
-path="res://.godot/imported/tileset_B.png-0e698e2d1cae10efc12df0f66d7a01a5.ctex"
+uid="uid://c5fva1hlvfiqe"
+path="res://.godot/imported/explosion.png-01bcc8174b5fa6a245bb664a234e37ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 2/assets/mvmz/tileset_B.png"
-dest_files=["res://.godot/imported/tileset_B.png-0e698e2d1cae10efc12df0f66d7a01a5.ctex"]
+source_file="res://scenes/scenes 2D/noche 3/Assets/explosion.png"
+dest_files=["res://.godot/imported/explosion.png-01bcc8174b5fa6a245bb664a234e37ef.ctex"]
 
 [params]
 

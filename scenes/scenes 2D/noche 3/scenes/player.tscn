@@ -4,12 +4,24 @@
 [ext_resource type="PackedScene" uid="uid://drvcpnf2pxs2f" path="res://scenes/scenes 2D/noche 3/scenes/bullet.tscn" id="2_hoicu"]
 [ext_resource type="Texture2D" uid="uid://cxn7jlsaeirtu" path="res://scenes/scenes 2D/noche 3/Assets/Paco Base 2.png" id="2_j8cl4"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_exlg0"]
+atlas = ExtResource("2_j8cl4")
+region = Rect2(0, 128, 128, 128)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_hoicu"]
 atlas = ExtResource("2_j8cl4")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3bh6l"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exlg0")
+}],
+"loop": 1,
+"name": &"Angry",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hoicu")
@@ -29,7 +41,7 @@ bullet_scene = ExtResource("2_hoicu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1995074284]
 sprite_frames = SubResource("SpriteFrames_3bh6l")
-animation = &"Base"
+animation = &"Angry"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=557316008]
 position = Vector2(-9, 11)
