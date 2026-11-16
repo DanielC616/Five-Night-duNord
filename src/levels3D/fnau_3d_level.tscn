@@ -35,7 +35,9 @@
 [ext_resource type="Script" uid="uid://d3nmjk2ct2m06" path="res://src/gameplay3D/Interactables/camera/camera_button.gd" id="31_qlhlv"]
 [ext_resource type="Script" uid="uid://gsnbyfwbyx0y" path="res://src/gameplay3D/Interactables/camera/monitor_controller.gd" id="32_pq7qh"]
 [ext_resource type="Script" uid="uid://b8t1ydp0lhobk" path="res://src/gameplay3D/Interactables/camera/camera_switcher.gd" id="35_ara2l"]
-[ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office_manager.gd" id="37_v7gac"]
+[ext_resource type="Script" uid="uid://8xbkykkcxkku" path="res://src/levels3D/monitor_power_draw.gd" id="35_mid3t"]
+[ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
+[ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -939,10 +941,19 @@ text = "12 AM"
 script = ExtResource("32_pq7qh")
 sprite = NodePath("../../UI/Monitor")
 
+[node name="MonitorPowerDraw" type="Node" parent="CameraSystem/MonitorController" unique_id=91288790 node_paths=PackedStringArray("monitor", "power")]
+script = ExtResource("35_mid3t")
+monitor = NodePath("..")
+power = NodePath("../../../PowerSystem")
+
 [node name="CameraSwitcher" type="Node" parent="CameraSystem" unique_id=772134747]
 script = ExtResource("35_ara2l")
 
-[node name="OfficeManager" type="Node" parent="." unique_id=19694160]
+[node name="OfficeManager" type="Node" parent="." unique_id=19694160 node_paths=PackedStringArray("doors")]
 script = ExtResource("37_v7gac")
+doors = [NodePath("../Office/Doors/Left_Door"), NodePath("../Office/Doors/Right_Door")]
+
+[node name="PowerSystem" type="Node" parent="." unique_id=1201524496]
+script = ExtResource("37_mid3t")
 
 [editable path="player_3D"]
