@@ -38,6 +38,7 @@
 [ext_resource type="Script" uid="uid://8xbkykkcxkku" path="res://src/levels3D/monitor_power_draw.gd" id="35_mid3t"]
 [ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
+[ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -955,5 +956,8 @@ doors = [NodePath("../Office/Doors/Left_Door"), NodePath("../Office/Doors/Right_
 
 [node name="PowerSystem" type="Node" parent="." unique_id=1201524496]
 script = ExtResource("37_mid3t")
+
+[node name="JumpScareController" type="Node" parent="." unique_id=431876066]
+script = ExtResource("39_ms0kf")
 
 [editable path="player_3D"]

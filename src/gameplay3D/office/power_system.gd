@@ -15,6 +15,7 @@ func change_usage(stacks: int) -> void:
 	usage = maxi(0, usage + stacks)
 	usage_changed.emit(usage)
 	#print for debug
+	#little comment, it worked (only monitor for now)
 	#print("power usage has been changed")
 	
 

@@ -8,8 +8,9 @@ signal closed
 
 @export var sprite: AnimatedSprite2D
 
-var is_open := false
-var _busy := false
+var is_open:bool = false
+var _busy:bool = false
+var _disabled:bool = false
 
 func _ready() -> void:
 	sprite.hide()
@@ -20,6 +21,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle()
 
 func toggle() -> void:
+	if _disabled:
+		return
 	if _busy:
 		return
 	_busy = true
@@ -38,3 +41,9 @@ func toggle() -> void:
 		is_open = false
 		closed.emit()
 	_busy = false
+	
+func disable() -> void:
+	if is_open:
+		toggle()
+	_disabled = true
+	

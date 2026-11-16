@@ -7,9 +7,15 @@ const DOORS:Array[CameraID.Id] = [CameraID.Id.LEFT_DOOR,CameraID.Id.RIGHT_DOOR]
 
 @export var retreat_location: CameraID.Id
 
+@export var office:OfficeManager
+@export var monitor:MonitorController
+@export var grace_timer:Timer
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	super()
+	monitor.closed.connect(_on_monitor_closed)
+	entered_office.connect(_on_entered_office)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -22,14 +28,9 @@ func _on_opportunity() -> void:
 	var new_location = pick_next()
 	
 	if can_try_attack():
-		pass
-	
+		attempt_attack()
 	
 	_move_to(new_location)
-	pass
-
-# I realized to actually implement an animatronic, even a basic one, I still need
-# an office_manager, so development of this is likely to be in a few parts
 
 func can_try_attack() -> bool:
 	var can_try:bool = false
@@ -42,8 +43,22 @@ func can_try_attack() -> bool:
 func attempt_attack() -> void:
 	if not can_try_attack():
 		return
-	#this is the part where I need office manager, so its paused
-	attack()
+	#if the attack is blocked
+	if office._is_closed(location):
+		_move_to(retreat_location)
+	else: enter_office()
 
+func _on_grace_timeout() -> void:
+	if is_in_office():
+		attack()
+
+func _on_monitor_closed() -> void:
+	if is_in_office():
+		grace_timer.stop()
+		attack()
+		
+func _on_entered_office() -> void:
+	if monitor.is_open:
+		grace_timer.start()
 
 @abstract func pick_next() ->CameraID.Id
