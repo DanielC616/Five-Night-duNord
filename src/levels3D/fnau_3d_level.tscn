@@ -39,6 +39,7 @@
 [ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
+[ext_resource type="Script" uid="uid://dm82xgeowcglm" path="res://src/gameplay3D/animatronics/jumpscare_rig.gd" id="40_22jn4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -959,5 +960,13 @@ script = ExtResource("37_mid3t")
 
 [node name="JumpScareController" type="Node" parent="." unique_id=431876066]
 script = ExtResource("39_ms0kf")
+
+[node name="Animatronics" type="Node" parent="." unique_id=1929853074]
+
+[node name="Bonnie (Debug animatronic)" type="Node3D" parent="Animatronics" unique_id=1988794796]
+
+[node name="JumpscareRig" type="Node3D" parent="Animatronics/Bonnie (Debug animatronic)" unique_id=2122376212]
+script = ExtResource("40_22jn4")
+metadata/_custom_type_script = "uid://dm82xgeowcglm"
 
 [editable path="player_3D"]
