@@ -33,11 +33,17 @@ func _on_opportunity() -> void:
 
 func can_try_attack() -> bool:
 	var can_try:bool = false
-	if location == CameraID.Id.LEFT_DOOR or location == CameraID.Id.RIGHT_DOOR:
+	if location in DOORS:
 		can_try = true
 	return can_try
 	
 
+
+func attempt_attack() -> void:
+	if not can_try_attack():
+		return
+	#this is the part where I need office manager, so its paused
+	attack()
 
 
 @abstract func pick_next() ->CameraID.Id

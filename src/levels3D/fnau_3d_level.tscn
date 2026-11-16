@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://24exeuli2nfa" path="res://src/gameplay3D/Interactables/camera/security_camera.gd" id="6_kjb1p"]
 [ext_resource type="PackedScene" uid="uid://c270wmx504krs" path="res://src/gameplay3D/player/player_3d.tscn" id="7_i8yvm"]
 [ext_resource type="PackedScene" uid="uid://u23y6rjh50yk" path="res://assets/characters3D/animatronics/lowpoly_robots/scene.gltf" id="9_i77n8"]
-[ext_resource type="Script" uid="uid://bke5crvbrw3n3" path="res://src/gameplay3D/office_message_bus.gd" id="10_7h6wj"]
 [ext_resource type="Texture2D" uid="uid://d3d6a1xgwafcq" path="res://assets/ui/MonitorSprites/0.png" id="11_kos6s"]
 [ext_resource type="Texture2D" uid="uid://bce7oh28k25tq" path="res://assets/ui/MonitorSprites/1.png" id="12_3ptae"]
 [ext_resource type="Texture2D" uid="uid://q2uininjhrcc" path="res://assets/ui/MonitorSprites/2.png" id="13_3ll12"]
@@ -36,6 +35,7 @@
 [ext_resource type="Script" uid="uid://d3nmjk2ct2m06" path="res://src/gameplay3D/Interactables/camera/camera_button.gd" id="31_qlhlv"]
 [ext_resource type="Script" uid="uid://gsnbyfwbyx0y" path="res://src/gameplay3D/Interactables/camera/monitor_controller.gd" id="32_pq7qh"]
 [ext_resource type="Script" uid="uid://b8t1ydp0lhobk" path="res://src/gameplay3D/Interactables/camera/camera_switcher.gd" id="35_ara2l"]
+[ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office_manager.gd" id="37_v7gac"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -643,9 +643,11 @@ mesh = SubResource("ArrayMesh_18qfq")
 
 [node name="Right_Door" parent="Office/Doors" unique_id=375318413 instance=ExtResource("5_37a8p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.385783, 2.2772105, -4.9933667)
+location = 15
 
 [node name="Left_Door" parent="Office/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
 transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, -3.4353726, 2.2535734, 4.489829)
+location = 14
 
 [node name="Testing_animatronic2" type="MeshInstance3D" parent="Office" unique_id=1061676034]
 transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, -13.864884, 3.8194847, 17.684368)
@@ -660,7 +662,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.47157156, 1
 monitor = NodePath("../CameraSystem/MonitorController")
 
 [node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="2" unique_id=268094023 node_paths=PackedStringArray("event_bus")]
-event_bus = NodePath("../../../Office_Message_Bus")
+event_bus = NodePath("")
 
 [node name="ColorRect" parent="player_3D/CanvasLayer" parent_id_path=PackedInt32Array(1968174067, 457025436) index="0" unique_id=1633465381]
 metadata/_edit_lock_ = true
@@ -680,9 +682,6 @@ script = ExtResource("6_kjb1p")
 
 [node name="Placeholder_bots" parent="." unique_id=1391954374 instance=ExtResource("9_i77n8")]
 transform = Transform3D(-0.014220865, 0, -0.9994435, 0, 0.48372713, 0, 0.42602402, 0, -0.033361845, -8.995016, -0.23241484, -0.29353237)
-
-[node name="Office_Message_Bus" type="Node" parent="." unique_id=507865706]
-script = ExtResource("10_7h6wj")
 
 [node name="Temporary_Gameplay_Holder" type="Node3D" parent="." unique_id=2002594916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2624118)
@@ -945,5 +944,8 @@ sprite = NodePath("../../UI/Monitor")
 
 [node name="CameraSwitcher" type="Node" parent="CameraSystem" unique_id=772134747]
 script = ExtResource("35_ara2l")
+
+[node name="OfficeManager" type="Node" parent="." unique_id=19694160]
+script = ExtResource("37_v7gac")
 
 [editable path="player_3D"]

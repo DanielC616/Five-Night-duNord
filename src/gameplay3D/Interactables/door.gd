@@ -1,9 +1,9 @@
 class_name Door
 extends Node3D
 
-enum Side {LEFT,RIGHT}
 
-@export var door_side:Door.Side = Side.RIGHT
+
+@export var location:CameraID.Id
 
 @export_group("Transitions")
 @export var door_mesh:MeshInstance3D
@@ -31,7 +31,6 @@ var is_open:bool:
 	set(value):
 		if _is_open != value:
 			_is_open = value
-			_sync_with_bus()
 
 
 # Called when the node enters the scene tree for the first time.
@@ -86,10 +85,3 @@ func _on_movement_finished() -> void:
 		impact_audio_player.stream = slam_loop_sound
 		impact_audio_player.play()
 		
-func _sync_with_bus() -> void:
-	if not bus:
-		return
-	if door_side == Side.LEFT:
-		bus.is_left_door_open = _is_open
-	elif door_side == Side.RIGHT:
-		bus.is_right_door_open = _is_open

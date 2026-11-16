@@ -4,7 +4,7 @@ extends Node3D
 @onready var flash_light: SpotLight3D = $FlashLight
 @onready var flash_light_clicked_on: AudioStreamPlayer = $FlashLightClickedOn
 @onready var flash_light_clicked_off: AudioStreamPlayer = $FlashLightClickedOff
-@export var event_bus:Node
+@export var office:OfficeManager
 var _is_on:bool
 
 var is_on:bool:
@@ -13,7 +13,7 @@ var is_on:bool:
 	set(value):
 		if _is_on != value:
 			_is_on = value
-			_sync_with_bus()
+			
 
 func _ready() -> void:
 	is_on = false
@@ -33,7 +33,3 @@ func toggle_flashlight() -> void:
 
 	
 		
-func _sync_with_bus() -> void:
-	if event_bus:
-		event_bus.is_flashlight_on = _is_on
-		print("yay, worked")

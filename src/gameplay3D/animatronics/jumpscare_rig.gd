@@ -3,6 +3,9 @@ class_name JumpscareRig extends Node3D
 # the idea behind this class is to have a copy of the office somewhere else separate with a rig to
 #animate a jumpscare
 #it will take over the player's camera with make_current()
+# i forgor to mention it last time, but the idea came from the Batman arkham games
+# where the game has stuff happen offscreen in different rooms then actual geometry for
+# the Riddler calls and death screens where villains taunt you after death
 @export var camera: Camera3D
 @export var animation_player: AnimationPlayer
 @export var animation_name: StringName = "jumpscare"
