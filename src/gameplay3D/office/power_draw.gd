@@ -10,3 +10,4 @@ func set_active(val: bool) -> void:
 		return
 	_active = val
 	power.change_usage(stacks if val else -stacks)
+	print("power draw is working")
