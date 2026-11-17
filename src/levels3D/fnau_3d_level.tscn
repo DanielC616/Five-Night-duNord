@@ -34,6 +34,7 @@
 [ext_resource type="StyleBox" uid="uid://cjjdfdcuqut1y" path="res://assets/ui/btn_hover.tres" id="30_4guc2"]
 [ext_resource type="Script" uid="uid://d3nmjk2ct2m06" path="res://src/gameplay3D/Interactables/camera/camera_button.gd" id="31_qlhlv"]
 [ext_resource type="Script" uid="uid://gsnbyfwbyx0y" path="res://src/gameplay3D/Interactables/camera/monitor_controller.gd" id="32_pq7qh"]
+[ext_resource type="Script" uid="uid://d2s4e0pf2x34c" path="res://src/gameplay3D/ui/label.gd" id="34_exeyv"]
 [ext_resource type="Script" uid="uid://b8t1ydp0lhobk" path="res://src/gameplay3D/Interactables/camera/camera_switcher.gd" id="35_ara2l"]
 [ext_resource type="Script" uid="uid://8xbkykkcxkku" path="res://src/levels3D/monitor_power_draw.gd" id="35_mid3t"]
 [ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
@@ -929,7 +930,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("26_lr7x4")
 metadata/_edit_lock_ = true
 
-[node name="Label" type="Label" parent="UI" unique_id=951086653]
+[node name="TimeLabel" type="Label" parent="UI" unique_id=951086653]
 offset_left = 1041.0
 offset_top = 25.0
 offset_right = 1120.0
@@ -937,6 +938,16 @@ offset_bottom = 56.0
 theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_font_sizes/font_size = 21
 text = "12 AM"
+
+[node name="Label" type="Label" parent="UI" unique_id=1589009702]
+offset_left = 26.0
+offset_top = 600.0
+offset_right = 100.0
+offset_bottom = 649.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_font_sizes/font_size = 33
+text = "99%"
+script = ExtResource("34_exeyv")
 
 [node name="CameraSystem" type="Node" parent="." unique_id=1924851642]
 
