@@ -41,7 +41,8 @@
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
 [ext_resource type="Script" uid="uid://dm82xgeowcglm" path="res://src/gameplay3D/animatronics/jumpscare_rig.gd" id="40_22jn4"]
-[ext_resource type="PackedScene" uid="uid://dvogix3u6oqvq" path="res://assets/characters3D/animatronics/T-Pose.fbx" id="41_xyl13"]
+[ext_resource type="PackedScene" uid="uid://drxqx8embkpnl" path="res://assets/characters3D/animatronics/lino/AnimatronicBaseTemplateONEOBJECT11.fbx" id="42_exeyv"]
+[ext_resource type="AnimationLibrary" uid="uid://0bgorihavw7q" path="res://assets/characters3D/animatronics/animations/zombie attack.fbx" id="43_dkcnw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -981,8 +982,12 @@ script = ExtResource("39_ms0kf")
 script = ExtResource("40_22jn4")
 metadata/_custom_type_script = "uid://dm82xgeowcglm"
 
-[node name="T-Pose" parent="." unique_id=1901239739 instance=ExtResource("41_xyl13")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.2221153, 0.7095064, -4.6057105)
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="." unique_id=2086135451 instance=ExtResource("42_exeyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5606344, -2.8700378)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="AnimatronicBaseTemplateONEOBJECT11" unique_id=86333189]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+autoplay = &"zombie attack/mixamo_com"
 
 [connection signal="power_changed" from="PowerSystem" to="UI/Label" method="_on_power_system_power_changed"]
 

@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
-uid="uid://dvogix3u6oqvq"
-path="res://.godot/imported/T-Pose.fbx-4aa36c4b9c4e0e1f1203dc041984e3a2.scn"
+type="AnimationLibrary"
+uid="uid://b5i5h04vvssj5"
+path="res://.godot/imported/zombie scream.fbx-ac480c24c1262412346c77d7a1d25fa8.res"
 
 [deps]
 
-source_file="res://assets/characters3D/animatronics/T-Pose.fbx"
-dest_files=["res://.godot/imported/T-Pose.fbx-4aa36c4b9c4e0e1f1203dc041984e3a2.scn"]
+source_file="res://assets/characters3D/animatronics/animations/zombie scream.fbx"
+dest_files=["res://.godot/imported/zombie scream.fbx-ac480c24c1262412346c77d7a1d25fa8.res"]
 
 [params]
 
@@ -39,13 +39,7 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={
-"nodes": {
-"PATH:Skeleton3D": {
-"retarget/bone_map": Resource("uid://lfd7ofr1lger", "res://assets/characters3D/animatronics/new_bone_map.tres")
-}
-}
-}
+_subresources={}
 fbx/importer=0
 fbx/allow_geometry_helper_nodes=false
 fbx/embedded_image_handling=1
