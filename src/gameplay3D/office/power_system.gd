@@ -33,4 +33,4 @@ func _process(delta: float) -> void:
 	
 
 func _calculate_power_percentage(val_power:float) -> int:
-	return roundi(val_power/initial_power)
+	return roundi(val_power/initial_power)*100
