@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqf040lq6cmtu"]
 
-[ext_resource type="Texture2D" uid="uid://ctqr3oollb5cd" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/SuperRetroWorld_InteriorPack_Full/SuperRetroWorld_InteriorPack_Full/rpgmaker/mvmz/tileset_B.png" id="1_2ahk7"]
+[ext_resource type="Texture2D" uid="uid://rmrfr8qit0ov" path="res://scenes/scenes 2D/noche 2/assets/vxace/tileset_B.png" id="1_2ahk7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cdt45"]
 size = Vector2(20, 27)
