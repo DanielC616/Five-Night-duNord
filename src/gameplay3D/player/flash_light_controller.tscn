@@ -19,5 +19,6 @@ spot_angle_attenuation = 3.0
 
 [node name="FlashLightClickedOff" type="AudioStreamPlayer" parent="." unique_id=434660646]
 
-[node name="Node" type="Node" parent="." unique_id=294980990]
+[node name="FlashLightPowerDraw" type="Node" parent="." unique_id=294980990 node_paths=PackedStringArray("flashlight")]
 script = ExtResource("2_jb5ys")
+flashlight = NodePath("..")

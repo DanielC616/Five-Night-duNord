@@ -670,6 +670,12 @@ mesh = SubResource("ArrayMesh_55hfa")
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.47157156, 1.8194404, 0)
 monitor = NodePath("../CameraSystem/MonitorController")
 
+[node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="2" unique_id=268094023 node_paths=PackedStringArray("office")]
+office = NodePath("../../../OfficeManager")
+
+[node name="FlashLightPowerDraw" parent="player_3D/head/FlashLightController" index="3" unique_id=294980990 node_paths=PackedStringArray("power")]
+power = NodePath("../../../../PowerSystem")
+
 [node name="ColorRect" parent="player_3D/CanvasLayer" parent_id_path=PackedInt32Array(1968174067, 457025436) index="0" unique_id=1633465381]
 metadata/_edit_lock_ = true
 
@@ -1001,3 +1007,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, 0, 0)
 [connection signal="power_changed" from="PowerSystem" to="UI/Label" method="_on_power_system_power_changed"]
 
 [editable path="player_3D"]
+[editable path="player_3D/head/FlashLightController"]

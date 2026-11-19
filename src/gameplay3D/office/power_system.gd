@@ -17,6 +17,7 @@ func change_usage(stacks: int) -> void:
 	#print for debug
 	#little comment, it worked (only monitor for now)
 	print("power usage has been changed")
+	print(usage)
 	
 
 
@@ -30,7 +31,7 @@ func _process(delta: float) -> void:
 	var percentage = roundi(power)
 	power_changed.emit(percentage)
 	#print(power)
-	print (percentage)
+
 	
 
 func _calculate_power_percentage(val_power:float) -> int:
