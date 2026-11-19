@@ -11,12 +11,13 @@ extends Node3D
 @export var closed_pos:Vector3 = Vector3.ZERO
 @export var door_speed:float
 
-@export_group("Audio")
-@export var movement_audio_player:AudioStreamPlayer3D
-@export var impact_audio_player:AudioStreamPlayer3D
-@export var open_loop_sound:AudioStream
-@export var close_loop_sound:AudioStream
-@export var slam_loop_sound:AudioStream
+
+@onready var impact_audio_player: AudioStreamPlayer3D = $ImpactAudio
+@onready var movement_audio_player: AudioStreamPlayer3D = $MovementAudio
+
+@onready var open_loop_sound: AudioStreamPlayer = $OpenLoopSound
+@onready var close_loop_sound: AudioStreamPlayer = $CloseLoopSound
+@onready var slam_loop_sound: AudioStreamPlayer = $SlamLoopSound
 
 
 

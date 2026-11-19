@@ -46,7 +46,10 @@ data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1,
 
 [node name="door" type="Node3D" unique_id=375318413 node_paths=PackedStringArray("door_mesh")]
 script = ExtResource("1_n7pha")
+location = null
 door_mesh = NodePath("door")
+open_pos = null
+closed_pos = null
 door_speed = 1.0
 
 [node name="door" type="MeshInstance3D" parent="." unique_id=811409977]
@@ -57,3 +60,14 @@ mesh = SubResource("ArrayMesh_bx8cj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="door/StaticBody3D" unique_id=756780081]
 shape = SubResource("ConcavePolygonShape3D_ncu6q")
+
+[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="." unique_id=1998768878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.183599, 0)
+
+[node name="MovementAudio" type="AudioStreamPlayer3D" parent="." unique_id=795663511]
+
+[node name="OpenLoopSound" type="AudioStreamPlayer" parent="." unique_id=1138757696]
+
+[node name="CloseLoopSound" type="AudioStreamPlayer" parent="." unique_id=374600139]
+
+[node name="SlamLoopSound" type="AudioStreamPlayer" parent="." unique_id=556206968]
