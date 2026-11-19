@@ -19,7 +19,7 @@ const open_loop_sound = preload("res://assets/audio/sfx/doors/heavy_door_open-cl
 const close_loop_sound = preload("res://assets/audio/sfx/doors/Movement.wav")
 const slam_loop_sound = preload("res://assets/audio/sfx/doors/Slam.wav")
 
-const SLAM_LEAD_TIME := 0.3
+const SLAM_LEAD_TIME:float = 0.3
 
 
 
