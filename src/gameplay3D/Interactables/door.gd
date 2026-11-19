@@ -15,9 +15,11 @@ extends Node3D
 @onready var impact_audio_player: AudioStreamPlayer3D = $ImpactAudio
 @onready var movement_audio_player: AudioStreamPlayer3D = $MovementAudio
 
-@onready var open_loop_sound = preload("res://assets/audio/sfx/doors/heavy_door_open-close_1.ogg")
-@onready var close_loop_sound = preload("res://assets/audio/sfx/doors/Movement.mp3")
-@onready var slam_loop_sound = preload("res://assets/audio/sfx/doors/Slam.mp3")
+const open_loop_sound = preload("res://assets/audio/sfx/doors/heavy_door_open-close_1.ogg")
+const close_loop_sound = preload("res://assets/audio/sfx/doors/Movement.wav")
+const slam_loop_sound = preload("res://assets/audio/sfx/doors/Slam.wav")
+
+const SLAM_LEAD_TIME := 0.3
 
 
 
@@ -69,8 +71,10 @@ func toggle_door() -> void:
 	current_tween.set_ease(Tween.EASE_IN)
 	
 	current_tween.tween_property(door_mesh,"position",target_pos,door_speed)
-	#le hace delay, llama on_movement_finished apenas acabe la animacion de abrir/cerrar
-	current_tween.tween_callback(_on_movement_finished)
+	
+	if not _is_open:
+		# fires the slam sound slightlu before
+		get_tree().create_timer(max(door_speed - SLAM_LEAD_TIME, 0.0)).timeout.connect(_play_slam)
 
 func _play_movement_sound() -> void:
 	if not movement_audio_player:
@@ -83,15 +87,12 @@ func _play_movement_sound() -> void:
 	movement_audio_player.play()
 	
 	
-func _on_movement_finished() -> void:
-	#acaba el loop de sonido del movimiento
-	#if movement_audio_player:
-	#	movement_audio_player.stop()
-	if not _is_open:
-		if impact_audio_player and slam_loop_sound:
-			impact_audio_player.stream = slam_loop_sound
-			impact_audio_player.play()
 
+func _play_slam() -> void:
+	if _is_open:  # door was reopened in the meantime, skip
+		return
+	impact_audio_player.stream = slam_loop_sound
+	impact_audio_player.play()
 
 func lock_open() -> void:
 	if not _is_open:
