@@ -4,7 +4,8 @@ const POINTS := {
 	"Perfect": 500,   
 	"Good": 250,       
 	"OK": 100,        
-	"Miss": -200
+	"Miss": -200,
+	"No Hit": -200
 }
 
 var total: int = 0

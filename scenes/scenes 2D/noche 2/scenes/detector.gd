@@ -12,6 +12,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("LeftRhythmInput") and !$LeftArea.has_overlapping_areas() or Input.is_action_just_pressed("RightRhythmInput") and !$LeftArea.has_overlapping_areas():
+		note_hit.emit(get_rating(-200))
 	if Input.is_action_just_pressed("LeftRhythmInput") and $LeftArea.has_overlapping_areas():
 		var area: Area2D = $LeftArea.get_overlapping_areas()[0]
 		var error := absf(area.global_position.y - $LeftArea/LeftCollision.global_position.y)
@@ -28,6 +30,8 @@ func _process(delta: float) -> void:
 	
 
 func get_rating(error: float) -> String:
+	if error == -200:
+		return "No Hit"
 	if error <= perfect_range:
 		print("Perfect")
 		return "Perfect"
