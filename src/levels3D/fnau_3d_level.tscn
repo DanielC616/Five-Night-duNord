@@ -43,6 +43,8 @@
 [ext_resource type="Script" uid="uid://dm82xgeowcglm" path="res://src/gameplay3D/animatronics/jumpscare_rig.gd" id="40_22jn4"]
 [ext_resource type="PackedScene" uid="uid://drxqx8embkpnl" path="res://assets/characters3D/animatronics/lino/AnimatronicBaseTemplateONEOBJECT11.fbx" id="42_exeyv"]
 [ext_resource type="AnimationLibrary" uid="uid://0bgorihavw7q" path="res://assets/characters3D/animatronics/animations/zombie attack.fbx" id="43_dkcnw"]
+[ext_resource type="PackedScene" uid="uid://ubrgbu2cv14t" path="res://assets/characters3D/animatronics/pizza/PizzaAnimatronic.fbx" id="44_fsw4j"]
+[ext_resource type="AnimationLibrary" uid="uid://b5i5h04vvssj5" path="res://assets/characters3D/animatronics/animations/zombie scream.fbx" id="44_sv3py"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -987,7 +989,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5606344, -2.8700378)
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="AnimatronicBaseTemplateONEOBJECT11" unique_id=86333189]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
+"libraries/zombie scream" = ExtResource("44_sv3py")
 autoplay = &"zombie attack/mixamo_com"
+
+[node name="PizzaAnimatronic" parent="." unique_id=1905060485 instance=ExtResource("44_fsw4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, 0, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="PizzaAnimatronic" unique_id=1670608198]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
 
 [connection signal="power_changed" from="PowerSystem" to="UI/Label" method="_on_power_system_power_changed"]
 
