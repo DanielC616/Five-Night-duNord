@@ -653,10 +653,15 @@ mesh = SubResource("ArrayMesh_18qfq")
 [node name="Right_Door" parent="Office/Doors" unique_id=375318413 instance=ExtResource("5_37a8p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.385783, 2.2772105, -4.9933667)
 location = 15
+open_pos = Vector3(0, 4, 0)
+closed_pos = Vector3(0, 0, 0)
 
 [node name="Left_Door" parent="Office/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
 transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, -3.4353726, 2.2535734, 4.489829)
 location = 14
+open_pos = Vector3(0, 4, 0)
+closed_pos = Vector3(0, 0, 0)
+door_speed = 0.5
 
 [node name="Testing_animatronic2" type="MeshInstance3D" parent="Office" unique_id=1061676034]
 transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, -13.864884, 3.8194847, 17.684368)

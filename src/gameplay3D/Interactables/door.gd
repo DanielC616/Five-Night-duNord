@@ -15,9 +15,9 @@ extends Node3D
 @onready var impact_audio_player: AudioStreamPlayer3D = $ImpactAudio
 @onready var movement_audio_player: AudioStreamPlayer3D = $MovementAudio
 
-@onready var open_loop_sound: AudioStreamPlayer = $OpenLoopSound
-@onready var close_loop_sound: AudioStreamPlayer = $CloseLoopSound
-@onready var slam_loop_sound: AudioStreamPlayer = $SlamLoopSound
+@onready var open_loop_sound = preload("res://assets/audio/sfx/doors/heavy_door_open-close_1.ogg")
+@onready var close_loop_sound = preload("res://assets/audio/sfx/doors/Movement.mp3")
+@onready var slam_loop_sound = preload("res://assets/audio/sfx/doors/Slam.mp3")
 
 
 
@@ -75,17 +75,22 @@ func toggle_door() -> void:
 func _play_movement_sound() -> void:
 	if not movement_audio_player:
 		return
-	movement_audio_player.stream = open_loop_sound if _is_open else close_loop_sound
+	
+	if _is_open:
+		movement_audio_player.stream = open_loop_sound
+	else:
+		movement_audio_player.stream = close_loop_sound
 	movement_audio_player.play()
 	
 	
 func _on_movement_finished() -> void:
 	#acaba el loop de sonido del movimiento
-	if movement_audio_player:
-		movement_audio_player.stop()
-	if impact_audio_player and slam_loop_sound:
-		impact_audio_player.stream = slam_loop_sound
-		impact_audio_player.play()
+	#if movement_audio_player:
+	#	movement_audio_player.stop()
+	if not _is_open:
+		if impact_audio_player and slam_loop_sound:
+			impact_audio_player.stream = slam_loop_sound
+			impact_audio_player.play()
 
 
 func lock_open() -> void:
