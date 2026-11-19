@@ -9,7 +9,8 @@ extends Node3D
 @export var door_mesh:MeshInstance3D
 @export var open_pos:Vector3 = Vector3(0,4,0)
 @export var closed_pos:Vector3 = Vector3.ZERO
-@export var door_speed:float
+
+const door_speed:float = 0.4
 
 
 @onready var impact_audio_player: AudioStreamPlayer3D = $ImpactAudio
