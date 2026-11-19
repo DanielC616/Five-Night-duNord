@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://coxpiwa0nrnua"]
 
-[ext_resource type="Texture2D" uid="uid://rmrfr8qit0ov" path="res://scenes/scenes 2D/noche 2/assets/vxace/tileset_B.png" id="1_u2jk1"]
+[ext_resource type="Texture2D" uid="uid://c6fljhuwkplu8" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/SuperRetroWorld_InteriorPack_Full/SuperRetroWorld_InteriorPack_Full/atlas_16x.png" id="1_u2jk1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_42g4v"]
 size = Vector2(34, 74)
