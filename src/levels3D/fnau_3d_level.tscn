@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cy5vu2cneajaq" path="res://src/levels3D/fnau_3d_level.gd" id="1_dwe22"]
 [ext_resource type="Texture2D" uid="uid://vwsvrcad05ek" path="res://assets/World3D/Office_3D/FNAU_Office2_is-there-a-lore-reason-why-my-game-is-taking-a-long-time-to-v0-mdjpj2gs0ffe1.webp" id="2_37a8p"]
 [ext_resource type="PackedScene" uid="uid://bh7fg2i4dvkcl" path="res://src/gameplay3D/Interactables/lever.tscn" id="4_37a8p"]
+[ext_resource type="Script" uid="uid://cgfpmopyxlrwh" path="res://src/gameplay3D/office/door_draw.gd" id="5_7fgjg"]
 [ext_resource type="PackedScene" uid="uid://dijvpj5s3rxax" path="res://src/gameplay3D/Interactables/door.tscn" id="5_37a8p"]
 [ext_resource type="Script" uid="uid://24exeuli2nfa" path="res://src/gameplay3D/Interactables/camera/security_camera.gd" id="6_kjb1p"]
 [ext_resource type="PackedScene" uid="uid://c270wmx504krs" path="res://src/gameplay3D/player/player_3d.tscn" id="7_i8yvm"]
@@ -656,11 +657,23 @@ location = 15
 open_pos = Vector3(0, 4, 0)
 closed_pos = Vector3(0, 0, 0)
 
+[node name="DoorPowerDraw" type="Node" parent="Office/Doors/Right_Door" unique_id=2067873972 node_paths=PackedStringArray("door", "power")]
+script = ExtResource("5_7fgjg")
+door = NodePath("..")
+power = NodePath("../../../../PowerSystem")
+metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
+
 [node name="Left_Door" parent="Office/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
 transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, -3.4353726, 2.2535734, 4.489829)
 location = 14
 open_pos = Vector3(0, 4, 0)
 closed_pos = Vector3(0, 0, 0)
+
+[node name="DoorPowerDraw" type="Node" parent="Office/Doors/Left_Door" unique_id=899339680 node_paths=PackedStringArray("door", "power")]
+script = ExtResource("5_7fgjg")
+door = NodePath("..")
+power = NodePath("../../../../PowerSystem")
+metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
 
 [node name="Testing_animatronic2" type="MeshInstance3D" parent="Office" unique_id=1061676034]
 transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, -13.864884, 3.8194847, 17.684368)
@@ -676,9 +689,6 @@ monitor = NodePath("../CameraSystem/MonitorController")
 
 [node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="2" unique_id=268094023 node_paths=PackedStringArray("office")]
 office = NodePath("../../../OfficeManager")
-
-[node name="FlashLightPowerDraw" parent="player_3D/head/FlashLightController" index="3" unique_id=294980990 node_paths=PackedStringArray("power")]
-power = NodePath("../../../../PowerSystem")
 
 [node name="ColorRect" parent="player_3D/CanvasLayer" parent_id_path=PackedInt32Array(1968174067, 457025436) index="0" unique_id=1633465381]
 metadata/_edit_lock_ = true

@@ -1,6 +1,8 @@
 class_name Door
 extends Node3D
 
+signal open
+signal closed
 
 
 @export var location:CameraID.Id
@@ -72,6 +74,7 @@ func toggle_door() -> void:
 	current_tween.set_ease(Tween.EASE_IN)
 	
 	current_tween.tween_property(door_mesh,"position",target_pos,door_speed)
+	current_tween.tween_callback(_emit_signal)
 	
 	if not _is_open:
 		# fires the slam sound slightlu before
@@ -94,6 +97,16 @@ func _play_slam() -> void:
 		return
 	impact_audio_player.stream = slam_loop_sound
 	impact_audio_player.play()
+	
+
+func _emit_signal():
+	if _is_open:
+		open.emit()
+		
+	else:
+		closed.emit()
+		
+
 
 func lock_open() -> void:
 	if not _is_open:
