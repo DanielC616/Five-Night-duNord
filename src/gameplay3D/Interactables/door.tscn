@@ -46,11 +46,7 @@ data = PackedVector3Array(-1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1,
 
 [node name="door" type="Node3D" unique_id=375318413 node_paths=PackedStringArray("door_mesh")]
 script = ExtResource("1_n7pha")
-location = null
 door_mesh = NodePath("door")
-open_pos = null
-closed_pos = null
-door_speed = 1.0
 
 [node name="door" type="MeshInstance3D" parent="." unique_id=811409977]
 transform = Transform3D(1.4543759, 0, 0, 0, 2.2642117, 0, 0, 0, 0.21988402, 0, 0, 0)

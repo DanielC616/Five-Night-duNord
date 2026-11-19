@@ -38,6 +38,7 @@
 [ext_resource type="Script" uid="uid://d2s4e0pf2x34c" path="res://src/gameplay3D/ui/label.gd" id="34_exeyv"]
 [ext_resource type="Script" uid="uid://b8t1ydp0lhobk" path="res://src/gameplay3D/Interactables/camera/camera_switcher.gd" id="35_ara2l"]
 [ext_resource type="Script" uid="uid://8xbkykkcxkku" path="res://src/levels3D/monitor_power_draw.gd" id="35_mid3t"]
+[ext_resource type="Script" uid="uid://82xreikuf6c5" path="res://src/gameplay3D/office/usage_stacks.gd" id="36_d6xe1"]
 [ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
@@ -654,25 +655,23 @@ mesh = SubResource("ArrayMesh_18qfq")
 [node name="Right_Door" parent="Office/Doors" unique_id=375318413 instance=ExtResource("5_37a8p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.385783, 2.2772105, -4.9933667)
 location = 15
-open_pos = Vector3(0, 4, 0)
-closed_pos = Vector3(0, 0, 0)
 
 [node name="DoorPowerDraw" type="Node" parent="Office/Doors/Right_Door" unique_id=2067873972 node_paths=PackedStringArray("door", "power")]
 script = ExtResource("5_7fgjg")
 door = NodePath("..")
 power = NodePath("../../../../PowerSystem")
+stacks = 10
 metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
 
 [node name="Left_Door" parent="Office/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
 transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, -3.4353726, 2.2535734, 4.489829)
 location = 14
-open_pos = Vector3(0, 4, 0)
-closed_pos = Vector3(0, 0, 0)
 
 [node name="DoorPowerDraw" type="Node" parent="Office/Doors/Left_Door" unique_id=899339680 node_paths=PackedStringArray("door", "power")]
 script = ExtResource("5_7fgjg")
 door = NodePath("..")
 power = NodePath("../../../../PowerSystem")
+stacks = 4
 metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
 
 [node name="Testing_animatronic2" type="MeshInstance3D" parent="Office" unique_id=1061676034]
@@ -689,6 +688,10 @@ monitor = NodePath("../CameraSystem/MonitorController")
 
 [node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="2" unique_id=268094023 node_paths=PackedStringArray("office")]
 office = NodePath("../../../OfficeManager")
+
+[node name="FlashlightPowerDraw" parent="player_3D/head/FlashLightController" index="3" unique_id=164169107 node_paths=PackedStringArray("flashlight", "power")]
+flashlight = NodePath("..")
+power = NodePath("../../../../PowerSystem")
 
 [node name="ColorRect" parent="player_3D/CanvasLayer" parent_id_path=PackedInt32Array(1968174067, 457025436) index="0" unique_id=1633465381]
 metadata/_edit_lock_ = true
@@ -962,7 +965,7 @@ theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_font_sizes/font_size = 21
 text = "12 AM"
 
-[node name="Label" type="Label" parent="UI" unique_id=1589009702]
+[node name="PowerPercentage" type="Label" parent="UI" unique_id=1589009702]
 offset_left = 26.0
 offset_top = 600.0
 offset_right = 100.0
@@ -971,6 +974,15 @@ theme_override_fonts/font = ExtResource("27_urcbu")
 theme_override_font_sizes/font_size = 33
 text = "99%"
 script = ExtResource("34_exeyv")
+
+[node name="UsageStacks" type="Label" parent="UI" unique_id=532769092]
+offset_left = 29.0
+offset_top = 641.0
+offset_right = 109.0
+offset_bottom = 697.0
+theme_override_font_sizes/font_size = 38
+text = "s"
+script = ExtResource("36_d6xe1")
 
 [node name="CameraSystem" type="Node" parent="." unique_id=1924851642]
 
@@ -1018,7 +1030,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, 0, 0)
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="PizzaAnimatronic" unique_id=1670608198]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
 
-[connection signal="power_changed" from="PowerSystem" to="UI/Label" method="_on_power_system_power_changed"]
+[connection signal="power_changed" from="PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
+[connection signal="usage_changed" from="PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
 
 [editable path="player_3D"]
 [editable path="player_3D/head/FlashLightController"]

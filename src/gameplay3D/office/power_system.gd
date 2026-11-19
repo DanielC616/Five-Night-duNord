@@ -23,6 +23,7 @@ func change_usage(stacks: int) -> void:
 
 func _ready() -> void:
 	power = initial_power
+	
 
 
 func _process(delta: float) -> void:

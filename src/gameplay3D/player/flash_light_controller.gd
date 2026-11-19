@@ -9,7 +9,7 @@ signal turned_off
 @onready var flash_light_clicked_off: AudioStreamPlayer = $FlashLightClickedOff
 @export var office:OfficeManager
 
-var _is_on:bool
+var _is_on:bool = false
 var _disabled:bool = false
 
 var is_on:bool:

@@ -1,4 +1,4 @@
-class_name PowerDraw extends Node
+@abstract class_name PowerDraw extends Node
 
 @export var power: PowerSystem
 @export var stacks:int = 1
