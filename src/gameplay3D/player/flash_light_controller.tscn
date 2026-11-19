@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bgq18p6plhpg3"]
 
 [ext_resource type="Script" uid="uid://cos23y6bwtl1v" path="res://src/gameplay3D/player/flash_light_controller.gd" id="1_alq48"]
+[ext_resource type="Script" uid="uid://dv2eup7t7olxn" path="res://src/gameplay3D/office/flash_light_draw.gd" id="2_jb5ys"]
 
 [node name="FlashLightController" type="Node3D" unique_id=268094023]
 script = ExtResource("1_alq48")
@@ -17,3 +18,6 @@ spot_angle_attenuation = 3.0
 [node name="FlashLightClickedOn" type="AudioStreamPlayer" parent="." unique_id=1557549183]
 
 [node name="FlashLightClickedOff" type="AudioStreamPlayer" parent="." unique_id=434660646]
+
+[node name="Node" type="Node" parent="." unique_id=294980990]
+script = ExtResource("2_jb5ys")
