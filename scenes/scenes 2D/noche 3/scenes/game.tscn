@@ -7,33 +7,72 @@
 [ext_resource type="PackedScene" uid="uid://b0bpf1jicrvfn" path="res://scenes/scenes 2D/noche 3/scenes/map.tscn" id="4_ysptp"]
 [ext_resource type="Script" uid="uid://qquxq2kne24y" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/score_manager.gd" id="5_yucyl"]
 [ext_resource type="Script" uid="uid://chgdh5q7tmbrl" path="res://scenes/scenes 2D/noche 3/scenes/enemy_spawner.gd" id="6_0q0nr"]
+[ext_resource type="Shader" uid="uid://bg5d8qf65llgt" path="res://assets/shaders/crtShader.gdshader" id="8_b1xgj"]
 
-[node name="Game" type="Node2D" unique_id=1391699851]
+[sub_resource type="ViewportTexture" id="ViewportTexture_ftgux"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ga66r"]
+resource_local_to_scene = true
+shader = ExtResource("8_b1xgj")
+shader_parameter/tex = SubResource("ViewportTexture_ftgux")
+shader_parameter/mask_type = 1
+shader_parameter/curve = 0.2550000121125
+shader_parameter/sharpness = 0.6666667
+shader_parameter/color_offset = 0.0
+shader_parameter/mask_brightness = 1.0
+shader_parameter/scanline_brightness = 1.0
+shader_parameter/min_scanline_thickness = 0.5
+shader_parameter/aspect = 0.75
+shader_parameter/wobble_strength = 0.0
+
+[node name="Game" type="Control" unique_id=1682028194]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_3bh6l")
 
-[node name="Player" parent="." unique_id=240484291 instance=ExtResource("1_8lbrc")]
-z_index = 2
-position = Vector2(596, 213)
-scale = Vector2(2, 2)
+[node name="ColorRect" type="ColorRect" parent="." unique_id=880428288]
+material = SubResource("ShaderMaterial_ga66r")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Enemy" parent="." unique_id=1655984016 instance=ExtResource("2_2tikk")]
+[node name="SubViewport" type="SubViewport" parent="." unique_id=921862918]
+size = Vector2i(1152, 648)
+
+[node name="Game" type="Node2D" parent="SubViewport" unique_id=2050993986]
+
+[node name="Map" parent="SubViewport/Game" unique_id=629835967 instance=ExtResource("4_ysptp")]
 position = Vector2(228, 200)
-
-[node name="Bullet" parent="." unique_id=452362238 instance=ExtResource("4_jfobn")]
-position = Vector2(1600, -293)
 scale = Vector2(3, 3)
 
-[node name="Subject" type="Node2D" parent="." unique_id=745165874]
-
-[node name="ScoreManager" type="Node" parent="." unique_id=2106801550]
-script = ExtResource("5_yucyl")
-metadata/_custom_type_script = "uid://qquxq2kne24y"
-
-[node name="EnemySpawner" type="Node2D" parent="." unique_id=793287069 node_paths=PackedStringArray("target")]
+[node name="EnemySpawner" type="Node2D" parent="SubViewport/Game" unique_id=793287069 node_paths=PackedStringArray("target")]
 script = ExtResource("6_0q0nr")
 enemy_scene = ExtResource("2_2tikk")
 target = NodePath("../Player")
 
-[node name="Map" parent="." unique_id=629835967 instance=ExtResource("4_ysptp")]
-position = Vector2(228, 200)
+[node name="ScoreManager" type="Node" parent="SubViewport/Game" unique_id=2106801550]
+script = ExtResource("5_yucyl")
+metadata/_custom_type_script = "uid://qquxq2kne24y"
+
+[node name="Subject" type="Node2D" parent="SubViewport/Game" unique_id=745165874]
+
+[node name="Bullet" parent="SubViewport/Game" unique_id=452362238 instance=ExtResource("4_jfobn")]
+position = Vector2(1600, -293)
 scale = Vector2(3, 3)
+
+[node name="Enemy" parent="SubViewport/Game" unique_id=1655984016 instance=ExtResource("2_2tikk")]
+position = Vector2(228, 200)
+
+[node name="Player" parent="SubViewport/Game" unique_id=240484291 instance=ExtResource("1_8lbrc")]
+z_index = 2
+position = Vector2(596, 213)
+scale = Vector2(2, 2)
+speed = null

@@ -5767,23 +5767,6 @@ size = Vector2(184, 71)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ftgux"]
 size = Vector2(378.5, 20)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_ftgux"]
-viewport_path = NodePath("SubViewport")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mrjva"]
-resource_local_to_scene = true
-shader = ExtResource("2_mvy6d")
-shader_parameter/tex = SubResource("ViewportTexture_ftgux")
-shader_parameter/mask_type = 1
-shader_parameter/curve = 0.0
-shader_parameter/sharpness = 0.6666667
-shader_parameter/color_offset = 0.0
-shader_parameter/mask_brightness = 1.0
-shader_parameter/scanline_brightness = 1.0
-shader_parameter/min_scanline_thickness = 0.5
-shader_parameter/aspect = 0.75
-shader_parameter/wobble_strength = 0.0
-
 [node name="Game" type="Control" unique_id=1120527391]
 layout_mode = 3
 anchors_preset = 15
@@ -5894,12 +5877,6 @@ shape = SubResource("RectangleShape2D_mrjva")
 [node name="MissCollision" type="CollisionShape2D" parent="SubViewport/Detector/MissArea" unique_id=201385433]
 position = Vector2(852, 642)
 shape = SubResource("RectangleShape2D_ftgux")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1722256266]
-material = SubResource("ShaderMaterial_mrjva")
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [connection signal="timeout" from="SubViewport/RandomSpawnTimer" to="." method="_on_random_spawn_timer_timeout"]
 [connection signal="area_shape_entered" from="SubViewport/Detector/MissArea" to="SubViewport/Detector" method="_on_miss_area_area_shape_entered"]
