@@ -3,7 +3,6 @@ extends AnimatedSprite2D
 var phone_active := false
 
 func _ready() -> void:
-	var i: int = 0
 	while true:
 		visible = false
 		await get_tree().create_timer(15.0, false).timeout

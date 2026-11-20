@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bty8osynapuvf"]
 
 [ext_resource type="Script" uid="uid://b3o35wrrihhxm" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/hud.gd" id="1_u5ree"]
+[ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="2_u5ree"]
 
 [node name="Hud" type="CanvasLayer" unique_id=2008817335]
 script = ExtResource("1_u5ree")
@@ -16,4 +17,5 @@ offset_top = 21.0
 offset_right = 95.936
 offset_bottom = 40.76
 scale = Vector2(3.1996574, 3.399241)
+theme_override_fonts/font = ExtResource("2_u5ree")
 text = "Puntos: 0"

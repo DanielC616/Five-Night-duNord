@@ -5828,10 +5828,11 @@ offset_bottom = 81.0
 
 [node name="Rating" parent="SubViewport" unique_id=1354608218 instance=ExtResource("12_a4ehq")]
 z_index = 10
-offset_left = 538.0
-offset_top = 463.0
-offset_right = 538.0
-offset_bottom = 463.0
+offset_left = 470.0
+offset_top = 420.0
+offset_right = 470.0
+offset_bottom = 420.0
+scale = Vector2(0.8, 0.8)
 
 [node name="Objects" type="Node2D" parent="SubViewport" unique_id=1226738357]
 

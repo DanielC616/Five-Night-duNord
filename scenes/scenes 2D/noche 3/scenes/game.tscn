@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://qquxq2kne24y" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/score_manager.gd" id="5_yucyl"]
 [ext_resource type="Script" uid="uid://chgdh5q7tmbrl" path="res://scenes/scenes 2D/noche 3/scenes/enemy_spawner.gd" id="6_0q0nr"]
 [ext_resource type="Shader" uid="uid://bg5d8qf65llgt" path="res://assets/shaders/crtShader.gdshader" id="8_b1xgj"]
+[ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="8_i3wwe"]
 [ext_resource type="Script" uid="uid://cqyorxiltmkud" path="res://scenes/scenes 2D/noche 3/scenes/timer.gd" id="9_fall2"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_ftgux"]
@@ -1991,8 +1992,10 @@ position = Vector2(-4073, -2338)
 [node name="CanvasLayer" type="CanvasLayer" parent="SubViewport/Game" unique_id=985594244]
 
 [node name="Timer" type="Label" parent="SubViewport/Game/CanvasLayer" unique_id=244413334]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 30.0
+offset_right = 70.0
+offset_bottom = 140.0
+theme_override_fonts/font = ExtResource("8_i3wwe")
 theme_override_font_sizes/font_size = 50
 script = ExtResource("9_fall2")
 
