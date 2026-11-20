@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://bqeqp5cr8km1a" path="res://scenes/scenes 2D/noche 2/scenes/highlight.tscn" id="14_iwaul"]
 [ext_resource type="PackedScene" uid="uid://b1wn458d4b5l7" path="res://scenes/scenes 2D/noche 2/scenes/note_spawner.tscn" id="15_mmky4"]
 [ext_resource type="AudioStream" uid="uid://dvh876535mwg6" path="res://scenes/scenes 2D/noche 2/music/Minigame2V2.wav" id="16_hav82"]
+[ext_resource type="PackedScene" uid="uid://btqxcd44how7j" path="res://scenes/scenes 2D/noche 2/scenes/phone.tscn" id="18_15xx7"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_2epl7"]
 viewport_path = NodePath("SubViewport")
@@ -5790,6 +5791,12 @@ handle_input_locally = false
 audio_listener_enable_2d = true
 size = Vector2i(1152, 648)
 render_target_update_mode = 4
+
+[node name="Phone" parent="SubViewport" unique_id=2003814590 instance=ExtResource("18_15xx7")]
+offset = Vector2(-100, -120)
+rotation = 0.08726646
+scale = Vector2(3, 3)
+transform = Transform2D(2.988584, 0.26146722, -0.26146722, 2.988584, -100, -120)
 
 [node name="Map" type="Node2D" parent="SubViewport" unique_id=1888421836]
 
