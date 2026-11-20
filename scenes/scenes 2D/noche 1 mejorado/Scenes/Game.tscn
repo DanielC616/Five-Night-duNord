@@ -6284,7 +6284,7 @@ shader_parameter/color_offset = 0.0
 shader_parameter/mask_brightness = 1.0
 shader_parameter/scanline_brightness = 1.0
 shader_parameter/min_scanline_thickness = 0.5
-shader_parameter/aspect = 0.75
+shader_parameter/aspect = 0.750000011875
 shader_parameter/wobble_strength = 0.0
 
 [node name="Game" type="Control" unique_id=2122449697]
