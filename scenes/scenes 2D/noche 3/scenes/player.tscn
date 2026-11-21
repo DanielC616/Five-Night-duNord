@@ -35,16 +35,30 @@ animations = [{
 radius = 16.0
 height = 82.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ga66r"]
+radius = 15.0
+height = 80.0
+
 [node name="Player" type="CharacterBody2D" unique_id=71390244]
 script = ExtResource("1_rnfdn")
+speed = null
 bullet_scene = ExtResource("2_hoicu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1995074284]
 sprite_frames = SubResource("SpriteFrames_3bh6l")
 animation = &"Angry"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=557316008]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1854281228]
+
+[node name="HitArea" type="Area2D" parent="." unique_id=1822526432]
+disable_mode = 2
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=557316008]
 position = Vector2(-9, 11)
 shape = SubResource("CapsuleShape2D_mrjva")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1854281228]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=588633925]
+position = Vector2(-9, 10)
+shape = SubResource("CapsuleShape2D_ga66r")
