@@ -39,6 +39,6 @@ func hit() -> void:
 	notify_all(&"enemy_died", { "enemy": self })
 	speed = 0
 	$AnimatedSprite2D.play("Death")
-	$Area2D/CollisionShape2D.set_deferred("disabled", true)
+	$HitArea/CollisionShape2D.set_deferred("disabled", true)
 	await get_tree().create_timer(1.5, false).timeout
 	queue_free()

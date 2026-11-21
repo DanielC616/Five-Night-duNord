@@ -4,14 +4,18 @@ extends Node2D
 @export_file("txt") var beatmap_path: String
 
 const TRAVEL_TIME := 3.0
+const START_DELAY := 6.0
 const LANES := [754.5, 950.0]
 
 var notes := []
 var next := 0
-var clock := -TRAVEL_TIME
+var clock := 0.0
 var playing := false
 
 func start() -> void:
+	notes.clear()
+	next = 0
+	clock = -(TRAVEL_TIME + START_DELAY)
 	for line in FileAccess.get_file_as_string(beatmap_path).split("\n"):
 		var temp := line.strip_edges()
 		if temp.is_empty() or temp.begins_with("#"):

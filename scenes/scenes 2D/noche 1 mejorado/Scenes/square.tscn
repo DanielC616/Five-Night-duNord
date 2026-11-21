@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b548vhvte0t2v"]
+
+[ext_resource type="Texture2D" uid="uid://cejx5743nbjh0" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Square.png" id="1_6kklp"]
+[ext_resource type="Script" uid="uid://dadt7yg88e1ek" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/control.gd" id="1_axc3b"]
+[ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="2_axc3b"]
+[ext_resource type="Texture2D" uid="uid://c74wr2hl3h20h" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pixel Platter/Pixel Platter/Fruit_pear.png" id="3_5rh3d"]
+[ext_resource type="Texture2D" uid="uid://b23m33jrbj0rk" path="res://scenes/scenes 2D/noche 1 mejorado/Assets/Pixel Platter/Pixel Platter/French_fries.png" id="4_8sdhs"]
+
+[node name="Square" type="CanvasLayer" unique_id=248773972]
+
+[node name="Control" type="Node2D" parent="." unique_id=560457578]
+position = Vector2(540, 356)
+scale = Vector2(2, 2)
+script = ExtResource("1_axc3b")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1501901159]
+texture = ExtResource("1_6kklp")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Control" unique_id=865283436]
+position = Vector2(123, 34)
+scale = Vector2(4.5833335, 4.5)
+texture = ExtResource("4_8sdhs")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Control" unique_id=493858412]
+position = Vector2(56, 34)
+scale = Vector2(5.1875, 5.1875)
+texture = ExtResource("3_5rh3d")
+
+[node name="Label" type="Label" parent="Control" unique_id=368732162]
+offset_left = -159.0
+offset_top = -127.0
+offset_right = 307.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_axc3b")
+theme_override_font_sizes/font_size = 12
+text = "Los mensajes negativos por redes
+ afectan nuestra imagen corporal
+ y nos puede llevar a que no nos 
+alimentemos bien."
+metadata/_edit_use_anchors_ = true

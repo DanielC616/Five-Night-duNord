@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://b1wn458d4b5l7" path="res://scenes/scenes 2D/noche 2/scenes/note_spawner.tscn" id="15_mmky4"]
 [ext_resource type="AudioStream" uid="uid://dvh876535mwg6" path="res://scenes/scenes 2D/noche 2/music/Minigame2V2.wav" id="16_hav82"]
 [ext_resource type="PackedScene" uid="uid://btqxcd44how7j" path="res://scenes/scenes 2D/noche 2/scenes/phone.tscn" id="18_15xx7"]
+[ext_resource type="PackedScene" uid="uid://b8g40ggo3fltt" path="res://scenes/scenes 2D/noche 2/scenes/SquareNight2.tscn" id="19_gvf0q"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_2epl7"]
 viewport_path = NodePath("SubViewport")
@@ -5885,6 +5886,8 @@ shape = SubResource("RectangleShape2D_mrjva")
 [node name="MissCollision" type="CollisionShape2D" parent="SubViewport/Detector/MissArea" unique_id=201385433]
 position = Vector2(852, 642)
 shape = SubResource("RectangleShape2D_ftgux")
+
+[node name="Square2" parent="SubViewport" unique_id=853764540 instance=ExtResource("19_gvf0q")]
 
 [connection signal="timeout" from="SubViewport/RandomSpawnTimer" to="." method="_on_random_spawn_timer_timeout"]
 [connection signal="area_shape_entered" from="SubViewport/Detector/MissArea" to="SubViewport/Detector" method="_on_miss_area_area_shape_entered"]
