@@ -43,6 +43,7 @@
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
 [ext_resource type="PackedScene" uid="uid://drxqx8embkpnl" path="res://assets/characters3D/animatronics/lino/AnimatronicBaseTemplateONEOBJECT11.fbx" id="42_exeyv"]
+[ext_resource type="Script" uid="uid://j0mmegot27fh" path="res://src/gameplay3D/office/blackout.gd" id="42_t2prk"]
 [ext_resource type="Script" uid="uid://cunbcsuqkrrht" path="res://src/gameplay3D/animatronics/test_animatronic/bonnie.gd" id="43_d6xe1"]
 [ext_resource type="AnimationLibrary" uid="uid://0bgorihavw7q" path="res://assets/characters3D/animatronics/animations/zombie attack.fbx" id="43_dkcnw"]
 [ext_resource type="PackedScene" uid="uid://ubrgbu2cv14t" path="res://assets/characters3D/animatronics/pizza/PizzaAnimatronic.fbx" id="44_fsw4j"]
@@ -802,7 +803,7 @@ scale = Vector2(1.000434, 1.2753906)
 texture = SubResource("ViewportTexture_c7bbg")
 metadata/_edit_lock_ = true
 
-[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734 node_paths=PackedStringArray("switcher")]
+[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734 node_paths=PackedStringArray("switcher", "animatronics")]
 modulate = Color(1, 1, 1, 0.42352942)
 position = Vector2(577.75, 329)
 scale = Vector2(10.11062, 12.84375)
@@ -811,6 +812,7 @@ autoplay = "default"
 frame_progress = 0.20174523
 script = ExtResource("29_r12lx")
 switcher = NodePath("../../../CameraSystem/CameraSwitcher")
+animatronics = [NodePath("../../../Animatronics/Bonnie")]
 
 [node name="CameraButtonHolder" type="Control" parent="UI/CAMERA_UI" unique_id=2017036331]
 anchors_preset = 0
@@ -1068,6 +1070,9 @@ script = ExtResource("37_mid3t")
 [node name="PassivePowerDrain" type="Timer" parent="PowerSystem" unique_id=433723704]
 wait_time = 6.0
 autostart = true
+
+[node name="Node" type="Node" parent="PowerSystem" unique_id=429938007]
+script = ExtResource("42_t2prk")
 
 [node name="JumpScareController" type="Node" parent="." unique_id=431876066 node_paths=PackedStringArray("animatronics")]
 script = ExtResource("39_ms0kf")

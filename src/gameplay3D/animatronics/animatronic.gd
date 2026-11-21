@@ -18,6 +18,9 @@ var location: CameraID.Id
 var is_stalled := false
 var _poses: Dictionary[CameraID.Id, AnimatronicPose] = {}
 
+func _enter_tree() -> void:
+	add_to_group("animatronics")
+
 func _ready() -> void:
 	for child in get_children():
 		if child is AnimatronicPose:
