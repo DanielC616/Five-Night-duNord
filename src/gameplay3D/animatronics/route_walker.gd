@@ -16,19 +16,25 @@ func _ready() -> void:
 	super()
 	monitor.closed.connect(_on_monitor_closed)
 	entered_office.connect(_on_entered_office)
+	grace_timer.timeout.connect(_on_grace_timeout)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 	
 	
 	
 func _on_opportunity() -> void:
-	var new_location = pick_next()
+	if is_in_office():
+		return
+	
 	
 	if can_try_attack():
 		attempt_attack()
+		return
+	
+	var new_location = _pick_next()
 	
 	_move_to(new_location)
 
@@ -57,8 +63,9 @@ func _on_monitor_closed() -> void:
 		grace_timer.stop()
 		attack()
 		
-func _on_entered_office() -> void:
+func _on_entered_office(_who:Animatronic) -> void:
 	if monitor.is_open:
 		grace_timer.start()
+	print(_who.name + "has entered the office")
 
-@abstract func pick_next() ->CameraID.Id
+@abstract func _pick_next() ->CameraID.Id

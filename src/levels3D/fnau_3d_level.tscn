@@ -42,11 +42,13 @@
 [ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
-[ext_resource type="Script" uid="uid://dm82xgeowcglm" path="res://src/gameplay3D/animatronics/jumpscare_rig.gd" id="40_22jn4"]
 [ext_resource type="PackedScene" uid="uid://drxqx8embkpnl" path="res://assets/characters3D/animatronics/lino/AnimatronicBaseTemplateONEOBJECT11.fbx" id="42_exeyv"]
+[ext_resource type="Script" uid="uid://cunbcsuqkrrht" path="res://src/gameplay3D/animatronics/test_animatronic/bonnie.gd" id="43_d6xe1"]
 [ext_resource type="AnimationLibrary" uid="uid://0bgorihavw7q" path="res://assets/characters3D/animatronics/animations/zombie attack.fbx" id="43_dkcnw"]
 [ext_resource type="PackedScene" uid="uid://ubrgbu2cv14t" path="res://assets/characters3D/animatronics/pizza/PizzaAnimatronic.fbx" id="44_fsw4j"]
+[ext_resource type="Script" uid="uid://dm82xgeowcglm" path="res://src/gameplay3D/animatronics/jumpscare_rig.gd" id="44_n5p72"]
 [ext_resource type="AnimationLibrary" uid="uid://b5i5h04vvssj5" path="res://assets/characters3D/animatronics/animations/zombie scream.fbx" id="44_sv3py"]
+[ext_resource type="Script" uid="uid://d0ldtpwbrxmba" path="res://src/gameplay3D/animatronics/animatronic_pose.gd" id="47_0du4q"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -506,7 +508,7 @@ animations = [{
 }]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_c7bbg"]
-viewport_path = NodePath("SubViewport1")
+viewport_path = NodePath("CameraSystemViewPort")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4guc2"]
 atlas = ExtResource("26_3ll12")
@@ -696,18 +698,76 @@ power = NodePath("../../../../PowerSystem")
 [node name="ColorRect" parent="player_3D/CanvasLayer" parent_id_path=PackedInt32Array(1968174067, 457025436) index="0" unique_id=1633465381]
 metadata/_edit_lock_ = true
 
-[node name="SubViewport1" type="SubViewport" parent="." unique_id=1649124874]
+[node name="CameraSystemViewPort" type="SubViewport" parent="." unique_id=1649124874]
 size = Vector2i(1152, 648)
 size_2d_override_stretch = true
 render_target_update_mode = 4
 
-[node name="Camera3D" type="Camera3D" parent="SubViewport1" unique_id=2146688177]
+[node name="CAM_01" type="Camera3D" parent="CameraSystemViewPort" unique_id=1047066808]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+
+[node name="CAM_2A" type="Camera3D" parent="CameraSystemViewPort" unique_id=2146688177]
 script = ExtResource("6_kjb1p")
 id = 1
 
-[node name="Temporary Camera 1" type="Camera3D" parent="SubViewport1" unique_id=1047066808]
+[node name="CAM_2B" type="Camera3D" parent="CameraSystemViewPort" unique_id=1964912416]
 transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
 script = ExtResource("6_kjb1p")
+id = 2
+
+[node name="CAM_3A" type="Camera3D" parent="CameraSystemViewPort" unique_id=1833604122]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+id = 3
+
+[node name="CAM_3B" type="Camera3D" parent="CameraSystemViewPort" unique_id=1358847788]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+
+[node name="CAM_4A" type="Camera3D" parent="CameraSystemViewPort" unique_id=488344679]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+id = 5
+
+[node name="CAM_4B" type="Camera3D" parent="CameraSystemViewPort" unique_id=156530773]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+id = 6
+
+[node name="CAM_05" type="Camera3D" parent="CameraSystemViewPort" unique_id=284240884]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+id = 7
+
+[node name="CAM_06" type="Camera3D" parent="CameraSystemViewPort" unique_id=1588365993]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+id = 8
+
+[node name="CAM_07" type="Camera3D" parent="CameraSystemViewPort" unique_id=1284247374]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+id = 9
+
+[node name="CAM_08" type="Camera3D" parent="CameraSystemViewPort" unique_id=1428492432]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+id = 10
+
+[node name="CAM_09" type="Camera3D" parent="CameraSystemViewPort" unique_id=1324209636]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+id = 11
+
+[node name="CAM_10" type="Camera3D" parent="CameraSystemViewPort" unique_id=195821120]
+transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+script = ExtResource("6_kjb1p")
+
+[node name="CAM_11" type="Camera3D" parent="CameraSystemViewPort" unique_id=855504554]
+transform = Transform3D(-0.9921533, 0, 0.12502734, 0, 1, 0, -0.12502734, 0, -0.9921533, -6.50657, 1.7885518, 6.1110196)
+script = ExtResource("6_kjb1p")
+id = 13
 
 [node name="Placeholder_bots" parent="." unique_id=1391954374 instance=ExtResource("9_i77n8")]
 transform = Transform3D(-0.014220865, 0, -0.9994435, 0, 0.48372713, 0, 0.42602402, 0, -0.033361845, -8.995016, -0.23241484, -0.29353237)
@@ -1005,16 +1065,58 @@ doors = [NodePath("../Office/Doors/Left_Door"), NodePath("../Office/Doors/Right_
 [node name="PowerSystem" type="Node" parent="." unique_id=1201524496]
 script = ExtResource("37_mid3t")
 
-[node name="JumpScareController" type="Node" parent="." unique_id=431876066]
+[node name="PassivePowerDrain" type="Timer" parent="PowerSystem" unique_id=433723704]
+wait_time = 6.0
+autostart = true
+
+[node name="JumpScareController" type="Node" parent="." unique_id=431876066 node_paths=PackedStringArray("animatronics")]
 script = ExtResource("39_ms0kf")
+animatronics = [NodePath("../Animatronics/Bonnie")]
 
 [node name="Animatronics" type="Node" parent="." unique_id=1929853074]
 
-[node name="Bonnie (Debug animatronic)" type="Node3D" parent="Animatronics" unique_id=1988794796]
+[node name="Bonnie" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "move_timer", "jumpscare_rig")]
+script = ExtResource("43_d6xe1")
+office = NodePath("../../OfficeManager")
+monitor = NodePath("../../CameraSystem/MonitorController")
+grace_timer = NodePath("GraceTimer")
+ai_level = 10
+move_timer = NodePath("MoveTimer")
+jumpscare_rig = NodePath("JumpscareRig")
+metadata/_custom_type_script = "uid://cunbcsuqkrrht"
 
-[node name="JumpscareRig" type="Node3D" parent="Animatronics/Bonnie (Debug animatronic)" unique_id=2122376212]
-script = ExtResource("40_22jn4")
+[node name="GraceTimer" type="Timer" parent="Animatronics/Bonnie" unique_id=48681539]
+one_shot = true
+
+[node name="MoveTimer" type="Timer" parent="Animatronics/Bonnie" unique_id=1143350099]
+
+[node name="JumpscareRig" type="Node3D" parent="Animatronics/Bonnie" unique_id=878959660 node_paths=PackedStringArray("camera", "animation_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0098581, 6.665711)
+script = ExtResource("44_n5p72")
+camera = NodePath("Camera3D")
+animation_player = NodePath("PizzaAnimatronic/AnimationPlayer2")
+animation_name = &"mixamo_com"
 metadata/_custom_type_script = "uid://dm82xgeowcglm"
+
+[node name="PizzaAnimatronic" parent="Animatronics/Bonnie/JumpscareRig" unique_id=2110317784 instance=ExtResource("44_fsw4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, -1.0729673, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Bonnie/JumpscareRig/PizzaAnimatronic" unique_id=1781326439]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+
+[node name="Camera3D" type="Camera3D" parent="Animatronics/Bonnie/JumpscareRig" unique_id=737187736]
+transform = Transform3D(-0.16833976, 0, -0.98572904, 0, 1, 0, 0.98572904, 0, -0.16833976, 0, 0, 0)
+
+[node name="AnimatronicPose" type="Node3D" parent="Animatronics/Bonnie" unique_id=732393949]
+script = ExtResource("47_0du4q")
+id = 14
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PizzaAnimatronic" parent="Animatronics/Bonnie/AnimatronicPose" unique_id=538089666 instance=ExtResource("44_fsw4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42471123, 0, -1.5798211)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Bonnie/AnimatronicPose/PizzaAnimatronic" unique_id=1408653799]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
 
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="." unique_id=2086135451 instance=ExtResource("42_exeyv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5606344, -2.8700378)
@@ -1030,8 +1132,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, 0, 0)
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="PizzaAnimatronic" unique_id=1670608198]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
 
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2144415069]
+transform = Transform3D(0.26038495, 0, -0.9655049, 0, 1, 0, 0.9655049, 0, 0.26038495, 2.203417, 0.8786402, 7.611019)
+
 [connection signal="power_changed" from="PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
 [connection signal="usage_changed" from="PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
+[connection signal="timeout" from="PowerSystem/PassivePowerDrain" to="PowerSystem" method="_on_passive_power_drain_timeout"]
 
 [editable path="player_3D"]
 [editable path="player_3D/head/FlashLightController"]
