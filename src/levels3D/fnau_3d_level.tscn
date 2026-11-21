@@ -43,6 +43,7 @@
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
 [ext_resource type="PackedScene" uid="uid://drxqx8embkpnl" path="res://assets/characters3D/animatronics/lino/AnimatronicBaseTemplateONEOBJECT11.fbx" id="42_exeyv"]
+[ext_resource type="Script" uid="uid://j0mmegot27fh" path="res://src/gameplay3D/office/blackout.gd" id="42_t2prk"]
 [ext_resource type="Script" uid="uid://cunbcsuqkrrht" path="res://src/gameplay3D/animatronics/test_animatronic/bonnie.gd" id="43_d6xe1"]
 [ext_resource type="AnimationLibrary" uid="uid://0bgorihavw7q" path="res://assets/characters3D/animatronics/animations/zombie attack.fbx" id="43_dkcnw"]
 [ext_resource type="PackedScene" uid="uid://ubrgbu2cv14t" path="res://assets/characters3D/animatronics/pizza/PizzaAnimatronic.fbx" id="44_fsw4j"]
@@ -802,7 +803,7 @@ scale = Vector2(1.000434, 1.2753906)
 texture = SubResource("ViewportTexture_c7bbg")
 metadata/_edit_lock_ = true
 
-[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734 node_paths=PackedStringArray("switcher")]
+[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734 node_paths=PackedStringArray("switcher", "animatronics")]
 modulate = Color(1, 1, 1, 0.42352942)
 position = Vector2(577.75, 329)
 scale = Vector2(10.11062, 12.84375)
@@ -811,6 +812,7 @@ autoplay = "default"
 frame_progress = 0.20174523
 script = ExtResource("29_r12lx")
 switcher = NodePath("../../../CameraSystem/CameraSwitcher")
+animatronics = [NodePath("../../../Animatronics/Bonnie")]
 
 [node name="CameraButtonHolder" type="Control" parent="UI/CAMERA_UI" unique_id=2017036331]
 anchors_preset = 0
@@ -1069,17 +1071,21 @@ script = ExtResource("37_mid3t")
 wait_time = 6.0
 autostart = true
 
+[node name="Node" type="Node" parent="PowerSystem" unique_id=429938007]
+script = ExtResource("42_t2prk")
+
 [node name="JumpScareController" type="Node" parent="." unique_id=431876066 node_paths=PackedStringArray("animatronics")]
 script = ExtResource("39_ms0kf")
 animatronics = [NodePath("../Animatronics/Bonnie")]
 
 [node name="Animatronics" type="Node" parent="." unique_id=1929853074]
 
-[node name="Bonnie" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "move_timer", "jumpscare_rig")]
+[node name="Bonnie" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "jumpscare_rig")]
 script = ExtResource("43_d6xe1")
 office = NodePath("../../OfficeManager")
 monitor = NodePath("../../CameraSystem/MonitorController")
 grace_timer = NodePath("GraceTimer")
+kill_timer = NodePath("KillTimer")
 ai_level = 10
 move_timer = NodePath("MoveTimer")
 jumpscare_rig = NodePath("JumpscareRig")
@@ -1089,6 +1095,10 @@ metadata/_custom_type_script = "uid://cunbcsuqkrrht"
 one_shot = true
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/Bonnie" unique_id=1143350099]
+
+[node name="KillTimer" type="Timer" parent="Animatronics/Bonnie" unique_id=764427323]
+wait_time = 5.0
+one_shot = true
 
 [node name="JumpscareRig" type="Node3D" parent="Animatronics/Bonnie" unique_id=878959660 node_paths=PackedStringArray("camera", "animation_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0098581, 6.665711)

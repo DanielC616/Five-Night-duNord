@@ -2,8 +2,6 @@ class_name StaticOverlay
 extends AnimatedSprite2D
 
 @export var switcher: CameraSwitcher
-#concept, animatronics is not yet implemented
-#@export var animatronics: Array[Animatronic]
 @export var resting_alpha := 0.15
 
 var _current: CameraID.Id = CameraID.Id.CAM_01
@@ -11,10 +9,14 @@ var _tween: Tween
 
 func _ready() -> void:
 	modulate.a = resting_alpha
-	switcher.camera_changed.connect(_on_camera_changed)
-	#concept for animatronics later, it will have a moved with an old and new pos
-	#for a in animatronics:
-	#	a.moved.connect(_on_animatronic_moved)
+	if switcher:
+		switcher.camera_changed.connect(_on_camera_changed)
+	_connect_animatronics.call_deferred()
+
+func _connect_animatronics() -> void:
+	for a: Animatronic in get_tree().get_nodes_in_group("animatronics"):
+		if not a.moved.is_connected(_on_animatronic_moved):
+			a.moved.connect(_on_animatronic_moved)
 
 func _on_camera_changed(id: CameraID.Id) -> void:
 	_current = id
