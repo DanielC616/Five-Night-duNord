@@ -39,6 +39,7 @@
 [ext_resource type="Script" uid="uid://b8t1ydp0lhobk" path="res://src/gameplay3D/Interactables/camera/camera_switcher.gd" id="35_ara2l"]
 [ext_resource type="Script" uid="uid://8xbkykkcxkku" path="res://src/levels3D/monitor_power_draw.gd" id="35_mid3t"]
 [ext_resource type="Script" uid="uid://82xreikuf6c5" path="res://src/gameplay3D/office/usage_stacks.gd" id="36_d6xe1"]
+[ext_resource type="Script" uid="uid://ckwcha21ilrfy" path="res://src/gameplay3D/ui/flash_cooldown_bar.gd" id="37_8e0sf"]
 [ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
@@ -52,6 +53,7 @@
 [ext_resource type="Script" uid="uid://d0ldtpwbrxmba" path="res://src/gameplay3D/animatronics/animatronic_pose.gd" id="47_0du4q"]
 [ext_resource type="Script" uid="uid://lnkfj0kcu7cs" path="res://src/gameplay3D/animatronics/lino/lino_blackout.gd" id="49_nuij1"]
 [ext_resource type="Script" uid="uid://d0no3swp83re3" path="res://src/gameplay3D/office/area_3d_stinger.gd" id="52_66n8l"]
+[ext_resource type="Script" uid="uid://cgij2or4e5poo" path="res://src/gameplay3D/office/flash_cooldown_manager.gd" id="54_nhlm1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -577,10 +579,16 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlijp"]
+bg_color = Color(0, 0, 0, 0.4392157)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7bbg"]
+bg_color = Color(0.654902, 0.6117647, 0.2627451, 0.9254902)
+
 [node name="FNAU_3D_Level" type="Node3D" unique_id=1276114765 node_paths=PackedStringArray("camera_ui", "switcher") groups=["world"]]
 script = ExtResource("1_dwe22")
 camera_ui = NodePath("UI/CAMERA_UI")
-switcher = NodePath("CameraSystem/CameraSwitcher")
+switcher = NodePath("GameSystems/CameraSystem/CameraSwitcher")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=340809121]
 environment = SubResource("Environment_mob33")
@@ -664,7 +672,7 @@ location = 15
 [node name="DoorPowerDraw" type="Node" parent="Office/Doors/Right_Door" unique_id=2067873972 node_paths=PackedStringArray("door", "power")]
 script = ExtResource("5_7fgjg")
 door = NodePath("..")
-power = NodePath("../../../../PowerSystem")
+power = NodePath("../../../../GameSystems/PowerSystem")
 stacks = 10
 metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
 
@@ -675,8 +683,8 @@ location = 14
 [node name="DoorPowerDraw" type="Node" parent="Office/Doors/Left_Door" unique_id=899339680 node_paths=PackedStringArray("door", "power")]
 script = ExtResource("5_7fgjg")
 door = NodePath("..")
-power = NodePath("../../../../PowerSystem")
-stacks = 4
+power = NodePath("../../../../GameSystems/PowerSystem")
+stacks = 30
 metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
 
 [node name="Testing_animatronic2" type="MeshInstance3D" parent="Office" unique_id=1061676034]
@@ -689,14 +697,14 @@ mesh = SubResource("ArrayMesh_55hfa")
 
 [node name="player_3D" parent="." unique_id=1968174067 node_paths=PackedStringArray("monitor") instance=ExtResource("7_i8yvm")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.47157156, 1.8194404, 0)
-monitor = NodePath("../CameraSystem/MonitorController")
+monitor = NodePath("../GameSystems/CameraSystem/MonitorController")
 
 [node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="2" unique_id=268094023 node_paths=PackedStringArray("office")]
-office = NodePath("../../../OfficeManager")
+office = NodePath("../../../GameSystems/OfficeManager")
 
 [node name="FlashlightPowerDraw" parent="player_3D/head/FlashLightController" index="3" unique_id=164169107 node_paths=PackedStringArray("flashlight", "power")]
 flashlight = NodePath("..")
-power = NodePath("../../../../PowerSystem")
+power = NodePath("../../../../GameSystems/PowerSystem")
 
 [node name="ColorRect" parent="player_3D/CanvasLayer" parent_id_path=PackedInt32Array(1968174067, 457025436) index="0" unique_id=1633465381]
 metadata/_edit_lock_ = true
@@ -796,7 +804,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("27_r12lx")
-monitor = NodePath("../../CameraSystem/MonitorController")
+monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
 metadata/_edit_lock_ = true
 
 [node name="CameraOutput" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=992215562]
@@ -813,7 +821,7 @@ sprite_frames = SubResource("SpriteFrames_l7oo8")
 autoplay = "default"
 frame_progress = 0.20174523
 script = ExtResource("29_r12lx")
-switcher = NodePath("../../../CameraSystem/CameraSwitcher")
+switcher = NodePath("../../../GameSystems/CameraSystem/CameraSwitcher")
 
 [node name="CameraButtonHolder" type="Control" parent="UI/CAMERA_UI" unique_id=2017036331]
 anchors_preset = 0
@@ -1047,50 +1055,23 @@ theme_override_font_sizes/font_size = 38
 text = "s"
 script = ExtResource("36_d6xe1")
 
-[node name="CameraSystem" type="Node" parent="." unique_id=1924851642]
-
-[node name="MonitorController" type="Node" parent="CameraSystem" unique_id=414815894 node_paths=PackedStringArray("sprite")]
-script = ExtResource("32_pq7qh")
-sprite = NodePath("../../UI/Monitor")
-
-[node name="MonitorPowerDraw" type="Node" parent="CameraSystem/MonitorController" unique_id=91288790 node_paths=PackedStringArray("monitor", "power")]
-script = ExtResource("35_mid3t")
-monitor = NodePath("..")
-power = NodePath("../../../PowerSystem")
-
-[node name="CameraSwitcher" type="Node" parent="CameraSystem" unique_id=772134747]
-script = ExtResource("35_ara2l")
-
-[node name="OfficeManager" type="Node" parent="." unique_id=19694160 node_paths=PackedStringArray("doors")]
-script = ExtResource("37_v7gac")
-doors = [NodePath("../Office/Doors/Left_Door"), NodePath("../Office/Doors/Right_Door")]
-
-[node name="PowerSystem" type="Node" parent="." unique_id=1201524496]
-script = ExtResource("37_mid3t")
-
-[node name="PassivePowerDrain" type="Timer" parent="PowerSystem" unique_id=433723704]
-wait_time = 6.0
-autostart = true
-
-[node name="BlackoutSystem" type="Node" parent="PowerSystem" unique_id=429938007 node_paths=PackedStringArray("power_system", "area_light", "office_manager", "monitor", "flashlight", "blackout_animatronic")]
-script = ExtResource("42_t2prk")
-power_system = NodePath("..")
-area_light = NodePath("../../AreaLight3D")
-office_manager = NodePath("../../OfficeManager")
-monitor = NodePath("../../CameraSystem/MonitorController")
-flashlight = NodePath("../../player_3D/head/FlashLightController")
-blackout_animatronic = NodePath("../../Animatronics/LinoBlackout")
-
-[node name="JumpScareController" type="Node" parent="." unique_id=431876066 node_paths=PackedStringArray("animatronics")]
-script = ExtResource("39_ms0kf")
-animatronics = [NodePath("../Animatronics/Bonnie")]
+[node name="FlashCooldownBar" type="ProgressBar" parent="UI" unique_id=1349795453 node_paths=PackedStringArray("cooldown_manager")]
+offset_left = 2.0
+offset_top = -5.0
+offset_right = 366.0
+offset_bottom = 35.0
+theme_override_styles/background = SubResource("StyleBoxFlat_jlijp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7bbg")
+show_percentage = false
+script = ExtResource("37_8e0sf")
+cooldown_manager = NodePath("../../GameSystems/FlashCooldownManager")
 
 [node name="Animatronics" type="Node" parent="." unique_id=1929853074]
 
 [node name="Bonnie" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "jumpscare_rig")]
 script = ExtResource("43_d6xe1")
-office = NodePath("../../OfficeManager")
-monitor = NodePath("../../CameraSystem/MonitorController")
+office = NodePath("../../GameSystems/OfficeManager")
+monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
 grace_timer = NodePath("GraceTimer")
 kill_timer = NodePath("KillTimer")
 ai_level = 10
@@ -1135,9 +1116,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42471123, 0, -1.5798211)
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Bonnie/AnimatronicPose/PizzaAnimatronic" unique_id=1408653799]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
 
-[node name="LinoBlackout" type="Node" parent="Animatronics" unique_id=791257678 node_paths=PackedStringArray("move_timer")]
+[node name="LinoBlackout" type="Node" parent="Animatronics" unique_id=791257678 node_paths=PackedStringArray("move_timer", "jumpscare_rig")]
 script = ExtResource("49_nuij1")
 move_timer = NodePath("MovementTimer")
+jumpscare_rig = NodePath("../Bonnie/JumpscareRig")
 
 [node name="MovementTimer" type="Timer" parent="Animatronics/LinoBlackout" unique_id=1115871639]
 
@@ -1162,9 +1144,52 @@ transform = Transform3D(0.26038495, 0, -0.9655049, 0, 1, 0, 0.9655049, 0, 0.2603
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1624813, 0, 0)
 script = ExtResource("52_66n8l")
 
-[connection signal="power_changed" from="PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
-[connection signal="usage_changed" from="PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
-[connection signal="timeout" from="PowerSystem/PassivePowerDrain" to="PowerSystem" method="_on_passive_power_drain_timeout"]
+[node name="GameSystems" type="Node" parent="." unique_id=1987001606]
+
+[node name="JumpScareController" type="Node" parent="GameSystems" unique_id=431876066 node_paths=PackedStringArray("animatronics")]
+script = ExtResource("39_ms0kf")
+animatronics = [NodePath("../../Animatronics/Bonnie"), NodePath("../../Animatronics/LinoBlackout")]
+
+[node name="PowerSystem" type="Node" parent="GameSystems" unique_id=1201524496]
+script = ExtResource("37_mid3t")
+
+[node name="PassivePowerDrain" type="Timer" parent="GameSystems/PowerSystem" unique_id=433723704]
+wait_time = 6.0
+autostart = true
+
+[node name="BlackoutSystem" type="Node" parent="GameSystems/PowerSystem" unique_id=429938007 node_paths=PackedStringArray("power_system", "area_light", "office_manager", "monitor", "flashlight", "blackout_animatronic")]
+script = ExtResource("42_t2prk")
+power_system = NodePath("..")
+area_light = NodePath("../../../AreaLight3D")
+office_manager = NodePath("../../OfficeManager")
+monitor = NodePath("../../CameraSystem/MonitorController")
+flashlight = NodePath("../../../player_3D/head/FlashLightController")
+blackout_animatronic = NodePath("../../../Animatronics/LinoBlackout")
+
+[node name="CameraSystem" type="Node" parent="GameSystems" unique_id=1924851642]
+
+[node name="MonitorController" type="Node" parent="GameSystems/CameraSystem" unique_id=414815894 node_paths=PackedStringArray("sprite")]
+script = ExtResource("32_pq7qh")
+sprite = NodePath("../../../UI/Monitor")
+
+[node name="MonitorPowerDraw" type="Node" parent="GameSystems/CameraSystem/MonitorController" unique_id=91288790 node_paths=PackedStringArray("monitor", "power")]
+script = ExtResource("35_mid3t")
+monitor = NodePath("..")
+power = NodePath("../../../PowerSystem")
+
+[node name="CameraSwitcher" type="Node" parent="GameSystems/CameraSystem" unique_id=772134747]
+script = ExtResource("35_ara2l")
+
+[node name="OfficeManager" type="Node" parent="GameSystems" unique_id=19694160 node_paths=PackedStringArray("doors")]
+script = ExtResource("37_v7gac")
+doors = [NodePath("../../Office/Doors/Left_Door"), NodePath("../../Office/Doors/Right_Door")]
+
+[node name="FlashCooldownManager" type="Node" parent="GameSystems" unique_id=420448429]
+script = ExtResource("54_nhlm1")
+
+[connection signal="power_changed" from="GameSystems/PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
+[connection signal="usage_changed" from="GameSystems/PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
+[connection signal="timeout" from="GameSystems/PowerSystem/PassivePowerDrain" to="GameSystems/PowerSystem" method="_on_passive_power_drain_timeout"]
 
 [editable path="player_3D"]
 [editable path="player_3D/head/FlashLightController"]

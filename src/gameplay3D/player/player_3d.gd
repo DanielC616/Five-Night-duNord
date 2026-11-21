@@ -46,10 +46,8 @@ func _input(_event: InputEvent) -> void:
 		get_tree().quit()
 	if Input.is_action_just_pressed("FlashLight_Button"):
 		flash_light_controller.toggle_flashlight()
-	if Input.is_action_pressed("Flashlight_flash"):
-		flash_light_controller.shine()
-	elif Input.is_action_just_released("Flashlight_flash"):
-		flash_light_controller.stop_shine()
+	if Input.is_action_just_pressed("Flashlight_flash"):
+		flash_light_controller.flash_burst()
 			
 
 # el siguiente func es para pausar al jugador
