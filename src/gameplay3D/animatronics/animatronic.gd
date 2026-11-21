@@ -18,11 +18,14 @@ var location: CameraID.Id
 var is_stalled := false
 var _poses: Dictionary[CameraID.Id, AnimatronicPose] = {}
 
+func _enter_tree() -> void:
+	add_to_group("animatronics")
+
 func _ready() -> void:
 	for child in get_children():
 		if child is AnimatronicPose:
 			_poses[child.id] = child
-			location = start_location
+	location = start_location
 	_show_pose()
 			
 	move_timer.timeout.connect(_on_timer)
@@ -61,6 +64,14 @@ func attack() -> void:
 
 func _jumpscare() -> void:
 	jumpscare_requested.emit(jumpscare_rig)
+
+func set_disabled(value: bool) -> void:   # new
+	is_stalled = value
+	if value:
+		move_timer.stop()
+	else:
+		move_timer.start()
+
 
 func _show_pose() -> void:
 	for id in _poses:

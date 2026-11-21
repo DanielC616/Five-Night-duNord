@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cos23y6bwtl1v" path="res://src/gameplay3D/player/flash_light_controller.gd" id="1_alq48"]
 [ext_resource type="Script" uid="uid://dv2eup7t7olxn" path="res://src/gameplay3D/office/flash_light_draw.gd" id="2_jb5ys"]
+[ext_resource type="AudioStream" uid="uid://twnxaigal8tw" path="res://assets/audio/flashlight/flashlight_on.ogg" id="2_vj6pi"]
+[ext_resource type="AudioStream" uid="uid://83vmhdcrmxwu" path="res://assets/audio/flashlight/flashlight_off.ogg" id="3_ilp5r"]
+[ext_resource type="Script" uid="uid://tur47slxg5s5" path="res://src/gameplay3D/player/ray_cast_flashlight.gd" id="5_ilp5r"]
 
-[node name="FlashLightController" type="Node3D" unique_id=268094023]
+[node name="FlashLightController" type="Node3D" unique_id=268094023 node_paths=PackedStringArray("flash_timer")]
 script = ExtResource("1_alq48")
+flash_timer = NodePath("Flashduration")
 
 [node name="FlashLight" type="SpotLight3D" parent="." unique_id=165149640]
 light_color = Color(0.7899043, 0.6977078, 0.5543006, 1)
-light_energy = 4.0
 light_volumetric_fog_energy = 0.1
 spot_range = 10.0
 spot_attenuation = 2.0
@@ -16,9 +19,27 @@ spot_angle = 30.0
 spot_angle_attenuation = 3.0
 
 [node name="FlashLightClickedOn" type="AudioStreamPlayer" parent="." unique_id=1557549183]
+stream = ExtResource("2_vj6pi")
+volume_db = -14.0
 
 [node name="FlashLightClickedOff" type="AudioStreamPlayer" parent="." unique_id=434660646]
+stream = ExtResource("3_ilp5r")
+volume_db = -14.0
 
 [node name="FlashlightPowerDraw" type="Node" parent="." unique_id=164169107]
 script = ExtResource("2_jb5ys")
 metadata/_custom_type_script = "uid://dv2eup7t7olxn"
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=687130394]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -12, 0)
+collide_with_areas = true
+collide_with_bodies = false
+debug_shape_thickness = 4
+script = ExtResource("5_ilp5r")
+
+[node name="FlashlightShine" type="AudioStreamPlayer" parent="." unique_id=1066789112]
+
+[node name="Flashduration" type="Timer" parent="." unique_id=869611661]
+wait_time = 0.25
+one_shot = true

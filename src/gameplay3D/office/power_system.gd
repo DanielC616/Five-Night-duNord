@@ -3,6 +3,7 @@ extends Node
 
 signal power_changed (percent:int)
 signal usage_changed(stacks:int)
+signal power_out
 
 @export var base_drain:float = 0.1
 @export var drain_per_stack:float = 0.1
@@ -12,6 +13,8 @@ var power:float
 var usage:int
 var passive_drain:int = 0
 var passive_drain_time:float = 6.0
+var is_depleted:bool
+var _last_percent:int = -1
 
 @onready var passive_power_drain: Timer = $PassivePowerDrain
 
@@ -50,11 +53,18 @@ func _calculate_power_percentage(val_power:float) -> int:
 
 
 func _on_passive_power_drain_timeout() -> void:
-	_drain_passive()
+	_drain(passive_drain)
 	pass # Replace with function body.
 
-func _drain_passive():
-	if power <= 0.0:
+func _drain(amount: float) -> void:
+	if is_depleted:
 		return
-	power = maxf(0.0,power-passive_drain)
-	power_changed.emit(_calculate_power_percentage(power))
+	power = maxf(0.0, power - amount)
+	var percent := _calculate_power_percentage(power)
+	if percent != _last_percent:
+		_last_percent = percent
+		power_changed.emit(percent)
+	if power <= 0.0:
+		is_depleted = true
+		passive_power_drain.stop()
+		power_out.emit()                  

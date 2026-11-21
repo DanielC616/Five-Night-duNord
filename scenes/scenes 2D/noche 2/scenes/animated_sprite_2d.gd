@@ -5,7 +5,7 @@ var phone_active := false
 func _ready() -> void:
 	visible = false
 	var i: int = 0
-	while i < 3:
+	while i < 4:
 		await get_tree().create_timer(15.0, false).timeout
 		phone_active = true
 		visible = true

@@ -9,8 +9,14 @@ const JUMP_VELOCITY = 4.5
 
 
 func _ready() -> void:
-	monitor.opened.connect(set_active.bind(false))
-	monitor.closed.connect(set_active.bind(true))
+	if monitor:
+		monitor.opening.connect(_on_monitor_opening)
+		monitor.closed.connect(set_active.bind(true))
+
+func _on_monitor_opening() -> void:
+	if flash_light_controller and flash_light_controller.has_method("turn_off"):
+		flash_light_controller.turn_off()
+	set_active(false)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -40,6 +46,8 @@ func _input(_event: InputEvent) -> void:
 		get_tree().quit()
 	if Input.is_action_just_pressed("FlashLight_Button"):
 		flash_light_controller.toggle_flashlight()
+	if Input.is_action_just_pressed("Flashlight_flash"):
+		flash_light_controller.flash_burst()
 			
 
 # el siguiente func es para pausar al jugador

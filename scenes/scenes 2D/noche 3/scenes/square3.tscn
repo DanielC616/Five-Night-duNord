@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dyugjw1s573ef"]
+
+[ext_resource type="Script" uid="uid://drqisb72y3317" path="res://scenes/scenes 2D/noche 3/scenes/control.gd" id="1_5rqw2"]
+[ext_resource type="Texture2D" uid="uid://bx77e823nl8oa" path="res://scenes/scenes 2D/noche 3/Assets/Square.png" id="2_ehn7i"]
+[ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="3_ambn4"]
+[ext_resource type="Texture2D" uid="uid://cxn7jlsaeirtu" path="res://scenes/scenes 2D/noche 3/Assets/Paco Base 2.png" id="4_fh8sa"]
+[ext_resource type="Texture2D" uid="uid://c2q0dgxy82q7c" path="res://scenes/scenes 2D/noche 3/Assets/MessageBullet.png" id="5_54rqs"]
+
+[node name="Square" type="CanvasLayer" unique_id=1863357288]
+
+[node name="Control" type="Node2D" parent="." unique_id=1993409971]
+script = ExtResource("1_5rqw2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1323419774]
+position = Vector2(534, 352)
+scale = Vector2(2, 2)
+texture = ExtResource("2_ehn7i")
+
+[node name="Label" type="Label" parent="Control" unique_id=1822726341]
+offset_left = 203.0
+offset_top = 120.0
+offset_right = 1609.0
+offset_bottom = 336.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ambn4")
+theme_override_font_sizes/font_size = 25
+text = "Las redes sociales tambien afectan 
+nuestro comportamieto, llegando a 
+ser agresivos sin darnos cuenta."
+
+[node name="Sprite2D2" type="Sprite2D" parent="Control" unique_id=464698117]
+position = Vector2(900, 424)
+scale = Vector2(2.6640625, 2.359375)
+texture = ExtResource("4_fh8sa")
+vframes = 2
+frame = 1
+
+[node name="Sprite2D3" type="Sprite2D" parent="Control" unique_id=68718007]
+position = Vector2(627, 404)
+rotation = -0.2578755
+scale = Vector2(5.2656245, 3.4179688)
+texture = ExtResource("5_54rqs")

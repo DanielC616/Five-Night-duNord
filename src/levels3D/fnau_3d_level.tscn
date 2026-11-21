@@ -38,17 +38,31 @@
 [ext_resource type="Script" uid="uid://d2s4e0pf2x34c" path="res://src/gameplay3D/ui/label.gd" id="34_exeyv"]
 [ext_resource type="Script" uid="uid://b8t1ydp0lhobk" path="res://src/gameplay3D/Interactables/camera/camera_switcher.gd" id="35_ara2l"]
 [ext_resource type="Script" uid="uid://8xbkykkcxkku" path="res://src/levels3D/monitor_power_draw.gd" id="35_mid3t"]
+[ext_resource type="Script" uid="uid://b0gkk1id33yn5" path="res://src/gameplay3D/ui/dice_roll_ui.gd" id="36_a44j4"]
 [ext_resource type="Script" uid="uid://82xreikuf6c5" path="res://src/gameplay3D/office/usage_stacks.gd" id="36_d6xe1"]
+[ext_resource type="Script" uid="uid://ckwcha21ilrfy" path="res://src/gameplay3D/ui/flash_cooldown_bar.gd" id="37_8e0sf"]
 [ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
+[ext_resource type="Shader" uid="uid://bk0iwhq2hdvmx" path="res://assets/shaders/Dice.gdshader" id="37_ylffs"]
+[ext_resource type="Texture2D" uid="uid://ltxwijn25pl8" path="res://assets/ui/dice/d20_image.png" id="38_namxd"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
 [ext_resource type="PackedScene" uid="uid://drxqx8embkpnl" path="res://assets/characters3D/animatronics/lino/AnimatronicBaseTemplateONEOBJECT11.fbx" id="42_exeyv"]
+[ext_resource type="Script" uid="uid://j0mmegot27fh" path="res://src/gameplay3D/office/blackout.gd" id="42_t2prk"]
+[ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="42_ylffs"]
 [ext_resource type="Script" uid="uid://cunbcsuqkrrht" path="res://src/gameplay3D/animatronics/test_animatronic/bonnie.gd" id="43_d6xe1"]
 [ext_resource type="AnimationLibrary" uid="uid://0bgorihavw7q" path="res://assets/characters3D/animatronics/animations/zombie attack.fbx" id="43_dkcnw"]
 [ext_resource type="PackedScene" uid="uid://ubrgbu2cv14t" path="res://assets/characters3D/animatronics/pizza/PizzaAnimatronic.fbx" id="44_fsw4j"]
 [ext_resource type="Script" uid="uid://dm82xgeowcglm" path="res://src/gameplay3D/animatronics/jumpscare_rig.gd" id="44_n5p72"]
 [ext_resource type="AnimationLibrary" uid="uid://b5i5h04vvssj5" path="res://assets/characters3D/animatronics/animations/zombie scream.fbx" id="44_sv3py"]
 [ext_resource type="Script" uid="uid://d0ldtpwbrxmba" path="res://src/gameplay3D/animatronics/animatronic_pose.gd" id="47_0du4q"]
+[ext_resource type="Script" uid="uid://dc38a82r0rwpa" path="res://src/gameplay3D/animatronics/paco/paco.gd" id="48_f6rsp"]
+[ext_resource type="Script" uid="uid://lnkfj0kcu7cs" path="res://src/gameplay3D/animatronics/lino/lino_blackout.gd" id="49_nuij1"]
+[ext_resource type="AudioStream" uid="uid://dtgxc7ciqicgu" path="res://assets/audio/music/BlackoutSong.ogg" id="50_k31o6"]
+[ext_resource type="Script" uid="uid://d0no3swp83re3" path="res://src/gameplay3D/office/area_3d_stinger.gd" id="52_66n8l"]
+[ext_resource type="Script" uid="uid://b6pll0m4fk68i" path="res://src/gameplay3D/animatronics/pimenton/pimenton.gd" id="52_pyvts"]
+[ext_resource type="Script" uid="uid://cgij2or4e5poo" path="res://src/gameplay3D/office/flash_cooldown_manager.gd" id="54_nhlm1"]
+[ext_resource type="Script" uid="uid://c5k4m5xakorxh" path="res://src/gameplay3D/Interactables/camera/camera_flash.gd" id="56_aa7lr"]
+[ext_resource type="Script" uid="uid://bkdqrkx344gu8" path="res://src/gameplay3D/office/emergency_light.gd" id="56_gxlhn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -445,6 +459,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_m8epq")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jlijp"]
+size = Vector3(0.5, 2, 1.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c7bbg"]
+size = Vector3(3.595, 3.28, 0.57)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_jlijp"]
 animations = [{
 "frames": [{
@@ -574,10 +594,34 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlijp"]
+bg_color = Color(0, 0, 0, 0.4392157)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7bbg"]
+bg_color = Color(0.654902, 0.6117647, 0.2627451, 0.9254902)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jlijp"]
+shader = ExtResource("37_ylffs")
+shader_parameter/target_color = Color(0.3372549, 0.22352941, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7bbg"]
+shader = ExtResource("37_ylffs")
+shader_parameter/target_color = Color(0.7818596, 0.20068169, 0.37056074, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jlijp"]
+radius = 0.025
+height = 0.05
+radial_segments = 32
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c7bbg"]
+emission_enabled = true
+emission = Color(0.8818659, 0.534995, 0.6779498, 1)
+
 [node name="FNAU_3D_Level" type="Node3D" unique_id=1276114765 node_paths=PackedStringArray("camera_ui", "switcher") groups=["world"]]
 script = ExtResource("1_dwe22")
 camera_ui = NodePath("UI/CAMERA_UI")
-switcher = NodePath("CameraSystem/CameraSwitcher")
+switcher = NodePath("GameSystems/CameraSystem/CameraSwitcher")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=340809121]
 environment = SubResource("Environment_mob33")
@@ -606,16 +650,6 @@ transform = Transform3D(0.13727808, 0.52996147, -0.20224907, -0.5649706, 0.14634
 visible = false
 mesh = SubResource("ArrayMesh_npm8u")
 
-[node name="Levers" type="Node3D" parent="Office" unique_id=110081734]
-
-[node name="Right_Lever" parent="Office/Levers" unique_id=8538269 node_paths=PackedStringArray("door") instance=ExtResource("4_37a8p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.666375, 2.2289171, -4.4169106)
-door = NodePath("../../Doors/Right_Door")
-
-[node name="Left_Lever" parent="Office/Levers" unique_id=1800191746 node_paths=PackedStringArray("door") instance=ExtResource("4_37a8p")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.6663746, 2.2289171, 4.1127295)
-door = NodePath("../../Doors/Left_Door")
-
 [node name="Background" type="Node3D" parent="Office" unique_id=1732167571]
 
 [node name="Floor" type="StaticBody3D" parent="Office/Background" unique_id=440027268]
@@ -637,7 +671,7 @@ transform = Transform3D(21.076994, 0, 0, 0, 0, -3.2916727, 0, 1, 0, 0, 2.8525505
 mesh = SubResource("ArrayMesh_wrjos")
 
 [node name="Plane_003" type="MeshInstance3D" parent="Office/Background" unique_id=665453589]
-transform = Transform3D(9.057258, 0, 0, 0, 0, -2.5073812, 0, 0.7617347, 0, -1.9692092, 2.542359, 4.248701)
+transform = Transform3D(9.057258, 0, 0, 0, 0, -2.5073812, 0, 0.7617347, 0, -1.9755032, 2.5468545, 4.2499137)
 mesh = SubResource("ArrayMesh_bpsbh")
 
 [node name="Plane_004" type="MeshInstance3D" parent="Office/Background" unique_id=192487995]
@@ -652,30 +686,6 @@ mesh = SubResource("ArrayMesh_hc3kp")
 transform = Transform3D(0, 1, 0, 0, 0, -3.2916727, -5.4330897, 0, 0, -12.042369, 2.8525505, -0.09178066)
 mesh = SubResource("ArrayMesh_18qfq")
 
-[node name="Doors" type="Node3D" parent="Office" unique_id=1751795739]
-
-[node name="Right_Door" parent="Office/Doors" unique_id=375318413 instance=ExtResource("5_37a8p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.385783, 2.2772105, -4.9933667)
-location = 15
-
-[node name="DoorPowerDraw" type="Node" parent="Office/Doors/Right_Door" unique_id=2067873972 node_paths=PackedStringArray("door", "power")]
-script = ExtResource("5_7fgjg")
-door = NodePath("..")
-power = NodePath("../../../../PowerSystem")
-stacks = 10
-metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
-
-[node name="Left_Door" parent="Office/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
-transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, -3.4353726, 2.2535734, 4.489829)
-location = 14
-
-[node name="DoorPowerDraw" type="Node" parent="Office/Doors/Left_Door" unique_id=899339680 node_paths=PackedStringArray("door", "power")]
-script = ExtResource("5_7fgjg")
-door = NodePath("..")
-power = NodePath("../../../../PowerSystem")
-stacks = 4
-metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
-
 [node name="Testing_animatronic2" type="MeshInstance3D" parent="Office" unique_id=1061676034]
 transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, -13.864884, 3.8194847, 17.684368)
 mesh = SubResource("ArrayMesh_55hfa")
@@ -686,14 +696,14 @@ mesh = SubResource("ArrayMesh_55hfa")
 
 [node name="player_3D" parent="." unique_id=1968174067 node_paths=PackedStringArray("monitor") instance=ExtResource("7_i8yvm")]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0.47157156, 1.8194404, 0)
-monitor = NodePath("../CameraSystem/MonitorController")
+monitor = NodePath("../GameSystems/CameraSystem/MonitorController")
 
 [node name="FlashLightController" parent="player_3D/head" parent_id_path=PackedInt32Array(1968174067, 961128620) index="2" unique_id=268094023 node_paths=PackedStringArray("office")]
-office = NodePath("../../../OfficeManager")
+office = NodePath("../../../GameSystems/OfficeManager")
 
 [node name="FlashlightPowerDraw" parent="player_3D/head/FlashLightController" index="3" unique_id=164169107 node_paths=PackedStringArray("flashlight", "power")]
 flashlight = NodePath("..")
-power = NodePath("../../../../PowerSystem")
+power = NodePath("../../../../GameSystems/PowerSystem")
 
 [node name="ColorRect" parent="player_3D/CanvasLayer" parent_id_path=PackedInt32Array(1968174067, 457025436) index="0" unique_id=1633465381]
 metadata/_edit_lock_ = true
@@ -775,6 +785,68 @@ transform = Transform3D(-0.014220865, 0, -0.9994435, 0, 0.48372713, 0, 0.4260240
 [node name="Temporary_Gameplay_Holder" type="Node3D" parent="." unique_id=2002594916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2624118)
 
+[node name="Levers" type="Node3D" parent="Temporary_Gameplay_Holder" unique_id=110081734]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 0.5617533, 0, -1.2398379)
+
+[node name="Right_Lever" parent="Temporary_Gameplay_Holder/Levers" unique_id=8538269 node_paths=PackedStringArray("door") instance=ExtResource("4_37a8p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.666375, 2.2289171, -4.4169106)
+door = NodePath("../../Doors/Right_Door")
+
+[node name="Left_Lever" parent="Temporary_Gameplay_Holder/Levers" unique_id=1800191746 node_paths=PackedStringArray("door") instance=ExtResource("4_37a8p")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.6663746, 2.2289171, 4.1127295)
+door = NodePath("../../Doors/Left_Door")
+
+[node name="Doors" type="Node3D" parent="Temporary_Gameplay_Holder" unique_id=1751795739]
+transform = Transform3D(-2.1855694e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.1855694e-08, 0.5617533, 0, -1.2398379)
+
+[node name="Right_Door" parent="Temporary_Gameplay_Holder/Doors" unique_id=375318413 instance=ExtResource("5_37a8p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.385783, 2.2772105, -4.9933667)
+location = 15
+
+[node name="DoorPowerDraw" type="Node" parent="Temporary_Gameplay_Holder/Doors/Right_Door" unique_id=2067873972 node_paths=PackedStringArray("door", "power")]
+script = ExtResource("5_7fgjg")
+door = NodePath("..")
+power = NodePath("../../../../GameSystems/PowerSystem")
+stacks = 50
+metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
+
+[node name="Left_Door" parent="Temporary_Gameplay_Holder/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, -3.4353726, 2.2535734, 4.489829)
+location = 14
+
+[node name="DoorPowerDraw" type="Node" parent="Temporary_Gameplay_Holder/Doors/Left_Door" unique_id=899339680 node_paths=PackedStringArray("door", "power")]
+script = ExtResource("5_7fgjg")
+door = NodePath("..")
+power = NodePath("../../../../GameSystems/PowerSystem")
+stacks = 30
+metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
+
+[node name="StingerTriggers" type="Node" parent="Temporary_Gameplay_Holder" unique_id=109854600]
+
+[node name="LeftDoorStingerTrigger" type="Area3D" parent="Temporary_Gameplay_Holder/StingerTriggers" unique_id=1583024635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7165608, 1.2878611, -1.6149006)
+script = ExtResource("52_66n8l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Temporary_Gameplay_Holder/StingerTriggers/LeftDoorStingerTrigger" unique_id=1100947357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19064474, 0)
+shape = SubResource("BoxShape3D_jlijp")
+
+[node name="RightDoorStingerTrigger2" type="Area3D" parent="Temporary_Gameplay_Holder/StingerTriggers" unique_id=2078259684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9791737, 1.0816998, -1.6149006)
+script = ExtResource("52_66n8l")
+location = 15
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Temporary_Gameplay_Holder/StingerTriggers/RightDoorStingerTrigger2" unique_id=1008449416]
+shape = SubResource("BoxShape3D_jlijp")
+
+[node name="WindowStingerZone" type="Area3D" parent="Temporary_Gameplay_Holder/StingerTriggers" unique_id=1771963775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63084745, 0.9738587, -5.333561)
+script = ExtResource("52_66n8l")
+metadata/_custom_type_script = "uid://d0no3swp83re3"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone" unique_id=537201323]
+shape = SubResource("BoxShape3D_c7bbg")
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=214569946]
 
 [node name="Monitor" type="AnimatedSprite2D" parent="UI" unique_id=306732580]
@@ -784,7 +856,7 @@ frame = 17
 frame_progress = 1.0
 metadata/_edit_lock_ = true
 
-[node name="CAMERA_UI" type="Control" parent="UI" unique_id=1418218243 node_paths=PackedStringArray("monitor")]
+[node name="CAMERA_UI" type="Control" parent="UI" unique_id=1418218243 node_paths=PackedStringArray("monitor", "camera_flash")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -793,7 +865,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("27_r12lx")
-monitor = NodePath("../../CameraSystem/MonitorController")
+monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
+camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
 metadata/_edit_lock_ = true
 
 [node name="CameraOutput" type="Sprite2D" parent="UI/CAMERA_UI" unique_id=992215562]
@@ -810,7 +883,7 @@ sprite_frames = SubResource("SpriteFrames_l7oo8")
 autoplay = "default"
 frame_progress = 0.20174523
 script = ExtResource("29_r12lx")
-switcher = NodePath("../../../CameraSystem/CameraSwitcher")
+switcher = NodePath("../../../GameSystems/CameraSystem/CameraSwitcher")
 
 [node name="CameraButtonHolder" type="Control" parent="UI/CAMERA_UI" unique_id=2017036331]
 anchors_preset = 0
@@ -1016,6 +1089,26 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("26_lr7x4")
 metadata/_edit_lock_ = true
 
+[node name="FlashButton" type="Button" parent="UI/CAMERA_UI" unique_id=222839929]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 470.0
+offset_right = 106.0
+offset_bottom = 539.0
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_styles/normal = ExtResource("28_3ptae")
+theme_override_styles/hover = ExtResource("30_4guc2")
+text = "FLASH"
+
+[node name="ColorRect" type="ColorRect" parent="UI/CAMERA_UI" unique_id=187210716]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="TimeLabel" type="Label" parent="UI" unique_id=951086653]
 offset_left = 1041.0
 offset_top = 25.0
@@ -1044,43 +1137,110 @@ theme_override_font_sizes/font_size = 38
 text = "s"
 script = ExtResource("36_d6xe1")
 
-[node name="CameraSystem" type="Node" parent="." unique_id=1924851642]
+[node name="FlashCooldownBar" type="ProgressBar" parent="UI" unique_id=1349795453 node_paths=PackedStringArray("cooldown_manager")]
+offset_left = 2.0
+offset_top = -5.0
+offset_right = 366.0
+offset_bottom = 35.0
+theme_override_styles/background = SubResource("StyleBoxFlat_jlijp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_c7bbg")
+show_percentage = false
+script = ExtResource("37_8e0sf")
+cooldown_manager = NodePath("../../GameSystems/FlashCooldownManager")
 
-[node name="MonitorController" type="Node" parent="CameraSystem" unique_id=414815894 node_paths=PackedStringArray("sprite")]
-script = ExtResource("32_pq7qh")
-sprite = NodePath("../../UI/Monitor")
+[node name="DiceRollUI" type="Control" parent="UI" unique_id=1811643246]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("36_a44j4")
 
-[node name="MonitorPowerDraw" type="Node" parent="CameraSystem/MonitorController" unique_id=91288790 node_paths=PackedStringArray("monitor", "power")]
-script = ExtResource("35_mid3t")
-monitor = NodePath("..")
-power = NodePath("../../../PowerSystem")
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DiceRollUI" unique_id=383735681]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -77.0
+offset_right = 115.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="CameraSwitcher" type="Node" parent="CameraSystem" unique_id=772134747]
-script = ExtResource("35_ara2l")
+[node name="PromptLabel" type="Label" parent="UI/DiceRollUI/VBoxContainer" unique_id=2109520283]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("27_urcbu")
 
-[node name="OfficeManager" type="Node" parent="." unique_id=19694160 node_paths=PackedStringArray("doors")]
-script = ExtResource("37_v7gac")
-doors = [NodePath("../Office/Doors/Left_Door"), NodePath("../Office/Doors/Right_Door")]
+[node name="DiceContainer" type="HBoxContainer" parent="UI/DiceRollUI/VBoxContainer" unique_id=942871795]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 30
+alignment = 1
 
-[node name="PowerSystem" type="Node" parent="." unique_id=1201524496]
-script = ExtResource("37_mid3t")
+[node name="Die1" type="TextureRect" parent="UI/DiceRollUI/VBoxContainer/DiceContainer" unique_id=1436844695]
+material = SubResource("ShaderMaterial_jlijp")
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("38_namxd")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
 
-[node name="PassivePowerDrain" type="Timer" parent="PowerSystem" unique_id=433723704]
-wait_time = 6.0
-autostart = true
+[node name="Number1" type="Label" parent="UI/DiceRollUI/VBoxContainer/DiceContainer/Die1" unique_id=1442754468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_font_sizes/font_size = 32
+metadata/_edit_lock_ = true
 
-[node name="JumpScareController" type="Node" parent="." unique_id=431876066 node_paths=PackedStringArray("animatronics")]
-script = ExtResource("39_ms0kf")
-animatronics = [NodePath("../Animatronics/Bonnie")]
+[node name="Die2" type="TextureRect" parent="UI/DiceRollUI/VBoxContainer/DiceContainer" unique_id=1237094324]
+material = SubResource("ShaderMaterial_c7bbg")
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("38_namxd")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
+
+[node name="Number2" type="Label" parent="UI/DiceRollUI/VBoxContainer/DiceContainer/Die2" unique_id=740844146]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_font_sizes/font_size = 32
+metadata/_edit_lock_ = true
+
+[node name="ResultLabel" type="Label" parent="UI/DiceRollUI/VBoxContainer" unique_id=1570370684]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("42_ylffs")
+horizontal_alignment = 1
 
 [node name="Animatronics" type="Node" parent="." unique_id=1929853074]
 
-[node name="Bonnie" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "move_timer", "jumpscare_rig")]
+[node name="Bonnie" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "jumpscare_rig")]
 script = ExtResource("43_d6xe1")
-office = NodePath("../../OfficeManager")
-monitor = NodePath("../../CameraSystem/MonitorController")
+office = NodePath("../../GameSystems/OfficeManager")
+monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
 grace_timer = NodePath("GraceTimer")
-ai_level = 10
+kill_timer = NodePath("KillTimer")
 move_timer = NodePath("MoveTimer")
 jumpscare_rig = NodePath("JumpscareRig")
 metadata/_custom_type_script = "uid://cunbcsuqkrrht"
@@ -1089,6 +1249,10 @@ metadata/_custom_type_script = "uid://cunbcsuqkrrht"
 one_shot = true
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/Bonnie" unique_id=1143350099]
+
+[node name="KillTimer" type="Timer" parent="Animatronics/Bonnie" unique_id=764427323]
+wait_time = 5.0
+one_shot = true
 
 [node name="JumpscareRig" type="Node3D" parent="Animatronics/Bonnie" unique_id=878959660 node_paths=PackedStringArray("camera", "animation_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0098581, 6.665711)
@@ -1108,6 +1272,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, -1.0729673, 0)
 transform = Transform3D(-0.16833976, 0, -0.98572904, 0, 1, 0, 0.98572904, 0, -0.16833976, 0, 0, 0)
 
 [node name="AnimatronicPose" type="Node3D" parent="Animatronics/Bonnie" unique_id=732393949]
+transform = Transform3D(0.18153898, 0, 0.9833838, 0, 1, 0, -0.9833838, 0, 0.18153898, -1.2930399, 0, -1.1593683)
 script = ExtResource("47_0du4q")
 id = 14
 metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
@@ -1118,8 +1283,96 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42471123, 0, -1.5798211)
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Bonnie/AnimatronicPose/PizzaAnimatronic" unique_id=1408653799]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
 
-[node name="AnimatronicBaseTemplateONEOBJECT11" parent="." unique_id=2086135451 instance=ExtResource("42_exeyv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5606344, -2.8700378)
+[node name="LinoBlackout" type="Node" parent="Animatronics" unique_id=791257678 node_paths=PackedStringArray("music_player", "eye_light", "move_timer", "jumpscare_rig")]
+script = ExtResource("49_nuij1")
+music_player = NodePath("AnimatronicPose/AudioStreamPlayer3D")
+eye_light = NodePath("AnimatronicPose/LinoEyes")
+move_timer = NodePath("MovementTimer")
+jumpscare_rig = NodePath("../Bonnie/JumpscareRig")
+
+[node name="MovementTimer" type="Timer" parent="Animatronics/LinoBlackout" unique_id=1115871639]
+
+[node name="AnimatronicPose" type="Node3D" parent="Animatronics/LinoBlackout" unique_id=374563454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0971546, 0, -2.2046754)
+script = ExtResource("47_0du4q")
+id = 14
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/LinoBlackout/AnimatronicPose" unique_id=2086135451 instance=ExtResource("42_exeyv")]
+transform = Transform3D(0.4188016, 0, 0.46392912, 0, 0.625, 0, -0.46392912, 0, 0.4188016, 0, 0, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/LinoBlackout/AnimatronicPose/AnimatronicBaseTemplateONEOBJECT11" unique_id=89503147]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+"libraries/zombie scream" = ExtResource("44_sv3py")
+autoplay = &"zombie attack/mixamo_com"
+
+[node name="LinoEyes" type="Node3D" parent="Animatronics/LinoBlackout/AnimatronicPose" unique_id=1306771132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115843534, 1.275639, 0.19263482)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Animatronics/LinoBlackout/AnimatronicPose/LinoEyes" unique_id=1437685733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07400775, 0.10696471, 0.15262008)
+mesh = SubResource("SphereMesh_jlijp")
+surface_material_override/0 = SubResource("StandardMaterial3D_c7bbg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Animatronics/LinoBlackout/AnimatronicPose/LinoEyes" unique_id=1653060127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15639281, 0.10696471, 0.05887699)
+mesh = SubResource("SphereMesh_jlijp")
+surface_material_override/0 = SubResource("StandardMaterial3D_c7bbg")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Animatronics/LinoBlackout/AnimatronicPose/LinoEyes" unique_id=951874623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1891396, 0.1267004, 0.17801023)
+omni_range = 1.0
+omni_attenuation = 0.096
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Animatronics/LinoBlackout/AnimatronicPose" unique_id=281460838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26493144, 0.8684988, 0.23953557)
+stream = ExtResource("50_k31o6")
+volume_db = -3.0
+
+[node name="Paco" type="Node" parent="Animatronics" unique_id=1622463781 node_paths=PackedStringArray("kill_timer", "flashlight", "light_zone", "camera_flash", "move_timer", "jumpscare_rig")]
+script = ExtResource("48_f6rsp")
+spots = Array[int]([17])
+kill_timer = NodePath("KillTimer")
+flashlight = NodePath("../../player_3D/head/FlashLightController")
+light_zone = NodePath("../../Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone")
+camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
+move_timer = NodePath("MoveTimer")
+jumpscare_rig = NodePath("../Bonnie/JumpscareRig")
+
+[node name="KillTimer" type="Timer" parent="Animatronics/Paco" unique_id=309056511]
+wait_time = 5.0
+one_shot = true
+
+[node name="MoveTimer" type="Timer" parent="Animatronics/Paco" unique_id=1496149242]
+wait_time = 5.0
+
+[node name="AnimatronicPose" type="Node3D" parent="Animatronics/Paco" unique_id=1224101681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29390907, 0, -5.593087)
+script = ExtResource("47_0du4q")
+id = 17
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PizzaAnimatronic" parent="Animatronics/Paco/AnimatronicPose" unique_id=275754951 instance=ExtResource("44_fsw4j")]
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Paco/AnimatronicPose/PizzaAnimatronic" unique_id=436046622]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+
+[node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "jumpscare_rig")]
+script = ExtResource("52_pyvts")
+kill_timer = NodePath("KillTimer")
+dice_ui = NodePath("../../UI/DiceRollUI")
+ai_level = 20
+move_timer = NodePath("MovementTimer")
+jumpscare_rig = NodePath("../Bonnie/JumpscareRig")
+
+[node name="MovementTimer" type="Timer" parent="Animatronics/Pimenton" unique_id=12661819]
+
+[node name="KillTimer" type="Timer" parent="Animatronics/Pimenton" unique_id=223113329]
+wait_time = 8.853
+one_shot = true
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="." unique_id=1445418569 instance=ExtResource("42_exeyv")]
+transform = Transform3D(0.4188016, 0, 0.46392912, 0, 0.625, 0, -0.46392912, 0, 0.4188016, -2.8675056, 0, 0.42570007)
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="AnimatronicBaseTemplateONEOBJECT11" unique_id=86333189]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
@@ -1135,9 +1388,63 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, 0, 0)
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2144415069]
 transform = Transform3D(0.26038495, 0, -0.9655049, 0, 1, 0, 0.9655049, 0, 0.26038495, 2.203417, 0.8786402, 7.611019)
 
-[connection signal="power_changed" from="PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
-[connection signal="usage_changed" from="PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
-[connection signal="timeout" from="PowerSystem/PassivePowerDrain" to="PowerSystem" method="_on_passive_power_drain_timeout"]
+[node name="GameSystems" type="Node" parent="." unique_id=1987001606]
+
+[node name="JumpScareController" type="Node" parent="GameSystems" unique_id=431876066 node_paths=PackedStringArray("animatronics")]
+script = ExtResource("39_ms0kf")
+animatronics = [NodePath("../../Animatronics/Bonnie"), NodePath("../../Animatronics/LinoBlackout"), NodePath("../../Animatronics/Paco"), NodePath("../../Animatronics/Pimenton")]
+
+[node name="PowerSystem" type="Node" parent="GameSystems" unique_id=1201524496]
+script = ExtResource("37_mid3t")
+
+[node name="PassivePowerDrain" type="Timer" parent="GameSystems/PowerSystem" unique_id=433723704]
+wait_time = 6.0
+autostart = true
+
+[node name="BlackoutSystem" type="Node" parent="GameSystems/PowerSystem" unique_id=429938007 node_paths=PackedStringArray("power_system", "area_light", "office_manager", "monitor", "flashlight", "blackout_animatronic")]
+script = ExtResource("42_t2prk")
+power_system = NodePath("..")
+area_light = NodePath("../../../AreaLight3D")
+office_manager = NodePath("../../OfficeManager")
+monitor = NodePath("../../CameraSystem/MonitorController")
+flashlight = NodePath("../../../player_3D/head/FlashLightController")
+blackout_animatronic = NodePath("../../../Animatronics/LinoBlackout")
+
+[node name="EmergencyLight" type="SpotLight3D" parent="GameSystems/PowerSystem/BlackoutSystem" unique_id=1408716163 node_paths=PackedStringArray("blackout_system")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.33242452, 3.3234782, -1.9765524)
+light_color = Color(0.3005386, 0.4203932, 0.4016911, 1)
+script = ExtResource("56_gxlhn")
+blackout_system = NodePath("..")
+
+[node name="CameraSystem" type="Node" parent="GameSystems" unique_id=1924851642]
+
+[node name="MonitorController" type="Node" parent="GameSystems/CameraSystem" unique_id=414815894 node_paths=PackedStringArray("sprite")]
+script = ExtResource("32_pq7qh")
+sprite = NodePath("../../../UI/Monitor")
+
+[node name="MonitorPowerDraw" type="Node" parent="GameSystems/CameraSystem/MonitorController" unique_id=91288790 node_paths=PackedStringArray("monitor", "power")]
+script = ExtResource("35_mid3t")
+monitor = NodePath("..")
+power = NodePath("../../../PowerSystem")
+
+[node name="CameraSwitcher" type="Node" parent="GameSystems/CameraSystem" unique_id=772134747]
+script = ExtResource("35_ara2l")
+
+[node name="CameraFlash" type="Node" parent="GameSystems/CameraSystem" unique_id=1977595213 node_paths=PackedStringArray("switcher", "cooldown_manager")]
+script = ExtResource("56_aa7lr")
+switcher = NodePath("../CameraSwitcher")
+cooldown_manager = NodePath("../../FlashCooldownManager")
+
+[node name="OfficeManager" type="Node" parent="GameSystems" unique_id=19694160 node_paths=PackedStringArray("doors")]
+script = ExtResource("37_v7gac")
+doors = [NodePath("../../Temporary_Gameplay_Holder/Doors/Left_Door"), NodePath("../../Temporary_Gameplay_Holder/Doors/Right_Door")]
+
+[node name="FlashCooldownManager" type="Node" parent="GameSystems" unique_id=420448429]
+script = ExtResource("54_nhlm1")
+
+[connection signal="power_changed" from="GameSystems/PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
+[connection signal="usage_changed" from="GameSystems/PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
+[connection signal="timeout" from="GameSystems/PowerSystem/PassivePowerDrain" to="GameSystems/PowerSystem" method="_on_passive_power_drain_timeout"]
 
 [editable path="player_3D"]
 [editable path="player_3D/head/FlashLightController"]
