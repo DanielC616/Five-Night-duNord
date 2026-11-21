@@ -1,7 +1,7 @@
 extends RayCast3D
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	force_raycast_update()
 	if is_colliding():
 		var hit = get_collider()

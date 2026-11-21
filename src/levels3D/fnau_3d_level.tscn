@@ -50,6 +50,8 @@
 [ext_resource type="Script" uid="uid://dm82xgeowcglm" path="res://src/gameplay3D/animatronics/jumpscare_rig.gd" id="44_n5p72"]
 [ext_resource type="AnimationLibrary" uid="uid://b5i5h04vvssj5" path="res://assets/characters3D/animatronics/animations/zombie scream.fbx" id="44_sv3py"]
 [ext_resource type="Script" uid="uid://d0ldtpwbrxmba" path="res://src/gameplay3D/animatronics/animatronic_pose.gd" id="47_0du4q"]
+[ext_resource type="Script" uid="uid://lnkfj0kcu7cs" path="res://src/gameplay3D/animatronics/lino/lino_blackout.gd" id="49_nuij1"]
+[ext_resource type="Script" uid="uid://d0no3swp83re3" path="res://src/gameplay3D/office/area_3d_stinger.gd" id="52_66n8l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -803,7 +805,7 @@ scale = Vector2(1.000434, 1.2753906)
 texture = SubResource("ViewportTexture_c7bbg")
 metadata/_edit_lock_ = true
 
-[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734 node_paths=PackedStringArray("switcher", "animatronics")]
+[node name="Static" type="AnimatedSprite2D" parent="UI/CAMERA_UI" unique_id=1273467734 node_paths=PackedStringArray("switcher")]
 modulate = Color(1, 1, 1, 0.42352942)
 position = Vector2(577.75, 329)
 scale = Vector2(10.11062, 12.84375)
@@ -812,7 +814,6 @@ autoplay = "default"
 frame_progress = 0.20174523
 script = ExtResource("29_r12lx")
 switcher = NodePath("../../../CameraSystem/CameraSwitcher")
-animatronics = [NodePath("../../../Animatronics/Bonnie")]
 
 [node name="CameraButtonHolder" type="Control" parent="UI/CAMERA_UI" unique_id=2017036331]
 anchors_preset = 0
@@ -1071,8 +1072,14 @@ script = ExtResource("37_mid3t")
 wait_time = 6.0
 autostart = true
 
-[node name="Node" type="Node" parent="PowerSystem" unique_id=429938007]
+[node name="BlackoutSystem" type="Node" parent="PowerSystem" unique_id=429938007 node_paths=PackedStringArray("power_system", "area_light", "office_manager", "monitor", "flashlight", "blackout_animatronic")]
 script = ExtResource("42_t2prk")
+power_system = NodePath("..")
+area_light = NodePath("../../AreaLight3D")
+office_manager = NodePath("../../OfficeManager")
+monitor = NodePath("../../CameraSystem/MonitorController")
+flashlight = NodePath("../../player_3D/head/FlashLightController")
+blackout_animatronic = NodePath("../../Animatronics/LinoBlackout")
 
 [node name="JumpScareController" type="Node" parent="." unique_id=431876066 node_paths=PackedStringArray("animatronics")]
 script = ExtResource("39_ms0kf")
@@ -1128,6 +1135,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42471123, 0, -1.5798211)
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Bonnie/AnimatronicPose/PizzaAnimatronic" unique_id=1408653799]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
 
+[node name="LinoBlackout" type="Node" parent="Animatronics" unique_id=791257678 node_paths=PackedStringArray("move_timer")]
+script = ExtResource("49_nuij1")
+move_timer = NodePath("MovementTimer")
+
+[node name="MovementTimer" type="Timer" parent="Animatronics/LinoBlackout" unique_id=1115871639]
+
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="." unique_id=2086135451 instance=ExtResource("42_exeyv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5606344, -2.8700378)
 
@@ -1144,6 +1157,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, 0, 0)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2144415069]
 transform = Transform3D(0.26038495, 0, -0.9655049, 0, 1, 0, 0.9655049, 0, 0.26038495, 2.203417, 0.8786402, 7.611019)
+
+[node name="LeftDoorStingerTrigger" type="Area3D" parent="." unique_id=1583024635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1624813, 0, 0)
+script = ExtResource("52_66n8l")
 
 [connection signal="power_changed" from="PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
 [connection signal="usage_changed" from="PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]

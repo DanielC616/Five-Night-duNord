@@ -12,7 +12,6 @@ extends Node2D
 func _ready() -> void:
 	new_game_b.pressed.connect(start_game)
 
-func start_game():
-	var world3D:PackedScene = load("res://src/levels3D/fnau_3d_level.tscn")
-	get_tree().change_scene_to_packed(world3D)
+func start_game() -> void:
+	SceneChanger.change_scene("res://src/levels3D/fnau_3d_level.tscn")
 	
