@@ -25,7 +25,7 @@ func _ready() -> void:
 	for child in get_children():
 		if child is AnimatronicPose:
 			_poses[child.id] = child
-			location = start_location
+	location = start_location
 	_show_pose()
 			
 	move_timer.timeout.connect(_on_timer)

@@ -38,10 +38,13 @@
 [ext_resource type="Script" uid="uid://d2s4e0pf2x34c" path="res://src/gameplay3D/ui/label.gd" id="34_exeyv"]
 [ext_resource type="Script" uid="uid://b8t1ydp0lhobk" path="res://src/gameplay3D/Interactables/camera/camera_switcher.gd" id="35_ara2l"]
 [ext_resource type="Script" uid="uid://8xbkykkcxkku" path="res://src/levels3D/monitor_power_draw.gd" id="35_mid3t"]
+[ext_resource type="Script" uid="uid://b0gkk1id33yn5" path="res://src/gameplay3D/ui/dice_roll_ui.gd" id="36_a44j4"]
 [ext_resource type="Script" uid="uid://82xreikuf6c5" path="res://src/gameplay3D/office/usage_stacks.gd" id="36_d6xe1"]
 [ext_resource type="Script" uid="uid://ckwcha21ilrfy" path="res://src/gameplay3D/ui/flash_cooldown_bar.gd" id="37_8e0sf"]
 [ext_resource type="Script" uid="uid://d2mk2th42dbl0" path="res://src/gameplay3D/office/power_system.gd" id="37_mid3t"]
 [ext_resource type="Script" uid="uid://bcwhmvoa1jcl8" path="res://src/gameplay3D/office/office_manager.gd" id="37_v7gac"]
+[ext_resource type="Shader" uid="uid://bk0iwhq2hdvmx" path="res://assets/shaders/Dice.gdshader" id="37_ylffs"]
+[ext_resource type="Texture2D" uid="uid://ltxwijn25pl8" path="res://assets/ui/dice/d20_image.png" id="38_namxd"]
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
 [ext_resource type="PackedScene" uid="uid://drxqx8embkpnl" path="res://assets/characters3D/animatronics/lino/AnimatronicBaseTemplateONEOBJECT11.fbx" id="42_exeyv"]
 [ext_resource type="Script" uid="uid://j0mmegot27fh" path="res://src/gameplay3D/office/blackout.gd" id="42_t2prk"]
@@ -50,11 +53,12 @@
 [ext_resource type="PackedScene" uid="uid://ubrgbu2cv14t" path="res://assets/characters3D/animatronics/pizza/PizzaAnimatronic.fbx" id="44_fsw4j"]
 [ext_resource type="Script" uid="uid://dm82xgeowcglm" path="res://src/gameplay3D/animatronics/jumpscare_rig.gd" id="44_n5p72"]
 [ext_resource type="AnimationLibrary" uid="uid://b5i5h04vvssj5" path="res://assets/characters3D/animatronics/animations/zombie scream.fbx" id="44_sv3py"]
-[ext_resource type="AudioStream" uid="uid://bnrou58xs84l" path="res://assets/audio/music/BlackoutSong.wav" id="46_nhlm1"]
 [ext_resource type="Script" uid="uid://d0ldtpwbrxmba" path="res://src/gameplay3D/animatronics/animatronic_pose.gd" id="47_0du4q"]
 [ext_resource type="Script" uid="uid://dc38a82r0rwpa" path="res://src/gameplay3D/animatronics/paco/paco.gd" id="48_f6rsp"]
 [ext_resource type="Script" uid="uid://lnkfj0kcu7cs" path="res://src/gameplay3D/animatronics/lino/lino_blackout.gd" id="49_nuij1"]
+[ext_resource type="AudioStream" uid="uid://dtgxc7ciqicgu" path="res://assets/audio/music/BlackoutSong.ogg" id="50_k31o6"]
 [ext_resource type="Script" uid="uid://d0no3swp83re3" path="res://src/gameplay3D/office/area_3d_stinger.gd" id="52_66n8l"]
+[ext_resource type="Script" uid="uid://b6pll0m4fk68i" path="res://src/gameplay3D/animatronics/pimenton/pimenton.gd" id="52_pyvts"]
 [ext_resource type="Script" uid="uid://cgij2or4e5poo" path="res://src/gameplay3D/office/flash_cooldown_manager.gd" id="54_nhlm1"]
 [ext_resource type="Script" uid="uid://c5k4m5xakorxh" path="res://src/gameplay3D/Interactables/camera/camera_flash.gd" id="56_aa7lr"]
 [ext_resource type="Script" uid="uid://bkdqrkx344gu8" path="res://src/gameplay3D/office/emergency_light.gd" id="56_gxlhn"]
@@ -595,6 +599,14 @@ bg_color = Color(0, 0, 0, 0.4392157)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7bbg"]
 bg_color = Color(0.654902, 0.6117647, 0.2627451, 0.9254902)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jlijp"]
+shader = ExtResource("37_ylffs")
+shader_parameter/target_color = Color(0.3372549, 0.22352941, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c7bbg"]
+shader = ExtResource("37_ylffs")
+shader_parameter/target_color = Color(0.7818596, 0.20068169, 0.37056074, 1)
+
 [sub_resource type="SphereMesh" id="SphereMesh_jlijp"]
 radius = 0.025
 height = 0.05
@@ -1088,6 +1100,7 @@ theme_override_styles/hover = ExtResource("30_4guc2")
 text = "FLASH"
 
 [node name="ColorRect" type="ColorRect" parent="UI/CAMERA_UI" unique_id=187210716]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1133,6 +1146,84 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_c7bbg")
 show_percentage = false
 script = ExtResource("37_8e0sf")
 cooldown_manager = NodePath("../../GameSystems/FlashCooldownManager")
+
+[node name="DiceRollUI" type="Control" parent="UI" unique_id=1811643246]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("36_a44j4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DiceRollUI" unique_id=383735681]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -77.0
+offset_right = 115.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PromptLabel" type="Label" parent="UI/DiceRollUI/VBoxContainer" unique_id=2109520283]
+layout_mode = 2
+
+[node name="DiceContainer" type="HBoxContainer" parent="UI/DiceRollUI/VBoxContainer" unique_id=942871795]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Die1" type="TextureRect" parent="UI/DiceRollUI/VBoxContainer/DiceContainer" unique_id=1436844695]
+material = SubResource("ShaderMaterial_jlijp")
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("38_namxd")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
+
+[node name="Number1" type="Label" parent="UI/DiceRollUI/VBoxContainer/DiceContainer/Die1" unique_id=1442754468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Die2" type="TextureRect" parent="UI/DiceRollUI/VBoxContainer/DiceContainer" unique_id=1237094324]
+material = SubResource("ShaderMaterial_c7bbg")
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("38_namxd")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
+
+[node name="Number2" type="Label" parent="UI/DiceRollUI/VBoxContainer/DiceContainer/Die2" unique_id=740844146]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="ResultLabel" type="Label" parent="UI/DiceRollUI/VBoxContainer" unique_id=1570370684]
+layout_mode = 2
 
 [node name="Animatronics" type="Node" parent="." unique_id=1929853074]
 
@@ -1227,7 +1318,7 @@ omni_attenuation = 0.096
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Animatronics/LinoBlackout/AnimatronicPose" unique_id=281460838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26493144, 0.8684988, 0.23953557)
-stream = ExtResource("46_nhlm1")
+stream = ExtResource("50_k31o6")
 volume_db = -3.0
 
 [node name="Paco" type="Node" parent="Animatronics" unique_id=1622463781 node_paths=PackedStringArray("kill_timer", "flashlight", "light_zone", "camera_flash", "move_timer", "jumpscare_rig")]
@@ -1237,7 +1328,6 @@ kill_timer = NodePath("KillTimer")
 flashlight = NodePath("../../player_3D/head/FlashLightController")
 light_zone = NodePath("../../Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone")
 camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
-ai_level = 20
 move_timer = NodePath("MoveTimer")
 jumpscare_rig = NodePath("../Bonnie/JumpscareRig")
 
@@ -1258,6 +1348,20 @@ metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Paco/AnimatronicPose/PizzaAnimatronic" unique_id=436046622]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
+
+[node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "jumpscare_rig")]
+script = ExtResource("52_pyvts")
+kill_timer = NodePath("KillTimer")
+dice_ui = NodePath("../../UI/DiceRollUI")
+ai_level = 20
+move_timer = NodePath("MovementTimer")
+jumpscare_rig = NodePath("../Bonnie/JumpscareRig")
+
+[node name="MovementTimer" type="Timer" parent="Animatronics/Pimenton" unique_id=12661819]
+
+[node name="KillTimer" type="Timer" parent="Animatronics/Pimenton" unique_id=223113329]
+wait_time = 8.853
+one_shot = true
 
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="." unique_id=1445418569 instance=ExtResource("42_exeyv")]
 transform = Transform3D(0.4188016, 0, 0.46392912, 0, 0.625, 0, -0.46392912, 0, 0.4188016, -2.8675056, 0, 0.42570007)
@@ -1280,7 +1384,7 @@ transform = Transform3D(0.26038495, 0, -0.9655049, 0, 1, 0, 0.9655049, 0, 0.2603
 
 [node name="JumpScareController" type="Node" parent="GameSystems" unique_id=431876066 node_paths=PackedStringArray("animatronics")]
 script = ExtResource("39_ms0kf")
-animatronics = [NodePath("../../Animatronics/Bonnie"), NodePath("../../Animatronics/LinoBlackout"), NodePath("../../Animatronics/Paco")]
+animatronics = [NodePath("../../Animatronics/Bonnie"), NodePath("../../Animatronics/LinoBlackout"), NodePath("../../Animatronics/Paco"), NodePath("../../Animatronics/Pimenton")]
 
 [node name="PowerSystem" type="Node" parent="GameSystems" unique_id=1201524496]
 script = ExtResource("37_mid3t")
