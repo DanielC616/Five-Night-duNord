@@ -10,6 +10,7 @@ const DOORS:Array[CameraID.Id] = [CameraID.Id.LEFT_DOOR,CameraID.Id.RIGHT_DOOR]
 @export var office:OfficeManager
 @export var monitor:MonitorController
 @export var grace_timer:Timer
+@export var kill_timer:Timer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,6 +18,7 @@ func _ready() -> void:
 	monitor.closed.connect(_on_monitor_closed)
 	entered_office.connect(_on_entered_office)
 	grace_timer.timeout.connect(_on_grace_timeout)
+	kill_timer.timeout.connect(_on_kill_timeout)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -58,14 +60,26 @@ func _on_grace_timeout() -> void:
 	if is_in_office():
 		attack()
 
+
+func _on_kill_timeout() -> void:
+	if is_in_office():
+		attack()
+
+
 func _on_monitor_closed() -> void:
 	if is_in_office():
 		grace_timer.stop()
 		attack()
 		
 func _on_entered_office(_who:Animatronic) -> void:
+	kill_timer.start()
 	if monitor.is_open:
 		grace_timer.start()
 	print(_who.name + "has entered the office")
+
+func attack() -> void:
+	grace_timer.stop()
+	kill_timer.stop()
+	super()
 
 @abstract func _pick_next() ->CameraID.Id

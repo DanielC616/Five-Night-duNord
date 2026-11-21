@@ -62,6 +62,14 @@ func attack() -> void:
 func _jumpscare() -> void:
 	jumpscare_requested.emit(jumpscare_rig)
 
+func set_disabled(value: bool) -> void:   # new
+	is_stalled = value
+	if value:
+		move_timer.stop()
+	else:
+		move_timer.start()
+
+
 func _show_pose() -> void:
 	for id in _poses:
 		_poses[id].set_active(id==location)

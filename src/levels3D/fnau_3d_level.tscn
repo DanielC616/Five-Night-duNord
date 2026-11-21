@@ -1075,11 +1075,12 @@ animatronics = [NodePath("../Animatronics/Bonnie")]
 
 [node name="Animatronics" type="Node" parent="." unique_id=1929853074]
 
-[node name="Bonnie" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "move_timer", "jumpscare_rig")]
+[node name="Bonnie" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "jumpscare_rig")]
 script = ExtResource("43_d6xe1")
 office = NodePath("../../OfficeManager")
 monitor = NodePath("../../CameraSystem/MonitorController")
 grace_timer = NodePath("GraceTimer")
+kill_timer = NodePath("KillTimer")
 ai_level = 10
 move_timer = NodePath("MoveTimer")
 jumpscare_rig = NodePath("JumpscareRig")
@@ -1089,6 +1090,10 @@ metadata/_custom_type_script = "uid://cunbcsuqkrrht"
 one_shot = true
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/Bonnie" unique_id=1143350099]
+
+[node name="KillTimer" type="Timer" parent="Animatronics/Bonnie" unique_id=764427323]
+wait_time = 5.0
+one_shot = true
 
 [node name="JumpscareRig" type="Node3D" parent="Animatronics/Bonnie" unique_id=878959660 node_paths=PackedStringArray("camera", "animation_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0098581, 6.665711)

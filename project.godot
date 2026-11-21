@@ -20,6 +20,7 @@ config/icon="uid://32tgjq4v330p"
 [autoload]
 
 CommonInputManager="*uid://4lwe01yw2vr4"
+SceneChanger="*uid://dk511tmc26237"
 
 [display]
 
