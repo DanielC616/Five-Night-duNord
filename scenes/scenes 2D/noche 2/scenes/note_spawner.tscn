@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1wn458d4b5l7"]
 
-[ext_resource type="Script" uid="uid://8f7tllxyt02i" path="res://scenes/scenes 2D/noche 2/note_spawner.gd" id="1_3voyu"]
+[ext_resource type="Script" uid="uid://sov4c6g838v4" path="res://scenes/scenes 2D/noche 2/scenes/NoteSpawner.gd" id="1_3voyu"]
 
 [node name="NoteSpawner" type="Node2D" unique_id=1706744329]
 script = ExtResource("1_3voyu")
-beatmap = null
+beatmap_path = "res://scenes/scenes 2D/noche 2/music/TestBeatmap Notes"

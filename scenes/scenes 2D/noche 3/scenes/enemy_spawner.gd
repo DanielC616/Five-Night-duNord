@@ -21,6 +21,6 @@ func _process(_delta: float) -> void:
 func spawn() -> void:
 	var enemy := enemy_scene.instantiate() as Enemy
 	enemy.target = target
-	get_tree().current_scene.add_child(enemy)
+	get_parent().add_child(enemy)
 	enemy.global_position = global_position + Vector2.from_angle(randf() * TAU) * radius
 	enemy_spawned.emit(enemy)

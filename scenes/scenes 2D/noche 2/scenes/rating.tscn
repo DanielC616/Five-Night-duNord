@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b8q3qr4sjvo7i"]
 
+[ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="1_7ko4i"]
 [ext_resource type="Script" uid="uid://gb1kgbitsvci" path="res://scenes/scenes 2D/noche 2/rating_label.gd" id="1_dnlbs"]
 
 [node name="Rating" type="Control" unique_id=1354608218]
@@ -14,6 +15,7 @@ grow_vertical = 2
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_7ko4i")
 theme_override_font_sizes/font_size = 32
 script = ExtResource("1_dnlbs")
 

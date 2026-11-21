@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 	
 		
 func shoot() -> void:
-	var bullet := bullet_scene.instantiate()
+	var bullet := bullet_scene.instantiate() as Bullet
 	bullet.direction = last_direction.normalized()
-	get_tree().current_scene.add_child(bullet)
+	get_parent().add_child(bullet)
 	bullet.global_position = global_position

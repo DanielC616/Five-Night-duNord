@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dooy6vrn7obtr"]
 
 [ext_resource type="Script" uid="uid://2o4r1q7yywqu" path="res://scenes/scenes 2D/noche 2/point_label.gd" id="1_4yvlx"]
+[ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="1_ygi3r"]
 
 [node name="Points" type="Control" unique_id=1831128771]
 layout_mode = 3
@@ -14,5 +15,6 @@ grow_vertical = 2
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("1_ygi3r")
 theme_override_font_sizes/font_size = 32
 script = ExtResource("1_4yvlx")
