@@ -13,6 +13,9 @@ func _ready() -> void:
 	if flashlight:
 		flashlight.turned_on.connect(_on_flashlight_on)
 		flashlight.turned_off.connect(_on_flashlight_off)
+		
+		flashlight.shine_started.connect(_on_flashlight_on)
+		flashlight.shine_stopped.connect(_on_flashlight_off)
 
 
 func _on_flashlight_on() -> void:
