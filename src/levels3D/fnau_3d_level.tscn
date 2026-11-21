@@ -48,6 +48,7 @@
 [ext_resource type="Script" uid="uid://d35oql0i5rwy5" path="res://src/gameplay3D/animatronics/jump_scare_controller.gd" id="39_ms0kf"]
 [ext_resource type="PackedScene" uid="uid://drxqx8embkpnl" path="res://assets/characters3D/animatronics/lino/AnimatronicBaseTemplateONEOBJECT11.fbx" id="42_exeyv"]
 [ext_resource type="Script" uid="uid://j0mmegot27fh" path="res://src/gameplay3D/office/blackout.gd" id="42_t2prk"]
+[ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="42_ylffs"]
 [ext_resource type="Script" uid="uid://cunbcsuqkrrht" path="res://src/gameplay3D/animatronics/test_animatronic/bonnie.gd" id="43_d6xe1"]
 [ext_resource type="AnimationLibrary" uid="uid://0bgorihavw7q" path="res://assets/characters3D/animatronics/animations/zombie attack.fbx" id="43_dkcnw"]
 [ext_resource type="PackedScene" uid="uid://ubrgbu2cv14t" path="res://assets/characters3D/animatronics/pizza/PizzaAnimatronic.fbx" id="44_fsw4j"]
@@ -1173,6 +1174,7 @@ grow_vertical = 2
 
 [node name="PromptLabel" type="Label" parent="UI/DiceRollUI/VBoxContainer" unique_id=2109520283]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("27_urcbu")
 
 [node name="DiceContainer" type="HBoxContainer" parent="UI/DiceRollUI/VBoxContainer" unique_id=942871795]
 layout_mode = 2
@@ -1200,6 +1202,8 @@ anchor_bottom = 1.0
 offset_right = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_font_sizes/font_size = 32
 metadata/_edit_lock_ = true
 
 [node name="Die2" type="TextureRect" parent="UI/DiceRollUI/VBoxContainer/DiceContainer" unique_id=1237094324]
@@ -1220,10 +1224,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("27_urcbu")
+theme_override_font_sizes/font_size = 32
 metadata/_edit_lock_ = true
 
 [node name="ResultLabel" type="Label" parent="UI/DiceRollUI/VBoxContainer" unique_id=1570370684]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("42_ylffs")
+horizontal_alignment = 1
 
 [node name="Animatronics" type="Node" parent="." unique_id=1929853074]
 

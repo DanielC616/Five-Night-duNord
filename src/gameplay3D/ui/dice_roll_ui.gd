@@ -58,7 +58,7 @@ func roll() -> void:
 	die_1.rotation = 0.0
 	die_2.rotation = 0.0
 	
-	# 3. Final Roll Results (D&D Advantage: take highest)
+	# 3. final Roll Results (D&D Advantage: take highest)
 	var r1 := randi_range(1, 20)
 	var r2 := randi_range(1, 20)
 	label_1.text = str(r1)
@@ -67,7 +67,7 @@ func roll() -> void:
 	var best_roll := maxi(r1, r2)
 	var passed := best_roll >= dc
 	
-	# Highlight the winning die that was picked by Advantage
+	# highlight the winning die that was picked by Advantage
 	if r1 >= r2:
 		_highlight_die(die_1, passed)
 	else:
