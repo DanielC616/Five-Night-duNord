@@ -21,6 +21,8 @@ config/icon="uid://32tgjq4v330p"
 
 CommonInputManager="*uid://4lwe01yw2vr4"
 SceneChanger="*uid://dk511tmc26237"
+PlayerData="*uid://bfb85bniutog1"
+NightConfig="*uid://psiqkbdwik7v"
 
 [display]
 

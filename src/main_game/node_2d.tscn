@@ -3,15 +3,10 @@
 [ext_resource type="Script" uid="uid://bvflqk3hlnyjl" path="res://src/main_game/world3D.gd" id="1_78fwv"]
 [ext_resource type="Texture2D" uid="uid://b34v6hbh21ttx" path="res://assets/ui/Imagen2.png" id="2_2nu2l"]
 [ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="3_w23vr"]
+[ext_resource type="AudioStream" uid="uid://dm5vsflw3jn7x" path="res://assets/audio/music/distorted_reality_mx_1_loop.wav" id="4_2nu2l"]
 
-[node name="Node2D" type="Node2D" unique_id=1205428173 node_paths=PackedStringArray("new_game_b", "continue_b", "sixth_night_b", "custom_night_b", "settings_b", "fifth_night")]
+[node name="Node2D" type="Node2D" unique_id=1205428173]
 script = ExtResource("1_78fwv")
-new_game_b = NodePath("CanvasLayer/New_game")
-continue_b = NodePath("CanvasLayer/Continue")
-sixth_night_b = NodePath("CanvasLayer/6th_Night")
-custom_night_b = NodePath("CanvasLayer/Custom_night")
-settings_b = NodePath("CanvasLayer/Settings")
-fifth_night = NodePath("CanvasLayer/5th_Night")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=2050989249]
 
@@ -83,3 +78,7 @@ offset_bottom = 465.0
 theme_override_fonts/font = ExtResource("3_w23vr")
 theme_override_font_sizes/font_size = 32
 text = "5th Night"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1051379479]
+stream = ExtResource("4_2nu2l")
+autoplay = true
