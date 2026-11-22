@@ -16,6 +16,8 @@ const MINIGAMES := {
 	5: "res://scenes/scenes 2D/noche 4/scenes/Game.tscn",
 }
 
+
+
 func get_minigame(night: int) -> String:
 	return MINIGAMES.get(night, "")
 
@@ -33,3 +35,13 @@ const HOURLY_BUMPS := {
 
 func get_bumps(hour: int) -> Dictionary:
 	return HOURLY_BUMPS.get(hour, {})
+
+const PASSIVE_DRAIN_TIME := {
+	1:89.0,
+	2:6.0,
+	3:5.0,
+	4:4.0,
+}
+
+func get_passive_drain_time(night:int) -> float:
+	return PASSIVE_DRAIN_TIME.get(night,4.0)

@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="3_w23vr"]
 [ext_resource type="AudioStream" uid="uid://dm5vsflw3jn7x" path="res://assets/audio/music/distorted_reality_mx_1_loop.wav" id="4_2nu2l"]
 
-[node name="Node2D" type="Node2D" unique_id=1205428173]
+[node name="main_game" type="Node2D" unique_id=1205428173]
 script = ExtResource("1_78fwv")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=2050989249]

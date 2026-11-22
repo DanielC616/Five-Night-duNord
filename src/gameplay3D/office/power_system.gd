@@ -11,7 +11,7 @@ signal power_out
 var initial_power:float = 100
 var power:float
 var usage:int
-var passive_drain:int = 0
+const passive_drain:int = 1
 var passive_drain_time:float = 6.0
 var is_depleted:bool
 var _last_percent:int = -1
@@ -27,12 +27,11 @@ func change_usage(stacks: int) -> void:
 	print("power usage has been changed")
 	print(usage)
 
-func _passive_drain():
-	
-	pass
-
 
 func _ready() -> void:
+	
+	passive_drain_time = NightConfig.get_passive_drain_time(PlayerData.level)
+	
 	power = initial_power
 	passive_power_drain.wait_time = passive_drain_time
 	passive_power_drain.start()
