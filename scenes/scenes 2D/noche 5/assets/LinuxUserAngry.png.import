@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chtigwk7jpba7"
-path="res://.godot/imported/Evil Linux.png-c763880804aef17cdc564bdc07407413.ctex"
+uid="uid://bbg7sqdspa13q"
+path="res://.godot/imported/LinuxUserAngry.png-2a7b84f418340485e67075a7e02d8028.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Evil Linux.png"
-dest_files=["res://.godot/imported/Evil Linux.png-c763880804aef17cdc564bdc07407413.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/LinuxUserAngry.png"
+dest_files=["res://.godot/imported/LinuxUserAngry.png-2a7b84f418340485e67075a7e02d8028.ctex"]
 
 [params]
 

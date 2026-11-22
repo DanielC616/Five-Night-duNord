@@ -4,9 +4,9 @@ extends RefCounted
 enum Type { FERIA, FOURCHAN, STORAGE_ROOM }
 
 const BACKGROUNDS := {
-	Type.FERIA: preload("res://scenes/scenes 2D/noche 4/assets/Feria Gamer.png"),
-	Type.FOURCHAN: preload("res://scenes/scenes 2D/noche 4/assets/4Chan.png"),
-	Type.STORAGE_ROOM: preload("res://scenes/scenes 2D/noche 4/assets/StorageRoom.png"),
+	Type.FERIA: preload("res://scenes/scenes 2D/noche 5/assets/Feria Gamer.png"),
+	Type.FOURCHAN: preload("res://scenes/scenes 2D/noche 5/assets/4Chan.png"),
+	Type.STORAGE_ROOM: preload("res://scenes/scenes 2D/noche 5/assets/StorageRoom.png"),
 }
 
 const BACKGROUND_CODES := {

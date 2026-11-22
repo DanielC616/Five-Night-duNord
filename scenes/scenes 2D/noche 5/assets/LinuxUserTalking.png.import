@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnsjbqbk22v3w"
-path="res://.godot/imported/Feria Gamer.png-31b5a0069d082654564e5526299219a8.ctex"
+uid="uid://ccabbfkio4nvb"
+path="res://.godot/imported/LinuxUserTalking.png-9061221f8d3e3d99d36a8654872b80de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Feria Gamer.png"
-dest_files=["res://.godot/imported/Feria Gamer.png-31b5a0069d082654564e5526299219a8.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/LinuxUserTalking.png"
+dest_files=["res://.godot/imported/LinuxUserTalking.png-9061221f8d3e3d99d36a8654872b80de.ctex"]
 
 [params]
 

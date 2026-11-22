@@ -7,7 +7,7 @@ var dialogues := DialogueList.new()
 @onready var label: Label = $Dialogue
 
 func _ready() -> void:
-	dialogues.load_from_file("res://scenes/scenes 2D/noche 4/dialogue/dialogues.txt")
+	dialogues.load_from_file("res://scenes/scenes 2D/noche 5/dialogue/dialogues.txt")
 	print("head: ", dialogues.head)
 	print("current: ", dialogues.current)
 	show_current()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkitinqtw7xyp"
-path="res://.godot/imported/LinuxUserCrying.png-a4d6f88e2b9307f3940e043fd223bbce.ctex"
+uid="uid://bilhvrqoa7xoh"
+path="res://.godot/imported/LinuxUserEmbarrassed.png-111dcb449ea1bea83566ba5540449e01.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/LinuxUserCrying.png"
-dest_files=["res://.godot/imported/LinuxUserCrying.png-a4d6f88e2b9307f3940e043fd223bbce.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/LinuxUserEmbarrassed.png"
+dest_files=["res://.godot/imported/LinuxUserEmbarrassed.png-111dcb449ea1bea83566ba5540449e01.ctex"]
 
 [params]
 

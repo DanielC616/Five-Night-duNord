@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhckysnfwn1qo"]
 
-[ext_resource type="Script" uid="uid://h56mylb5q1na" path="res://scenes/scenes 2D/noche 4/scenes/player.gd" id="1_h8ndb"]
-[ext_resource type="Texture2D" uid="uid://bkkou7sakpphg" path="res://scenes/scenes 2D/noche 4/assets/Tux.png" id="2_687iv"]
+[ext_resource type="Script" uid="uid://h56mylb5q1na" path="res://scenes/scenes 2D/noche 5/scenes/player.gd" id="1_h8ndb"]
+[ext_resource type="Texture2D" uid="uid://bkkou7sakpphg" path="res://scenes/scenes 2D/noche 5/assets/Tux.png" id="2_687iv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x60wr"]
 atlas = ExtResource("2_687iv")

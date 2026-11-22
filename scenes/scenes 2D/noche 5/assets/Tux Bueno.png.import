@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtwsuctasbti0"
-path="res://.godot/imported/Paco.png-b977d2939531937d0cfdd0fe3d12a81b.ctex"
+uid="uid://c2ohli3ra3nju"
+path="res://.godot/imported/Tux Bueno.png-16d70f772b11f7be7659a2a578bd8d6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Paco.png"
-dest_files=["res://.godot/imported/Paco.png-b977d2939531937d0cfdd0fe3d12a81b.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/Tux Bueno.png"
+dest_files=["res://.godot/imported/Tux Bueno.png-16d70f772b11f7be7659a2a578bd8d6d.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3vjye4t1lney"
-path="res://.godot/imported/Good linux.png-957ed46b441c72b3debd555b1e559eac.ctex"
+uid="uid://dc4lbs0vogpto"
+path="res://.godot/imported/Hot Dog.png-e31a507bf3415456330068c37a8b5aef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Good linux.png"
-dest_files=["res://.godot/imported/Good linux.png-957ed46b441c72b3debd555b1e559eac.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/Hot Dog.png"
+dest_files=["res://.godot/imported/Hot Dog.png-e31a507bf3415456330068c37a8b5aef.ctex"]
 
 [params]
 

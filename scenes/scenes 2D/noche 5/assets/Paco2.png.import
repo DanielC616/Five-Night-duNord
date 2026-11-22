@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmg5lhtjcvqqm"
-path="res://.godot/imported/Pizza.png-2cfdd53d1fb11af6681839f5e365a635.ctex"
+uid="uid://d2maf3nigpeub"
+path="res://.godot/imported/Paco2.png-edcc8fe1795a6e1a16a5ed25960872b6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Pizza.png"
-dest_files=["res://.godot/imported/Pizza.png-2cfdd53d1fb11af6681839f5e365a635.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/Paco2.png"
+dest_files=["res://.godot/imported/Paco2.png-edcc8fe1795a6e1a16a5ed25960872b6.ctex"]
 
 [params]
 

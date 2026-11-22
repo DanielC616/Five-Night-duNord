@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsn0v70jrvlop"
-path="res://.godot/imported/4Chan.png-23af7c3a039bfce31c2cadc4499703aa.ctex"
+uid="uid://3kbpwcora4es"
+path="res://.godot/imported/StorageRoom.png-f5a846d7d8d1ee6d30d195e9f95b4af5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/4Chan.png"
-dest_files=["res://.godot/imported/4Chan.png-23af7c3a039bfce31c2cadc4499703aa.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/StorageRoom.png"
+dest_files=["res://.godot/imported/StorageRoom.png-f5a846d7d8d1ee6d30d195e9f95b4af5.ctex"]
 
 [params]
 

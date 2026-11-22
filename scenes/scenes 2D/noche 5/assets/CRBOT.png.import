@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc4lbs0vogpto"
-path="res://.godot/imported/Hot Dog.png-defb55ba3c717021fb73b4ba9e45c52b.ctex"
+uid="uid://b68wavy5gr50p"
+path="res://.godot/imported/CRBOT.png-2d4d13da93d6e3b8a42362af639d1c92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Hot Dog.png"
-dest_files=["res://.godot/imported/Hot Dog.png-defb55ba3c717021fb73b4ba9e45c52b.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/CRBOT.png"
+dest_files=["res://.godot/imported/CRBOT.png-2d4d13da93d6e3b8a42362af639d1c92.ctex"]
 
 [params]
 

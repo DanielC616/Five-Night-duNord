@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dk2xuv6ytpw80"
-path="res://.godot/imported/Evil Linux (1).png-64f0039d2229d33e2a23f747a825f4f1.ctex"
+uid="uid://bnsjbqbk22v3w"
+path="res://.godot/imported/Feria Gamer.png-528d24bab0b54909bf68d78f5091b4fc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Evil Linux (1).png"
-dest_files=["res://.godot/imported/Evil Linux (1).png-64f0039d2229d33e2a23f747a825f4f1.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/Feria Gamer.png"
+dest_files=["res://.godot/imported/Feria Gamer.png-528d24bab0b54909bf68d78f5091b4fc.ctex"]
 
 [params]
 

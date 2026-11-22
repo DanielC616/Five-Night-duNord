@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dykdykkwxjltf"
-path="res://.godot/imported/Security Guy.png-02f3bf84132ecd5a0e38823dac3b2744.ctex"
+uid="uid://chtigwk7jpba7"
+path="res://.godot/imported/Evil Linux.png-5ab1381bcca46b70f09d818d5f7f0ca3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Security Guy.png"
-dest_files=["res://.godot/imported/Security Guy.png-02f3bf84132ecd5a0e38823dac3b2744.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/Evil Linux.png"
+dest_files=["res://.godot/imported/Evil Linux.png-5ab1381bcca46b70f09d818d5f7f0ca3.ctex"]
 
 [params]
 

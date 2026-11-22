@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bkh1hrqrgfhpt"
-path="res://.godot/imported/Dialogue Box.png-4fbe6aa88cc2c1af0c26dff8ecda0443.ctex"
+uid="uid://dykdykkwxjltf"
+path="res://.godot/imported/Security Guy.png-7621937ab544b5fc15ec1ecb9d041954.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/scenes 2D/noche 4/assets/Dialogue Box.png"
-dest_files=["res://.godot/imported/Dialogue Box.png-4fbe6aa88cc2c1af0c26dff8ecda0443.ctex"]
+source_file="res://scenes/scenes 2D/noche 5/assets/Security Guy.png"
+dest_files=["res://.godot/imported/Security Guy.png-7621937ab544b5fc15ec1ecb9d041954.ctex"]
 
 [params]
 
