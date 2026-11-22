@@ -53,15 +53,6 @@ theme_override_fonts/font = ExtResource("3_w23vr")
 theme_override_font_sizes/font_size = 32
 text = "6th Night"
 
-[node name="Custom_night" type="Button" parent="CanvasLayer" unique_id=2117925041]
-offset_left = 52.0
-offset_top = 552.0
-offset_right = 348.0
-offset_bottom = 606.0
-theme_override_fonts/font = ExtResource("3_w23vr")
-theme_override_font_sizes/font_size = 32
-text = "Custom Night"
-
 [node name="Settings" type="Button" parent="CanvasLayer" unique_id=106501629]
 offset_left = 918.0
 offset_top = 577.0

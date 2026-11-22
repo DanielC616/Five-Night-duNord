@@ -13,7 +13,7 @@ func _ready() -> void:
 	load_save()
 
 func save() -> void:
-	var save_file = FileAccess.open("user://lino", FileAccess.WRITE)
+	var save_file = FileAccess.open("user://lino.json", FileAccess.WRITE)
 	save_file.store_line(JSON.stringify({
 		"level": PlayerData.progress_level,
 		"beat_game": PlayerData.beat_game,
@@ -22,10 +22,10 @@ func save() -> void:
 	}))
 
 func load_save() -> void:
-	if not FileAccess.file_exists("user://lino"):
+	if not FileAccess.file_exists("user://lino.json"):
 		return
 	
-	var save_file = FileAccess.open("user://lino", FileAccess.READ)
+	var save_file = FileAccess.open("user://lino.json", FileAccess.READ)
 	while save_file.get_position() < save_file.get_length():
 		var json_string = save_file.get_line()
 		var json = JSON.new()

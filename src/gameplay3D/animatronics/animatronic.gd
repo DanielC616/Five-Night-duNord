@@ -7,6 +7,7 @@ signal jumpscare_requested(rig: JumpscareRig)
 const MAX_AI_LEVEL:int = 20
 const NEAR_LOCATIONS:Array[CameraID.Id]= [CameraID.Id.OFFICE, CameraID.Id.LEFT_DOOR, CameraID.Id.RIGHT_DOOR, CameraID.Id.WINDOW]
 
+@export var animatronic_id:String
 @export var ai_level:int = 0
 @export var move_timer:Timer
 @export var start_location := CameraID.Id.CAM_01
@@ -22,6 +23,7 @@ func _enter_tree() -> void:
 	add_to_group("animatronics")
 
 func _ready() -> void:
+	ai_level = NightConfig.get_ai(PlayerData.level,animatronic_id)
 	for child in get_children():
 		if child is AnimatronicPose:
 			_poses[child.id] = child

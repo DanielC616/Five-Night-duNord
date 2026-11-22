@@ -1,11 +1,35 @@
 extends Node
 
+# AI level 0 = inactive, 20 = max aggression
+const NIGHTS := {
+	1: {"pizza": 3,  "hotdog": 1, "paco": 0, "pimenton": 0, "lino": 0},
+	2: {"pizza": 0,  "hotdog": 5, "paco": 2, "pimenton": 2, "lino": 0},
+	3: {"pizza": 2,  "hotdog": 4, "paco": 6, "pimenton": 4, "lino": 0},
+	4: {"pizza": 5,  "hotdog": 7, "paco": 5, "pimenton": 0, "lino": 0},
+	5: {"pizza": 10,  "hotdog": 12, "paco": 6, "pimenton": 10, "lino": 0},
+	6: {"pizza": 0,  "hotdog": 0, "paco": 0, "pimenton": 0, "lino": 20},
+}
+const MINIGAMES := {
+	1: "res://scenes/scenes 2D/noche 1 mejorado/Scenes/Game.tscn",
+	2: "res://scenes/scenes 2D/noche 2/scenes/game.tscn",
+	3: "res://scenes/scenes 2D/noche 3/scenes/game.tscn",
+	5: "res://scenes/scenes 2D/noche 4/scenes/Game.tscn",
+}
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func get_minigame(night: int) -> String:
+	return MINIGAMES.get(night, "")
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func get_ai(night: int, animatronic: String) -> int:
+	return NIGHTS.get(night, {}).get(animatronic, 0)
+	
+
+const HOURLY_BUMPS := {
+	2: {"pizza": 1},
+	3: {"pizza": 1, "hotdog": 1,"pimenton":1,"paco":1},
+	4: {"pizza": 1, "hotdog": 2,"pimenton":1,"paco":1},
+}
+
+func get_bumps(hour: int) -> Dictionary:
+	return HOURLY_BUMPS.get(hour, {})
