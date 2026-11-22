@@ -5889,5 +5889,6 @@ shape = SubResource("RectangleShape2D_ftgux")
 
 [node name="Square2" parent="SubViewport" unique_id=853764540 instance=ExtResource("19_gvf0q")]
 
+[connection signal="finished" from="SubViewport/Music" to="." method="_on_music_finished"]
 [connection signal="timeout" from="SubViewport/RandomSpawnTimer" to="." method="_on_random_spawn_timer_timeout"]
 [connection signal="area_shape_entered" from="SubViewport/Detector/MissArea" to="SubViewport/Detector" method="_on_miss_area_area_shape_entered"]

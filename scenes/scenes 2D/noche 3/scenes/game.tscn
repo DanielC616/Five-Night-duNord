@@ -2024,3 +2024,5 @@ tile_set = SubResource("TileSet_gwpsx")
 stream = ExtResource("14_et1ro")
 autoplay = true
 parameters/looping = true
+
+[connection signal="timeout" from="SubViewport/Game/Timer/Timer/Timer" to="." method="_on_timer_timeout"]
