@@ -1,6 +1,8 @@
 extends Control
 
+#En SubViewport recibe todos las señales del juego en una 
 func _ready() -> void:
+	$AudioStreamPlayer.play()
 	$SubViewport/Game2/ScoreManager.score_changed.connect($SubViewport/Game2/Hud.update_score)
 	$SubViewport/Game2/FoodSpawner.food_spawned.connect(_on_food_spawned)
 	$SubViewport/Game2/FoodSpawner.spawn_all()

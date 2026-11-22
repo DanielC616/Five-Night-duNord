@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://5nbxniw61blc"
+path="res://.godot/imported/Ambientacion_Minijuego_2.ogg-e1e63a3b5006513aee64315fe036e09c.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/scenes 2D/noche 3/music/Ambientacion_Minijuego_2.ogg"
+dest_files=["res://.godot/imported/Ambientacion_Minijuego_2.ogg-e1e63a3b5006513aee64315fe036e09c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
