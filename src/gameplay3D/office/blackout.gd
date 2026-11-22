@@ -9,6 +9,7 @@ signal blackout_started
 @export var monitor: MonitorController
 @export var flashlight: FlashLight
 @export var blackout_animatronic: Animatronic
+@export var background_sound:AudioStreamPlayer
 
 func _ready() -> void:
 	# Connect to power_out signal from PowerSystem
@@ -48,3 +49,7 @@ func trigger_blackout() -> void:
 			animatronic.set_disabled(false)
 			if animatronic.has_method("start_blackout"):
 				animatronic.start_blackout()
+	
+	if background_sound:
+		background_sound.stop()
+	

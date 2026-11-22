@@ -60,9 +60,11 @@
 [ext_resource type="AudioStream" uid="uid://dtgxc7ciqicgu" path="res://assets/audio/music/BlackoutSong.ogg" id="50_k31o6"]
 [ext_resource type="Script" uid="uid://d0no3swp83re3" path="res://src/gameplay3D/office/area_3d_stinger.gd" id="52_66n8l"]
 [ext_resource type="Script" uid="uid://b6pll0m4fk68i" path="res://src/gameplay3D/animatronics/pimenton/pimenton.gd" id="52_pyvts"]
+[ext_resource type="Script" uid="uid://qw2nhmbymaum" path="res://src/gameplay3D/animatronics/lino/lino.gd" id="54_namxd"]
 [ext_resource type="Script" uid="uid://cgij2or4e5poo" path="res://src/gameplay3D/office/flash_cooldown_manager.gd" id="54_nhlm1"]
 [ext_resource type="Script" uid="uid://c5k4m5xakorxh" path="res://src/gameplay3D/Interactables/camera/camera_flash.gd" id="56_aa7lr"]
 [ext_resource type="Script" uid="uid://bkdqrkx344gu8" path="res://src/gameplay3D/office/emergency_light.gd" id="56_gxlhn"]
+[ext_resource type="AudioStream" uid="uid://chaoj43pptleg" path="res://assets/audio/background/ambience_mx_3_loop.wav" id="65_k31o6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -1361,14 +1363,35 @@ metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 script = ExtResource("52_pyvts")
 kill_timer = NodePath("KillTimer")
 dice_ui = NodePath("../../UI/DiceRollUI")
-ai_level = 20
+ai_level = 16
 move_timer = NodePath("MovementTimer")
 jumpscare_rig = NodePath("../Bonnie/JumpscareRig")
 
 [node name="MovementTimer" type="Timer" parent="Animatronics/Pimenton" unique_id=12661819]
+wait_time = 2.0
 
 [node name="KillTimer" type="Timer" parent="Animatronics/Pimenton" unique_id=223113329]
 wait_time = 8.853
+one_shot = true
+
+[node name="Lino" type="Node" parent="Animatronics" unique_id=477233033 node_paths=PackedStringArray("kill_timer", "grace_timer", "office", "monitor", "flashlight", "light_zone", "camera_flash", "dice_ui", "move_timer")]
+script = ExtResource("54_namxd")
+kill_timer = NodePath("KillTimer")
+grace_timer = NodePath("GraceTimer")
+office = NodePath("../../GameSystems/OfficeManager")
+monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
+flashlight = NodePath("../../player_3D/head/FlashLightController")
+light_zone = NodePath("../../Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone")
+camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
+dice_ui = NodePath("../../UI/DiceRollUI")
+move_timer = NodePath("MoveTimer")
+
+[node name="MoveTimer" type="Timer" parent="Animatronics/Lino" unique_id=2124504771]
+
+[node name="KillTimer" type="Timer" parent="Animatronics/Lino" unique_id=1365100717]
+one_shot = true
+
+[node name="GraceTimer" type="Timer" parent="Animatronics/Lino" unique_id=1619537638]
 one_shot = true
 
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="." unique_id=1445418569 instance=ExtResource("42_exeyv")]
@@ -1401,7 +1424,7 @@ script = ExtResource("37_mid3t")
 wait_time = 6.0
 autostart = true
 
-[node name="BlackoutSystem" type="Node" parent="GameSystems/PowerSystem" unique_id=429938007 node_paths=PackedStringArray("power_system", "area_light", "office_manager", "monitor", "flashlight", "blackout_animatronic")]
+[node name="BlackoutSystem" type="Node" parent="GameSystems/PowerSystem" unique_id=429938007 node_paths=PackedStringArray("power_system", "area_light", "office_manager", "monitor", "flashlight", "blackout_animatronic", "background_sound")]
 script = ExtResource("42_t2prk")
 power_system = NodePath("..")
 area_light = NodePath("../../../AreaLight3D")
@@ -1409,6 +1432,7 @@ office_manager = NodePath("../../OfficeManager")
 monitor = NodePath("../../CameraSystem/MonitorController")
 flashlight = NodePath("../../../player_3D/head/FlashLightController")
 blackout_animatronic = NodePath("../../../Animatronics/LinoBlackout")
+background_sound = NodePath("../../../Audio/BackgroundLoop")
 
 [node name="EmergencyLight" type="SpotLight3D" parent="GameSystems/PowerSystem/BlackoutSystem" unique_id=1408716163 node_paths=PackedStringArray("blackout_system")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.33242452, 3.3234782, -1.9765524)
@@ -1441,6 +1465,12 @@ doors = [NodePath("../../Temporary_Gameplay_Holder/Doors/Left_Door"), NodePath("
 
 [node name="FlashCooldownManager" type="Node" parent="GameSystems" unique_id=420448429]
 script = ExtResource("54_nhlm1")
+
+[node name="Audio" type="Node" parent="." unique_id=465231160]
+
+[node name="BackgroundLoop" type="AudioStreamPlayer" parent="Audio" unique_id=256104783]
+stream = ExtResource("65_k31o6")
+autoplay = true
 
 [connection signal="power_changed" from="GameSystems/PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
 [connection signal="usage_changed" from="GameSystems/PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
