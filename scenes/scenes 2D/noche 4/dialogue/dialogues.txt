@@ -1,2 +1,0 @@
-linux angry|Hola, como estas?|background1
-linux sad|Yo, estoy muy bien y tu?|background2

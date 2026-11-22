@@ -4,6 +4,7 @@ var score_observer: ScoreObserver
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$AudioStreamPlayer.play()
 	score_observer = ScoreObserver.new($SubViewport/Game/ScoreManager)
 	$SubViewport/Game/Enemy/AnimatedSprite2D.play("Walk")
 	$SubViewport/Game/EnemySpawner.enemy_spawned.connect(attach_observers)

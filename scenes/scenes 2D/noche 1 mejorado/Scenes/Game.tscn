@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://vjrlhtrcoxl6" path="res://scenes/scenes 2D/noche 2/assets/Sprites/tileset_B.png" id="22_e3jta"]
 [ext_resource type="PackedScene" uid="uid://b548vhvte0t2v" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/square.tscn" id="22_xfeyn"]
 [ext_resource type="PackedScene" uid="uid://bqd6dxibm5xmn" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/debuff_overlay.tscn" id="23_e3jta"]
+[ext_resource type="AudioStream" uid="uid://bcmv750drgm2r" path="res://scenes/scenes 2D/noche 1 mejorado/music/Ambientacion_Minijuego_1.ogg" id="24_5d6ot"]
 [ext_resource type="Shader" uid="uid://bg5d8qf65llgt" path="res://assets/shaders/crtShader.gdshader" id="24_xfeyn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mpb2c"]
@@ -6413,5 +6414,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2049381354]
+stream = ExtResource("24_5d6ot")
+parameters/looping = true
 
 [connection signal="body_entered" from="SubViewport/Game2/Collectible" to="SubViewport/Game2/Collectible" method="_on_body_entered"]
