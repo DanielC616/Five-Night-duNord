@@ -65,6 +65,7 @@
 [ext_resource type="Script" uid="uid://c5k4m5xakorxh" path="res://src/gameplay3D/Interactables/camera/camera_flash.gd" id="56_aa7lr"]
 [ext_resource type="Script" uid="uid://bkdqrkx344gu8" path="res://src/gameplay3D/office/emergency_light.gd" id="56_gxlhn"]
 [ext_resource type="AudioStream" uid="uid://chaoj43pptleg" path="res://assets/audio/background/ambience_mx_3_loop.wav" id="65_k31o6"]
+[ext_resource type="Script" uid="uid://di8xreo8hjc25" path="res://src/gameplay3D/victory_system.gd" id="65_pyvts"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
 sky_top_color = Color(0.01715661, 0.02119608, 0.05039368, 1)
@@ -1363,7 +1364,6 @@ metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 script = ExtResource("52_pyvts")
 kill_timer = NodePath("KillTimer")
 dice_ui = NodePath("../../UI/DiceRollUI")
-ai_level = 16
 move_timer = NodePath("MovementTimer")
 jumpscare_rig = NodePath("../Bonnie/JumpscareRig")
 
@@ -1465,6 +1465,10 @@ doors = [NodePath("../../Temporary_Gameplay_Holder/Doors/Left_Door"), NodePath("
 
 [node name="FlashCooldownManager" type="Node" parent="GameSystems" unique_id=420448429]
 script = ExtResource("54_nhlm1")
+
+[node name="VictorySystem" type="Node" parent="GameSystems" unique_id=1908523295 node_paths=PackedStringArray("time_label")]
+script = ExtResource("65_pyvts")
+time_label = NodePath("../../UI/TimeLabel")
 
 [node name="Audio" type="Node" parent="." unique_id=465231160]
 
