@@ -13,10 +13,11 @@ func _ready() -> void:
 	show_current()
 
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("Right"):
+	
+	if Input.is_action_just_pressed("Right"):
 		dialogues.go_next()
 		show_current()
-	elif Input.is_action_pressed("Left"):
+	elif Input.is_action_just_pressed("Left"):
 		dialogues.go_previous()
 		show_current()
 

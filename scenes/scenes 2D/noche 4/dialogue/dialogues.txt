@@ -1,2 +1,41 @@
-linux angry|Hola, como estas?|background1
-linux sad|Yo, estoy muy bien y tu?|background2
+linux base|Hoy se celebra la segunda edición de la Feria Gamer, una idea que nacío de la nada por una de las docentes del Departamento de Ingeniería de Sistemas de la universidad.|background1
+linux base|Y aunque se supone que es un espacio para compartir y que valoren nuestros logros, se siente como una carga extra en el semestre.|background1
+linux base|Desafortunadamente para mí, aunque en ojos de otros fuí afortunado, mi proyecto no alcanzó el mínimo para que fuera apto de presentarlo.|background1
+linux base| Debido a esto, me seleccionaron para ser quien se pusiera un traje prototipo estilo botarga de la mascota de Sistemas: Lino. Hablando del traje… parece ser que acaba de llegar quién me ayudará con todo esto.|background1
+guardia|Oye! Eres el chico que se pondrá el traje, verdad? Tranquilo hermano, te ayudaré a ponerlo, y con todo lo demás. Vamos pa’ la parte trasera.|background1
+linux base|Ah sí, dale… ¿Me recuerdas dónde está la parte trasera?|background1
+linux embarrased|La parte trasera estaba más lejos de lo que pensaba, de hecho. Tuvimos que salir del coliseo y pasar por una ruta para llegar al Terrasse que, incluso con mis cinco semestres en la espalda, no conocía.|background3
+linux embarrased|En el restaurante sí que había una habitación trasera, donde él me ayudó con el traje y me dio algunas indicaciones de como actuar y en qué partes pasar más. El tipo no parecía alguien malo o desagradable, aunque muy relajado para mi gusto.|background3
+tux bueno| Entonces, eso sería todo?|background3
+guardia|Claro, hermano. Solo sigue todo lo que te dije y te irá bien… pon tu mejor actitud, no tiembles tanto, y todo fluirá naturalmente. Además, a las chicas les gusta los hombres que no les importa humillarse.|background3
+tux bueno|Lo que tu digas, “hermano”.|background3
+tux bueno|(Así, comenzó mi día como la mascota Lino. Seguí lo que me dijo, y aunque al principio me moría de pena, el hecho de que nadie viera mi rostro, y que el personaje fuera mudo, me hizo sobrellevarlo en los primeros minutos.)|background1
+pizza|Ahi va pasando chico fiel|background1
+pizza|tiene ojos para una sola mujer|background1
+pizza|El es el mejor hombre de todos|background1
+guardia|Ey, Pizza ya dejalo. Oye, hermano, lo has hecho bien, creo que le has agradado a la gente.|background1
+tux bueno|Eso crees? Pues la verdad ha sido mejor de lo que pensaba…|background1
+guardia| Te dije que la pasarías bien! Sabes, en vista de que te has vuelto todo un experto, que tal si te encargas de todo tu solo por… media hora?|background1
+guardia|Quiero mirar algunos proyectos de unos amigos yo solo, entiendes no?|background1
+tux bueno|La verdad no me importaría… pero a mi también me convendría un descanso, este traje me está matando.|background1
+guardia|No te preocupes, hermano, cuando yo termine mi pequeño descanso, sigues tú.|background1
+guardia|Por ahora, intenta mantener vivo el ánimo, okay?|background1
+tux bueno|Okay…|background1
+tux bueno|(La verdad no estaba muy feliz con la idea de que me abandonara, pero media hora no era mucho, además de que la promesa de un descanso posterior era alentadora.)|background1
+tux bueno|(Mientras lo veía yendo a otras mesas, me propuse seguir con el personaje y dar todo de mí, a pesar del martirio que era tener puesto el traje.)|background1
+guardia|Ah… por fin lejos de todo eso. La verdad que pava lo de tener que acompañarlo a todas partes.|background2
+guardia|Ahora, tiempo a solas.|background2
+guardia|(En eso, el guardia encuentra una computadora descuidada en una de las esquinas, lejos de todo en la feria gamer, encendida y con una cuenta de 4chan puesta.)|background2
+guardia|Vaya, vaya… pero miren que tenemos aquí. Parece que a alguien se le olvidó cerrar su cuenta y, oh?|background2
+guardia|Quien lo hizo es todo un peleonero, insultando a gente en línea, jajajaja!|background2
+guardia|Creo que no le vendría mal un poco de ayuda con los que respondieron…|background2
+guardia|(El guardia se sienta en frente de la mesa, tronando sus dedos como si fuera todo un profesional en esto.)|background2
+guardia|A este chico le dije que regresaría en media hora… bueno, suficiente tiempo para divertirme!|background2
+tux bueno|(Han pasado hora y media desde que mi compañero se fue, y no ha regresado o dado señales de vida.)|background1
+tux bueno|(He intentado de todo, desde preguntar por él hasta yo mismo pasar puesto por puesto en su búsqueda, pero nada, es como si se hubiera desvanecido.)|background1
+tux bueno|(Para este punto, ya no lo puedo soportar, debo quitarme este maldito traje de encima o si no siento que moriré de calor, o de algo peor.)|background1
+tux bueno|(Mientras me dirijo a la parte trasera, pasando por el pasillo secreto hacia el Terrasse, siento como mi mente se nubla, y comienzo a no pensar bien.)|background1
+tux bueno|(Estoy intentando quitarme el traje desesperadamente, pero no puedo, el que se supone que sabe como funciona no está, y siento como lentamente voy perdiendo la cordura.)|background3
+tux malo|No… N-No puedo quitarmelo solo… maldita sea… debo encontrar a alguien, cualquiera, que me ayude.|background3
+tux malo|(Intentó abrir la puerta de la habitación, pero no abre, no cede. Me he atrapado yo solo, mientras mi compañero hace lo que sea que esté haciendo.)|background3
+tux malo|No puedo pensar, no puedo ver, no puedo respirar… mi visión se nubla… Y-.|background3

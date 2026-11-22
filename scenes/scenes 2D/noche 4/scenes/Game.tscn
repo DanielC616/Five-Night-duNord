@@ -47,38 +47,38 @@ size = Vector2i(1152, 648)
 
 [node name="Player" parent="SubViewport/Game" unique_id=856338245 instance=ExtResource("1_apltr")]
 
-[node name="DialogueBox" type="Control" parent="SubViewport" unique_id=605623182]
-layout_mode = 3
+[node name="DialogueBox" type="Control" parent="." unique_id=605623182]
 anchors_preset = 0
 script = ExtResource("3_0vsp1")
 
-[node name="Background" type="TextureRect" parent="SubViewport/DialogueBox" unique_id=68097867]
+[node name="Background" type="TextureRect" parent="DialogueBox" unique_id=68097867]
 layout_mode = 0
 offset_right = 1151.0
 offset_bottom = 645.0
 
-[node name="Character" type="TextureRect" parent="SubViewport/DialogueBox" unique_id=420509347]
+[node name="Character" type="TextureRect" parent="DialogueBox" unique_id=420509347]
 layout_mode = 0
-offset_left = 628.0
-offset_top = -106.0
-offset_right = 1165.0
-offset_bottom = 476.0
+offset_left = 554.0
+offset_top = -80.0
+offset_right = 1091.0
+offset_bottom = 502.0
 
-[node name="DialogueBox" type="TextureRect" parent="SubViewport/DialogueBox" unique_id=436021966]
+[node name="DialogueBox" type="TextureRect" parent="DialogueBox" unique_id=436021966]
 layout_mode = 0
-offset_left = -10.0
-offset_top = 158.99998
-offset_right = 1245.0
-offset_bottom = 803.0
+offset_left = -18.0
+offset_top = 171.0
+offset_right = 1237.0
+offset_bottom = 815.0
 scale = Vector2(0.98887247, 0.7688971)
 texture = ExtResource("5_6xqqv")
 
-[node name="Dialogue" type="Label" parent="SubViewport/DialogueBox" unique_id=2124696535]
+[node name="Dialogue" type="Label" parent="DialogueBox" unique_id=2124696535]
 layout_mode = 0
-offset_left = 122.0
-offset_top = 413.0
-offset_right = 1051.0
-offset_bottom = 652.0
+offset_left = 124.0
+offset_top = 448.0
+offset_right = 1022.0
+offset_bottom = 626.75
 scale = Vector2(1, 0.8)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_7lg4b")
+autowrap_mode = 3
