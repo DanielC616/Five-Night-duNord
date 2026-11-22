@@ -28,3 +28,7 @@ func CreateFallingNote():
 func _on_random_spawn_timer_timeout():
 	$SubViewport/RandomSpawnTimer.wait_time = randf_range(0.4,0.9)
 	$SubViewport/RandomSpawnTimer.start()
+
+
+func _on_music_finished() -> void:
+	SceneChanger.change_scene("res://src/levels3D/fnau_3d_level.tscn")

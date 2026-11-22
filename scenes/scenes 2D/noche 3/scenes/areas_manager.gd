@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.get_parent().is_in_group("enemy"):
-		print("Player touched an Enemy")
+		SceneChanger.change_scene("res://src/levels3D/fnau_3d_level.tscn")
 
 func _on_area_exited(area: Area2D) -> void:
 	if area.get_parent().is_in_group("enemy"):

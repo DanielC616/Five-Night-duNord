@@ -15,8 +15,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Right"):
-		dialogues.go_next()
-		show_current()
+		if dialogues.has_next():
+			dialogues.go_next()
+			show_current()
+		else:
+			SceneChanger.change_scene("res://src/levels3D/fnau_3d_level.tscn")
+		
 	elif Input.is_action_just_pressed("Left"):
 		dialogues.go_previous()
 		show_current()

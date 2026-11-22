@@ -15,3 +15,7 @@ func _ready() -> void:
 	
 func attach_observers(enemy: Enemy) -> void:
 	enemy.attach(score_observer)
+
+
+func _on_timer_timeout() -> void:
+	SceneChanger.change_scene("res://src/levels3D/fnau_3d_level.tscn")
