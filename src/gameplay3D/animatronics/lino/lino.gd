@@ -12,17 +12,20 @@ const DOORS: Array[CameraID.Id] = [CameraID.Id.LEFT_DOOR, CameraID.Id.RIGHT_DOOR
 # Pizza a la izquierda (se llamará bonnie para recordarme)
 const BONNIE_ROUTES := {
 	CameraID.Id.CAM_01: [CameraID.Id.CAM_2A],
-	CameraID.Id.CAM_2A: [CameraID.Id.CAM_3A, CameraID.Id.CAM_2B],
-	CameraID.Id.CAM_3A: [CameraID.Id.LEFT_DOOR],
-	CameraID.Id.CAM_2B: [CameraID.Id.LEFT_DOOR],
+	CameraID.Id.CAM_2A: [CameraID.Id.CAM_3A, CameraID.Id.CAM_07],
+	CameraID.Id.CAM_3A: [CameraID.Id.CAM_3B, CameraID.Id.CAM_07],
+	CameraID.Id.CAM_07: [CameraID.Id.CAM_3A, CameraID.Id.CAM_3B],
+	CameraID.Id.CAM_3B: [CameraID.Id.LEFT_DOOR]
 }
 
 # HotDog a la derecha (ver mensaje anterior)
 const CHICA_ROUTES := {
-	CameraID.Id.CAM_01: [CameraID.Id.CAM_2A],
-	CameraID.Id.CAM_2A: [CameraID.Id.CAM_3B],
-	CameraID.Id.CAM_3B: [CameraID.Id.CAM_4B],
-	CameraID.Id.CAM_4B: [CameraID.Id.RIGHT_DOOR],
+	CameraID.Id.CAM_01: [CameraID.Id.CAM_2B, CameraID.Id.CAM_4A],
+	CameraID.Id.CAM_2B: [CameraID.Id.CAM_4A],
+	CameraID.Id.CAM_4A: [CameraID.Id.CAM_4B, CameraID.Id.CAM_05, CameraID.Id.CAM_06],
+	CameraID.Id.CAM_05: [CameraID.Id.CAM_4A],
+	CameraID.Id.CAM_06: [CameraID.Id.CAM_4B],
+	CameraID.Id.CAM_4B: [CameraID.Id.CAM_06, CameraID.Id.LEFT_DOOR]
 }
 
 # Pimenton
