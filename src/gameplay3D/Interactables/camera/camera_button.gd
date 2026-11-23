@@ -10,6 +10,7 @@ signal camera_selected(id:CameraID.Id)
 @export var id: CameraID.Id = CameraID.Id.CAM_01
 
 func _ready() -> void:
+	grab_focus()
 	pressed.connect(_on_pressed)
 
 func _on_pressed() -> void:

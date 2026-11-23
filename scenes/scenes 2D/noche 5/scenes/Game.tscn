@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://r77b02fvldvj"]
 
 [ext_resource type="PackedScene" uid="uid://dhckysnfwn1qo" path="res://scenes/scenes 2D/noche 5/scenes/player.tscn" id="1_apltr"]
-[ext_resource type="Shader" uid="uid://bg5d8qf65llgt" path="res://assets/shaders/crtShader.gdshader" id="1_g4421"]
 [ext_resource type="Script" uid="uid://dgdyqwn4bjv34" path="res://scenes/scenes 2D/noche 5/scenes/dialogue_box.gd" id="3_0vsp1"]
 [ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="4_7lg4b"]
 [ext_resource type="Texture2D" uid="uid://bkh1hrqrgfhpt" path="res://scenes/scenes 2D/noche 5/assets/Dialogue Box.png" id="5_6xqqv"]
+[ext_resource type="Shader" uid="uid://d03iabukwqhg" path="res://assets/shaders/CombinedShader.gdshader" id="6_b1i8c"]
 [ext_resource type="AudioStream" uid="uid://bkeyuj5gma424" path="res://scenes/scenes 2D/noche 5/music/8bit-loop-120bpm.wav" id="6_ngjfp"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_mrjva"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_rbgo0"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ga66r"]
 resource_local_to_scene = true
-shader = ExtResource("1_g4421")
-shader_parameter/tex = SubResource("ViewportTexture_mrjva")
+shader = ExtResource("6_b1i8c")
+shader_parameter/tex = SubResource("ViewportTexture_rbgo0")
 shader_parameter/mask_type = 1
 shader_parameter/curve = 0.2250000106875
 shader_parameter/sharpness = 0.6666667
@@ -23,6 +23,8 @@ shader_parameter/scanline_brightness = 1.0
 shader_parameter/min_scanline_thickness = 0.5
 shader_parameter/aspect = 0.75
 shader_parameter/wobble_strength = 0.0
+shader_parameter/colorblind_mode = 3
+shader_parameter/colorblind_strength = 1.0
 
 [node name="Game" type="Control" unique_id=256221460]
 layout_mode = 3
@@ -32,39 +34,27 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2066930134]
-material = SubResource("ShaderMaterial_ga66r")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1852284181]
 size = Vector2i(1152, 648)
 
-[node name="Game" type="Node2D" parent="SubViewport" unique_id=166795648]
-
-[node name="Player" parent="SubViewport/Game" unique_id=856338245 instance=ExtResource("1_apltr")]
-
-[node name="DialogueBox" type="Control" parent="." unique_id=605623182]
+[node name="DialogueBox" type="Control" parent="SubViewport" unique_id=605623182]
+layout_mode = 3
 anchors_preset = 0
 script = ExtResource("3_0vsp1")
 
-[node name="Background" type="TextureRect" parent="DialogueBox" unique_id=68097867]
+[node name="Background" type="TextureRect" parent="SubViewport/DialogueBox" unique_id=68097867]
 layout_mode = 0
 offset_right = 1151.0
 offset_bottom = 645.0
 
-[node name="Character" type="TextureRect" parent="DialogueBox" unique_id=420509347]
+[node name="Character" type="TextureRect" parent="SubViewport/DialogueBox" unique_id=420509347]
 layout_mode = 0
 offset_left = 554.0
 offset_top = -80.0
 offset_right = 1091.0
 offset_bottom = 502.0
 
-[node name="DialogueBox" type="TextureRect" parent="DialogueBox" unique_id=436021966]
+[node name="DialogueBox" type="TextureRect" parent="SubViewport/DialogueBox" unique_id=436021966]
 layout_mode = 0
 offset_left = -18.0
 offset_top = 171.0
@@ -73,7 +63,7 @@ offset_bottom = 815.0
 scale = Vector2(0.98887247, 0.7688971)
 texture = ExtResource("5_6xqqv")
 
-[node name="Dialogue" type="Label" parent="DialogueBox" unique_id=2124696535]
+[node name="Dialogue" type="Label" parent="SubViewport/DialogueBox" unique_id=2124696535]
 layout_mode = 0
 offset_left = 124.0
 offset_top = 448.0
@@ -84,10 +74,22 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_7lg4b")
 autowrap_mode = 3
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1232482215]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SubViewport" unique_id=1232482215]
 stream = ExtResource("6_ngjfp")
 pitch_scale = 0.46
 autoplay = true
 mix_target = 1
 
-[connection signal="finished" from="AudioStreamPlayer" to="DialogueBox" method="_on_audio_stream_player_finished"]
+[node name="Game" type="Node2D" parent="SubViewport" unique_id=166795648]
+
+[node name="Player" parent="SubViewport/Game" unique_id=856338245 instance=ExtResource("1_apltr")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2066930134]
+material = SubResource("ShaderMaterial_ga66r")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="finished" from="SubViewport/AudioStreamPlayer" to="SubViewport/DialogueBox" method="_on_audio_stream_player_finished"]

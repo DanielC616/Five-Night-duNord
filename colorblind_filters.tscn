@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://l7wbm58l8pdo"]
+
+[ext_resource type="Shader" uid="uid://wmea2k1i4401" path="res://assets/shaders/colorblind_filters.gdshader" id="1_x6rcw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g0nk3"]
+shader = ExtResource("1_x6rcw")
+shader_parameter/mode = 1
+shader_parameter/strength = 1.0
+
+[node name="ColorblindFilters" type="CanvasLayer" unique_id=81913379]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=318633010]
+material = SubResource("ShaderMaterial_g0nk3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

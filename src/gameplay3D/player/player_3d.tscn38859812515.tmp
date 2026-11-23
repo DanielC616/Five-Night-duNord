@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://c270wmx504krs"]
+
+[ext_resource type="Script" uid="uid://ba10mo8dialdp" path="res://src/gameplay3D/player/player_3d.gd" id="1_dow44"]
+[ext_resource type="Script" uid="uid://bbf5e0kea2208" path="res://src/gameplay3D/player/fp_camera.gd" id="2_i2ubx"]
+[ext_resource type="Script" uid="uid://c78prhorxgrd3" path="res://src/gameplay3D/player/player_interact.gd" id="3_v7w0p"]
+[ext_resource type="PackedScene" uid="uid://bgq18p6plhpg3" path="res://src/gameplay3D/player/flash_light_controller.tscn" id="4_3uc31"]
+[ext_resource type="Shader" uid="uid://dsh4flk3vi521" path="res://assets/materials_3D/attempt3.gdshader" id="4_b7kje"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jlijp"]
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jlijp"]
+height = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jlijp"]
+shader = ExtResource("4_b7kje")
+shader_parameter/target_resolution = Vector2(320, 180)
+shader_parameter/color_depth = 16.0
+
+[node name="player_3D" type="CharacterBody3D" unique_id=1968174067]
+script = ExtResource("1_dow44")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=602000615]
+shape = SubResource("CapsuleShape3D_jlijp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=421128186]
+mesh = SubResource("CapsuleMesh_jlijp")
+
+[node name="head" type="Node3D" parent="." unique_id=961128620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6705214, 0)
+script = ExtResource("2_i2ubx")
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=878526142]
+
+[node name="RayCast3D" type="RayCast3D" parent="head" unique_id=1742834112]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -5, 0)
+collision_mask = 8
+collide_with_areas = true
+script = ExtResource("3_v7w0p")
+
+[node name="FlashLightController" parent="head" unique_id=268094023 instance=ExtResource("4_3uc31")]
+unique_name_in_owner = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=457025436]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1633465381]
+material = SubResource("ShaderMaterial_jlijp")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
