@@ -73,6 +73,7 @@
 [ext_resource type="Script" uid="uid://bqvrwca68f738" path="res://src/levels3D/hot_dog.gd" id="69_8v2he"]
 [ext_resource type="PackedScene" uid="uid://dyfnj8sryd3a" path="res://assets/characters3D/animatronics/hotdog/HotDogRigged.fbx" id="70_tgoun"]
 [ext_resource type="AudioStream" uid="uid://dmmdkk4orw3a6" path="res://assets/audio/animatronic/Screamer.ogg" id="71_n1dhv"]
+[ext_resource type="AudioStream" uid="uid://nqf85ft8tew7" path="res://assets/audio/animatronic/Un_Paso.ogg" id="72_5hxsp"]
 [ext_resource type="Script" uid="uid://pu121wu8sxyh" path="res://src/levels3D/random_ambient_noises.gd" id="73_xiw67"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
@@ -837,7 +838,7 @@ horizontal_alignment = 1
 
 [node name="Animatronics" type="Node" parent="." unique_id=1929853074]
 
-[node name="Pizza" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "jumpscare_rig")]
+[node name="Pizza" type="Node" parent="Animatronics" unique_id=290561227 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("43_d6xe1")
 office = NodePath("../../GameSystems/OfficeManager")
 monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
@@ -845,6 +846,7 @@ grace_timer = NodePath("GraceTimer")
 kill_timer = NodePath("KillTimer")
 animatronic_id = "pizza"
 move_timer = NodePath("MoveTimer")
+step_sound = NodePath("../../Audio/StepSound")
 jumpscare_rig = NodePath("JumpscareRig")
 metadata/_custom_type_script = "uid://cunbcsuqkrrht"
 
@@ -992,17 +994,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26493144, 0.8684988, 0.2395
 stream = ExtResource("50_k31o6")
 volume_db = -3.0
 
-[node name="Paco" type="Node" parent="Animatronics" unique_id=1622463781 node_paths=PackedStringArray("kill_timer", "flashlight", "light_zone", "camera_flash", "move_timer", "jumpscare_rig")]
+[node name="Paco" type="Node" parent="Animatronics" unique_id=1622463781 node_paths=PackedStringArray("kill_timer", "flashlight", "light_zone", "camera_flash", "screamer", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("48_f6rsp")
 spots = Array[int]([1, 2, 3, 5])
 kill_timer = NodePath("KillTimer")
 flashlight = NodePath("../../player_3D/head/FlashLightController")
 light_zone = NodePath("../../Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone")
 camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
+screamer = NodePath("../../Audio/Jumpscare")
 animatronic_id = "paco"
 move_timer = NodePath("MoveTimer")
 start_location = 9
-jumpscare_rig = NodePath("../Pizza/JumpscareRig")
+step_sound = NodePath("../../Audio/StepSound")
+jumpscare_rig = NodePath("JumpscareRig")
 
 [node name="KillTimer" type="Timer" parent="Animatronics/Paco" unique_id=309056511]
 wait_time = 5.0
@@ -1056,11 +1060,10 @@ metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 [node name="PacoRigged" parent="Animatronics/Paco/Cam_4A" unique_id=776867039 instance=ExtResource("53_tgoun")]
 transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
 
-[node name="JumpscareRig" type="Node3D" parent="Animatronics/Paco" unique_id=358308580 node_paths=PackedStringArray("camera", "animation_player", "sound")]
+[node name="JumpscareRig" type="Node3D" parent="Animatronics/Paco" unique_id=358308580 node_paths=PackedStringArray("camera", "sound")]
 transform = Transform3D(0.039813202, 0, 0.99920714, 0, 1, 0, -0.99920714, 0, 0.039813202, 0, 2.2761297, 0.80147743)
 script = ExtResource("44_n5p72")
 camera = NodePath("Camera3D")
-animation_player = NodePath("")
 animation_name = &"mixamo_com"
 sound = NodePath("../../../Audio/Jumpscare")
 metadata/_custom_type_script = "uid://dm82xgeowcglm"
@@ -1071,12 +1074,13 @@ transform = Transform3D(-0.16833976, 0, -0.98572904, 0, 1, 0, 0.98572904, 0, -0.
 [node name="PacoRigged" parent="Animatronics/Paco/JumpscareRig" unique_id=914474028 instance=ExtResource("53_tgoun")]
 transform = Transform3D(-9.1239286e-05, 0, -0.007999479, 0, 0.008, 0, 0.007999479, 0, -9.1239286e-05, 1.3543814, -1.801528, -0.053965054)
 
-[node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "jumpscare_rig")]
+[node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("52_pyvts")
 kill_timer = NodePath("KillTimer")
 dice_ui = NodePath("../../UI/DiceRollUI")
 animatronic_id = "pimenton"
 move_timer = NodePath("MovementTimer")
+step_sound = NodePath("../../Audio/StepSound")
 jumpscare_rig = NodePath("../Pizza/JumpscareRig")
 
 [node name="MovementTimer" type="Timer" parent="Animatronics/Pimenton" unique_id=12661819]
@@ -1086,7 +1090,7 @@ wait_time = 2.0
 wait_time = 8.853
 one_shot = true
 
-[node name="Lino" type="Node" parent="Animatronics" unique_id=477233033 node_paths=PackedStringArray("kill_timer", "grace_timer", "office", "monitor", "flashlight", "light_zone", "camera_flash", "dice_ui", "move_timer", "jumpscare_rig")]
+[node name="Lino" type="Node" parent="Animatronics" unique_id=477233033 node_paths=PackedStringArray("kill_timer", "grace_timer", "office", "monitor", "flashlight", "light_zone", "camera_flash", "dice_ui", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("54_namxd")
 kill_timer = NodePath("KillTimer")
 grace_timer = NodePath("GraceTimer")
@@ -1098,6 +1102,7 @@ camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
 dice_ui = NodePath("../../UI/DiceRollUI")
 animatronic_id = "lino"
 move_timer = NodePath("MoveTimer")
+step_sound = NodePath("../../Audio/StepSound")
 jumpscare_rig = NodePath("JumpscareRig")
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/Lino" unique_id=2124504771]
@@ -1108,11 +1113,10 @@ one_shot = true
 [node name="GraceTimer" type="Timer" parent="Animatronics/Lino" unique_id=1619537638]
 one_shot = true
 
-[node name="JumpscareRig" type="Node3D" parent="Animatronics/Lino" unique_id=407546062 node_paths=PackedStringArray("camera", "animation_player")]
+[node name="JumpscareRig" type="Node3D" parent="Animatronics/Lino" unique_id=407546062 node_paths=PackedStringArray("camera")]
 transform = Transform3D(0.039813202, 0, 0.99920714, 0, 1, 0, -0.99920714, 0, 0.039813202, 0, 2.2761297, 0.80147743)
 script = ExtResource("44_n5p72")
 camera = NodePath("Camera3D")
-animation_player = NodePath("")
 animation_name = &"mixamo_com"
 duration = 0.1
 metadata/_custom_type_script = "uid://dm82xgeowcglm"
@@ -1125,11 +1129,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26735646, -0.36760354, -0.0
 
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/JumpscareRig/Node3D" unique_id=1138647914 instance=ExtResource("42_exeyv")]
 transform = Transform3D(-0.0039331075, 0, -0.6249877, 0, 0.62500006, 0, 0.6249877, 0, -0.0039331075, 1.0763543, -0.9642463, 0.09337335)
-
-[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Lino/JumpscareRig/Node3D/AnimatronicBaseTemplateONEOBJECT11" unique_id=124929939]
-"libraries/zombie attack" = ExtResource("43_dkcnw")
-"libraries/zombie scream" = ExtResource("44_sv3py")
-autoplay = &"zombie attack/mixamo_com"
 
 [node name="LinoEyes" type="Node3D" parent="Animatronics/Lino/JumpscareRig/Node3D" unique_id=493093712]
 transform = Transform3D(-0.97043556, 0, -0.8650178, 0, 1.3, 0, 0.8650178, 0, -0.97043556, 0.86169934, 0.31139278, 0.026655901)
@@ -1149,7 +1148,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1891396, 0.1267004, 0.17801
 omni_range = 1.0
 omni_attenuation = 0.096
 
-[node name="HotDog" type="Node" parent="Animatronics" unique_id=354898434 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "jumpscare_rig")]
+[node name="HotDog" type="Node" parent="Animatronics" unique_id=354898434 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("69_8v2he")
 office = NodePath("../../GameSystems/OfficeManager")
 monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
@@ -1157,6 +1156,7 @@ grace_timer = NodePath("GraceTimer")
 kill_timer = NodePath("KillTimer")
 animatronic_id = "hotdog"
 move_timer = NodePath("MoveTimer")
+step_sound = NodePath("../../Audio/StepSound")
 jumpscare_rig = NodePath("../Pizza/JumpscareRig")
 
 [node name="GraceTimer" type="Timer" parent="Animatronics/HotDog" unique_id=1279095356]
@@ -1319,6 +1319,9 @@ autoplay = true
 
 [node name="Jumpscare" type="AudioStreamPlayer" parent="Audio" unique_id=1959882717]
 stream = ExtResource("71_n1dhv")
+
+[node name="StepSound" type="AudioStreamPlayer" parent="Audio" unique_id=1471742575]
+stream = ExtResource("72_5hxsp")
 
 [node name="MapaCompleto" parent="." unique_id=1446093779 instance=ExtResource("66_pyvts")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.010801911, 1.3561245, 2.2545724)

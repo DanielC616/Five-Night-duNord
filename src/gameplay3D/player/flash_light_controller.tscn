@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://twnxaigal8tw" path="res://assets/audio/flashlight/flashlight_on.ogg" id="2_vj6pi"]
 [ext_resource type="AudioStream" uid="uid://83vmhdcrmxwu" path="res://assets/audio/flashlight/flashlight_off.ogg" id="3_ilp5r"]
 [ext_resource type="Script" uid="uid://tur47slxg5s5" path="res://src/gameplay3D/player/ray_cast_flashlight.gd" id="5_ilp5r"]
+[ext_resource type="AudioStream" uid="uid://c8krnx73g07x8" path="res://assets/audio/flashlight/Stinger_Alumbramiento.ogg" id="6_e3sh2"]
 
 [node name="FlashLightController" type="Node3D" unique_id=268094023 node_paths=PackedStringArray("flash_timer")]
 script = ExtResource("1_alq48")
@@ -39,6 +40,7 @@ debug_shape_thickness = 4
 script = ExtResource("5_ilp5r")
 
 [node name="FlashlightShine" type="AudioStreamPlayer" parent="." unique_id=1066789112]
+stream = ExtResource("6_e3sh2")
 
 [node name="Flashduration" type="Timer" parent="." unique_id=869611661]
 wait_time = 0.25

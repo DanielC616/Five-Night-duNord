@@ -3,17 +3,28 @@
 [ext_resource type="Script" uid="uid://ui8vrh45yyx2" path="res://src/levels2D/control.gd" id="1_s6t0e"]
 [ext_resource type="Texture2D" uid="uid://dv4e5cumw7x87" path="res://assets/ui/night_1_inicio.jpg" id="2_qfd6d"]
 
-[node name="Control" type="Control" unique_id=1431026891]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Control" type="Node2D" unique_id=92489151]
 script = ExtResource("1_s6t0e")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=291975989]
-layout_mode = 1
+[node name="Timer" type="Timer" parent="." unique_id=1481279513]
+wait_time = 4.0
+one_shot = true
+autostart = true
+
+[node name="Control" type="Control" parent="." unique_id=519901605]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1228830989]
+
+[node name="Control2" type="Control" parent="CanvasLayer" unique_id=446765775]
+layout_mode = 3
+anchors_preset = 0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=291975989]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -21,12 +32,9 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Night1Inicio" type="Sprite2D" parent="." unique_id=1440925635]
-position = Vector2(577.00006, 313.00003)
-scale = Vector2(0.52552086, 0.587963)
+[node name="Night1Inicio" type="Sprite2D" parent="CanvasLayer" unique_id=1440925635]
+position = Vector2(577.00006, 320.75)
+scale = Vector2(0.52552086, 0.6023148)
 texture = ExtResource("2_qfd6d")
-
-[node name="Timer" type="Timer" parent="." unique_id=1481279513]
-wait_time = 4.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
