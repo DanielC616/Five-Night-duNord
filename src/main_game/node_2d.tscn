@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b34v6hbh21ttx" path="res://assets/ui/Imagen2.png" id="2_2nu2l"]
 [ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="3_w23vr"]
 [ext_resource type="AudioStream" uid="uid://dm5vsflw3jn7x" path="res://assets/audio/music/distorted_reality_mx_1_loop.wav" id="4_2nu2l"]
+[ext_resource type="Script" uid="uid://bim6s00r1mdkc" path="res://src/main_game/new_game.gd" id="4_w23vr"]
 
 [node name="main_game" type="Node2D" unique_id=1205428173]
 script = ExtResource("1_78fwv")
@@ -34,6 +35,7 @@ offset_bottom = 352.0
 theme_override_fonts/font = ExtResource("3_w23vr")
 theme_override_font_sizes/font_size = 32
 text = "New Game"
+script = ExtResource("4_w23vr")
 
 [node name="Continue" type="Button" parent="CanvasLayer" unique_id=384258973]
 offset_left = 60.0
