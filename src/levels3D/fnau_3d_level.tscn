@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dijvpj5s3rxax" path="res://src/gameplay3D/Interactables/door.tscn" id="5_37a8p"]
 [ext_resource type="Script" uid="uid://24exeuli2nfa" path="res://src/gameplay3D/Interactables/camera/security_camera.gd" id="6_kjb1p"]
 [ext_resource type="PackedScene" uid="uid://c270wmx504krs" path="res://src/gameplay3D/player/player_3d.tscn" id="7_i8yvm"]
+[ext_resource type="PackedScene" uid="uid://bgs06xdk31cai" path="res://assets/materials_3D/phone_guy_calls.tscn" id="9_tgoun"]
 [ext_resource type="Texture2D" uid="uid://d3d6a1xgwafcq" path="res://assets/ui/MonitorSprites/0.png" id="11_kos6s"]
 [ext_resource type="Texture2D" uid="uid://bce7oh28k25tq" path="res://assets/ui/MonitorSprites/1.png" id="12_3ptae"]
 [ext_resource type="Texture2D" uid="uid://q2uininjhrcc" path="res://assets/ui/MonitorSprites/2.png" id="13_3ll12"]
@@ -455,6 +456,9 @@ metadata/_custom_type_script = "uid://d0no3swp83re3"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone" unique_id=537201323]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18881297, 0, 0)
 shape = SubResource("BoxShape3D_c7bbg")
+
+[node name="PhoneGuyCalls" parent="Temporary_Gameplay_Holder" unique_id=1848353659 instance=ExtResource("9_tgoun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44440937, 1.5232762, -3.5205808)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=214569946]
 layer = 2

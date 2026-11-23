@@ -1,0 +1,66 @@
+[gd_scene format=4 uid="uid://bgs06xdk31cai"]
+
+[ext_resource type="Script" uid="uid://b1w6u46haywlp" path="res://phone_guy_calls.gd" id="1_vt20e"]
+[ext_resource type="Texture2D" uid="uid://bxkdunlor1m6o" path="res://assets/World3D/Resto_Del_Mapa/MapaCompleto_power_supply_1.png" id="2_0604h"]
+[ext_resource type="Script" uid="uid://m7b3qonmlg43" path="res://src/gameplay3D/Interactables/interactable_area.gd" id="3_0604h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wn1gm"]
+resource_name = "power_supply_1.001"
+cull_mode = 2
+albedo_texture = ExtResource("2_0604h")
+texture_filter = 2
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_tb08l"]
+_surfaces = [{
+"aabb": AABB(-0.13243243, -0.12644492, -0.15400006, 0.26486486, 0.24544498, 0.15400006),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAQAAwAEAAEAAgAFAAAABQADAAAAAgAEAAYAAgAGAAUAAwAHAAQABgAEAAcABQAHAAMABgAHAAUA"),
+"name": "power_supply_1.001",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP7/AAAAAAAA/////wAAAAAAAAAAAAD+//7/AAAAAP//AAD//wAA////////AAD+/wAAAAAAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7jjmj"]
+resource_name = "MapaCompleto_power_supply_1"
+_surfaces = [{
+"aabb": AABB(-0.13243243, -0.12644492, -0.15400006, 0.26486486, 0.24544498, 0.15400006),
+"attribute_data": PackedByteArray("//9y0v9/Wbf/f3LS//9Zt///rJv/f/9//3+sm/7//3//f1m3//8Ym///Wbf/fxib/39y0v//Wbf//3LS/39Zt/9/BtP//////3//////BtP/f/////8G0/9/BtP+//7/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_wn1gm"),
+"name": "power_supply_1.001",
+"primitive": 3,
+"uv_scale": Vector4(2, 2, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAP//qioAAP7/AACqKgAA/////6oqAAAAAAAAqir//wAA////PwAAAAAAAP8/AAAAAP///z/+/wAAAAD/PwAA//////+//v/+/wAA/7//////////vwAA/v8AAP+/////////VNX+/wAAAABU1f//AAD//1TV/v/+/wAAVNUAAP////8AgP//AAD//wCAAAAAAP//AID///////8AgAAAAAAAAAAA/v/+/wAAAAAAAP7/AAAAAP7/AAAAAAAAVFWqqlRVqqpUVaqqVFWqqgAA/38AAP9/AAD/fwAA/3////9/////f////3////9/qqpUVaqqVFWqqlRVqqpUVf9/////f////3////9////+//9//v//f/7//3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_tb08l")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jlijp"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="PhoneGuyCalls" type="Node3D" unique_id=1848353659]
+script = ExtResource("1_vt20e")
+
+[node name="power_supply_1" type="MeshInstance3D" parent="." unique_id=235542025]
+transform = Transform3D(0.48565763, -1.9485857, 0, 0, 0, -1.0522375, 1.9485857, 0.48565763, 0, 0, 0, 0)
+mesh = SubResource("ArrayMesh_7jjmj")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1447127205]
+
+[node name="InteractableObjectComponent" type="Area3D" parent="." unique_id=1060965285]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_0604h")
+metadata/_custom_type_script = "uid://m7b3qonmlg43"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableObjectComponent" unique_id=195003753]
+shape = SubResource("BoxShape3D_jlijp")
