@@ -1065,12 +1065,6 @@ metadata/_edit_lock_ = true
 transform = Transform3D(-0.42052045, -1.5133991e-10, -0.022055935, -0.0030328117, 0.32428458, 0.013448896, 0.045632962, 0.021552276, -0.20235775, -20.71053, 1.0536588, 9.944954)
 texture = ExtResource("68_yaqht")
 
-[node name="PizzaAnimatronic" parent="." unique_id=1757940331 instance=ExtResource("44_fsw4j")]
-transform = Transform3D(0.26305696, 0, 0.9647803, 0, 1, 0, -0.9647803, 0, 0.26305696, -5.5938582, 0, -1.5798211)
-
-[node name="AnimationPlayer2" type="AnimationPlayer" parent="PizzaAnimatronic" unique_id=771018370]
-"libraries/zombie attack" = ExtResource("43_dkcnw")
-
 [connection signal="power_changed" from="GameSystems/PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
 [connection signal="usage_changed" from="GameSystems/PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
 [connection signal="timeout" from="GameSystems/PowerSystem/PassivePowerDrain" to="GameSystems/PowerSystem" method="_on_passive_power_drain_timeout"]
