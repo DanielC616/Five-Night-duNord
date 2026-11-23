@@ -48,7 +48,6 @@
 [ext_resource type="Texture2D" uid="uid://cbwgv6fj1cbs7" path="res://assets/World3D/Resto_Del_Mapa/MapaCompleto_wooden_board_pt_1_1.png" id="46_1hbku"]
 [ext_resource type="Texture2D" uid="uid://bdbvslonh5kpt" path="res://assets/World3D/Resto_Del_Mapa/MapaCompleto_stairs_1.png" id="47_lxqtl"]
 [ext_resource type="Texture2D" uid="uid://coy70gxsb2nfx" path="res://assets/World3D/Resto_Del_Mapa/MapaCompleto_Poster2.jpg" id="48_bekpa"]
-[ext_resource type="Texture2D" uid="uid://bxkdunlor1m6o" path="res://assets/World3D/Resto_Del_Mapa/MapaCompleto_power_supply_1.png" id="49_xsh7g"]
 [ext_resource type="Texture2D" uid="uid://bbestt7tpx86h" path="res://assets/World3D/Resto_Del_Mapa/MapaCompleto_trash_1.png" id="50_n6lbj"]
 [ext_resource type="Texture2D" uid="uid://pjlc62sbsfu1" path="res://assets/World3D/Resto_Del_Mapa/MapaCompleto_vending_machine_1.png" id="51_1lrmb"]
 [ext_resource type="Texture2D" uid="uid://dsp4ys3m3x35l" path="res://assets/World3D/Resto_Del_Mapa/MapaCompleto_stone_1.png" id="52_ud4jv"]
@@ -6286,46 +6285,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7vj15")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wn1gm"]
-resource_name = "power_supply_1.001"
-cull_mode = 2
-albedo_texture = ExtResource("49_xsh7g")
-texture_filter = 2
-texture_repeat = false
-metadata/_gltf_primary_texture_coord = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_tb08l"]
-_surfaces = [{
-"aabb": AABB(-0.13243243, -0.12644492, -0.15400006, 0.26486486, 0.24544498, 0.15400006),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEAAgABAAQAAwAEAAEAAgAFAAAABQADAAAAAgAEAAYAAgAGAAUAAwAHAAQABgAEAAcABQAHAAMABgAHAAUA"),
-"name": "power_supply_1.001",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAP//AAAAAP7/AAAAAAAA/////wAAAAAAAAAAAAD+//7/AAAAAP//AAD//wAA////////AAD+/wAAAAAAAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_nxhyo"]
-resource_name = "MapaCompleto_power_supply_1"
-_surfaces = [{
-"aabb": AABB(-0.13243243, -0.12644492, -0.15400006, 0.26486486, 0.24544498, 0.15400006),
-"attribute_data": PackedByteArray("//9y0v9/Wbf/f3LS//9Zt///rJv/f/9//3+sm/7//3//f1m3//8Ym///Wbf/fxib/39y0v//Wbf//3LS/39Zt/9/BtP//////3//////BtP/f/////8G0/9/BtP+//7/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_wn1gm"),
-"name": "power_supply_1.001",
-"primitive": 3,
-"uv_scale": Vector4(2, 2, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("AAAAAP//qioAAP7/AACqKgAA/////6oqAAAAAAAAqir//wAA////PwAAAAAAAP8/AAAAAP///z/+/wAAAAD/PwAA//////+//v/+/wAA/7//////////vwAA/v8AAP+/////////VNX+/wAAAABU1f//AAD//1TV/v/+/wAAVNUAAP////8AgP//AAD//wCAAAAAAP//AID///////8AgAAAAAAAAAAA/v/+/wAAAAAAAP7/AAAAAP7/AAAAAAAAVFWqqlRVqqpUVaqqVFWqqgAA/38AAP9/AAD/fwAA/3////9/////f////3////9/qqpUVaqqVFWqqlRVqqpUVf9/////f////3////9////+//9//v//f/7//3////9/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_tb08l")
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_why16"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_1uvxh"]
@@ -9414,10 +9373,6 @@ mesh = SubResource("ArrayMesh_w3dn2")
 [node name="table_large_2_Cam9" type="MeshInstance3D" parent="." unique_id=1210048397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.4705, -0.762926, -2.35616)
 mesh = SubResource("ArrayMesh_lvf0t")
-
-[node name="power_supply_1" type="MeshInstance3D" parent="." unique_id=1502368064]
-transform = Transform3D(0.48565763, -1.9485857, 0, 0, 0, -1.0522375, 1.9485857, 0.48565763, 0, -3.646852, 0.16130002, 0.65974426)
-mesh = SubResource("ArrayMesh_nxhyo")
 
 [node name="Silla6_007" type="MeshInstance3D" parent="." unique_id=1248154245]
 transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
