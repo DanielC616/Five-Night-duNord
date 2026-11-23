@@ -866,16 +866,75 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, -1.0729673, 0)
 [node name="Camera3D" type="Camera3D" parent="Animatronics/Pizza/JumpscareRig" unique_id=737187736]
 transform = Transform3D(-0.16833976, 0, -0.98572904, 0, 1, 0, 0.98572904, 0, -0.16833976, 0, 0, 0)
 
-[node name="AnimatronicPose" type="Node3D" parent="Animatronics/Pizza" unique_id=732393949]
-transform = Transform3D(0.18153898, 0, 0.9833838, 0, 1, 0, -0.9833838, 0, 0.18153898, -3.3701549, 0, -0.72378993)
+[node name="Cam_01" type="Node3D" parent="Animatronics/Pizza" unique_id=732393949]
+transform = Transform3D(0.08711618, 0, -0.74492335, 0, 0.7500001, 0, 0.74492335, 0, 0.08711618, 34.311466, 1.159024, -37.408245)
 script = ExtResource("47_0du4q")
-id = 14
 metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 
-[node name="PizzaAnimatronic" parent="Animatronics/Pizza/AnimatronicPose" unique_id=538089666 instance=ExtResource("44_fsw4j")]
+[node name="PizzaAnimatronic" parent="Animatronics/Pizza/Cam_01" unique_id=538089666 instance=ExtResource("44_fsw4j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42471123, 0, -1.5798211)
 
-[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Pizza/AnimatronicPose/PizzaAnimatronic" unique_id=1408653799]
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Pizza/Cam_01/PizzaAnimatronic" unique_id=1408653799]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+
+[node name="Cam_2A" type="Node3D" parent="Animatronics/Pizza" unique_id=866156614]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -7.513867, 1.2439213, -30.814676)
+script = ExtResource("47_0du4q")
+id = 1
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PizzaAnimatronic" parent="Animatronics/Pizza/Cam_2A" unique_id=1215906465 instance=ExtResource("44_fsw4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, -1.0729673, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Pizza/Cam_2A/PizzaAnimatronic" unique_id=1752024598]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+
+[node name="Cam_3A" type="Node3D" parent="Animatronics/Pizza" unique_id=1532716647]
+transform = Transform3D(-0.74339384, 0, 0.099325135, 0, 0.74999994, 0, -0.099325135, 0, -0.74339384, -3.637392, 1.5317471, -16.593302)
+script = ExtResource("47_0du4q")
+id = 3
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PizzaAnimatronic" parent="Animatronics/Pizza/Cam_3A" unique_id=1125070952 instance=ExtResource("44_fsw4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.188002, -1.0729673, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Pizza/Cam_3A/PizzaAnimatronic" unique_id=1743996192]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+
+[node name="Cam_3B" type="Node3D" parent="Animatronics/Pizza" unique_id=493455339]
+transform = Transform3D(-0.05475013, 0, 0.9985001, 0, 1, 0, -0.9985001, 0, -0.05475013, -6.9406853, 1.7261311, -2.2993846)
+script = ExtResource("47_0du4q")
+id = 4
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PizzaAnimatronic" parent="Animatronics/Pizza/Cam_3B" unique_id=1380487400 instance=ExtResource("44_fsw4j")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 5.188002, -1.0729673, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Pizza/Cam_3B/PizzaAnimatronic" unique_id=979439286]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+
+[node name="Cam_07" type="Node3D" parent="Animatronics/Pizza" unique_id=1490277870]
+transform = Transform3D(0.9200923, 0, 0.39170158, 0, 1, 0, -0.39170158, 0, 0.9200923, -21.46593, 1.7451563, -28.226639)
+script = ExtResource("47_0du4q")
+id = 9
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PizzaAnimatronic" parent="Animatronics/Pizza/Cam_07" unique_id=112979602 instance=ExtResource("44_fsw4j")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 5.188002, -1.0729673, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Pizza/Cam_07/PizzaAnimatronic" unique_id=1955359599]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+
+[node name="Left_Door" type="Node3D" parent="Animatronics/Pizza" unique_id=66266126]
+transform = Transform3D(-0.073903635, 0, 0.9972654, 0, 1, 0, -0.9972654, 0, -0.073903635, -4.588333, 1.8203225, 1.6002434)
+script = ExtResource("47_0du4q")
+id = 13
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PizzaAnimatronic" parent="Animatronics/Pizza/Left_Door" unique_id=350568225 instance=ExtResource("44_fsw4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.846149, -1.0729673, 0)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Pizza/Left_Door/PizzaAnimatronic" unique_id=87198256]
 "libraries/zombie attack" = ExtResource("43_dkcnw")
 
 [node name="LinoBlackout" type="Node" parent="Animatronics" unique_id=791257678 node_paths=PackedStringArray("music_player", "eye_light", "move_timer", "jumpscare_rig")]
