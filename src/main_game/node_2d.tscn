@@ -75,3 +75,6 @@ text = "5th Night"
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1051379479]
 stream = ExtResource("4_2nu2l")
 autoplay = true
+
+[connection signal="pressed" from="CanvasLayer/6th_Night" to="." method="_on_sixth_night_pressed"]
+[connection signal="pressed" from="CanvasLayer/5th_Night" to="." method="_on_fifth_night_pressed"]

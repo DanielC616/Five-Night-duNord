@@ -1,3 +1,33 @@
 [gd_scene format=3 uid="uid://b0g1ntuh0tkih"]
 
+[ext_resource type="Script" uid="uid://bmhn8sw5evxl2" path="res://src/levels2D/final_victory.gd" id="1_pkf8q"]
+[ext_resource type="Texture2D" uid="uid://bckx00edp1ygv" path="res://assets/ui/final_final.png" id="2_p57lp"]
+[ext_resource type="AudioStream" uid="uid://5nbxniw61blc" path="res://assets/audio/music/Ambientacion_Minijuego_2.ogg" id="3_qkkcg"]
+
 [node name="FinalVictory" type="Node2D" unique_id=724927041]
+script = ExtResource("1_pkf8q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1481527814]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1099706277]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="FinalFinal" type="Sprite2D" parent="CanvasLayer" unique_id=455443652]
+position = Vector2(568.875, 325.75)
+scale = Vector2(0.6685484, 0.73018646)
+texture = ExtResource("2_p57lp")
+
+[node name="Timer" type="Timer" parent="." unique_id=1235986365]
+wait_time = 8.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=162825736]
+stream = ExtResource("3_qkkcg")
+autoplay = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

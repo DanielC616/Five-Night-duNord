@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://dctg8lle45011"]
 
+[ext_resource type="Script" uid="uid://nk7tl1rirguw" path="res://src/levels2D/victory_screen.gd" id="1_ehna3"]
+[ext_resource type="Texture2D" uid="uid://crnk6gt64c7ox" path="res://assets/ui/Final_5ta_Noche.jpg" id="2_8a8ig"]
+[ext_resource type="AudioStream" uid="uid://dsowmewlcqrk4" path="res://assets/audio/music/Ambientacion_Minijuego_1.ogg" id="3_8a8ig"]
+
 [node name="Victory_Screen" type="Node2D" unique_id=1500700532]
+script = ExtResource("1_ehna3")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2107384265]
 
@@ -11,3 +16,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Final5TaNoche" type="Sprite2D" parent="CanvasLayer" unique_id=880025228]
+position = Vector2(571.5, 318.75003)
+scale = Vector2(0.5484374, 0.58564824)
+texture = ExtResource("2_8a8ig")
+
+[node name="Timer" type="Timer" parent="." unique_id=220230364]
+wait_time = 8.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1082241541]
+stream = ExtResource("3_8a8ig")
+autoplay = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

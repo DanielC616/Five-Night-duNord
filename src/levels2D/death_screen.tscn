@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://iowwr44itxfn"]
+
+[ext_resource type="Script" uid="uid://2k7v65kutfhh" path="res://death_screen.gd" id="1_t35nv"]
+[ext_resource type="Texture2D" uid="uid://dotgcgq2ns00o" path="res://assets/ui/DeathScreen_exported.png" id="2_7xy1y"]
+[ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="3_w01tk"]
+[ext_resource type="AudioStream" uid="uid://dcxegyx3gl6d1" path="res://assets/audio/background/Creditos.ogg" id="4_suxwb"]
+
+[node name="Node2D" type="Node2D" unique_id=1109157054]
+script = ExtResource("1_t35nv")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=294900956]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1341009844]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DeathScreenExported" type="Sprite2D" parent="CanvasLayer" unique_id=2117913244]
+position = Vector2(596, 317.00003)
+scale = Vector2(6.344017, 4.84375)
+texture = ExtResource("2_7xy1y")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1081204256]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_w01tk")
+theme_override_font_sizes/font_size = 64
+text = "YOU DIED"
+
+[node name="Timer" type="Timer" parent="." unique_id=1792335583]
+wait_time = 5.0
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1042951086]
+stream = ExtResource("4_suxwb")
