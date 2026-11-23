@@ -413,7 +413,6 @@ location = 15
 script = ExtResource("5_7fgjg")
 door = NodePath("..")
 power = NodePath("../../../../GameSystems/PowerSystem")
-stacks = 50
 metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
 
 [node name="Left_Door" parent="Temporary_Gameplay_Holder/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
@@ -424,7 +423,6 @@ location = 14
 script = ExtResource("5_7fgjg")
 door = NodePath("..")
 power = NodePath("../../../../GameSystems/PowerSystem")
-stacks = 30
 metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
 
 [node name="StingerTriggers" type="Node" parent="Temporary_Gameplay_Holder" unique_id=109854600]
@@ -837,6 +835,7 @@ office = NodePath("../../GameSystems/OfficeManager")
 monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
 grace_timer = NodePath("GraceTimer")
 kill_timer = NodePath("KillTimer")
+animatronic_id = "pizza"
 move_timer = NodePath("MoveTimer")
 jumpscare_rig = NodePath("JumpscareRig")
 metadata/_custom_type_script = "uid://cunbcsuqkrrht"
@@ -932,6 +931,7 @@ kill_timer = NodePath("KillTimer")
 flashlight = NodePath("../../player_3D/head/FlashLightController")
 light_zone = NodePath("../../Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone")
 camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
+animatronic_id = "paco"
 move_timer = NodePath("MoveTimer")
 jumpscare_rig = NodePath("../Pizza/JumpscareRig")
 
@@ -957,6 +957,7 @@ metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 script = ExtResource("52_pyvts")
 kill_timer = NodePath("KillTimer")
 dice_ui = NodePath("../../UI/DiceRollUI")
+animatronic_id = "pimenton"
 move_timer = NodePath("MovementTimer")
 jumpscare_rig = NodePath("../Pizza/JumpscareRig")
 
@@ -977,6 +978,7 @@ flashlight = NodePath("../../player_3D/head/FlashLightController")
 light_zone = NodePath("../../Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone")
 camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
 dice_ui = NodePath("../../UI/DiceRollUI")
+animatronic_id = "lino"
 move_timer = NodePath("MoveTimer")
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/Lino" unique_id=2124504771]
