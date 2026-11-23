@@ -21,8 +21,8 @@ var _disabled:bool = false
 var _in_burst:bool = false
 
 var normal_energy:float = 4.0
-var shine_energy:float = 10.0
-var burst_energy:float = 8.0
+var shine_energy:float = 16.0
+var burst_energy:float = 16.0
 var _default_spot_range:float = 10.0
 
 var is_on:bool:
