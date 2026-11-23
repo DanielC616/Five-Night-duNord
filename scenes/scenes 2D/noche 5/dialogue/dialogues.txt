@@ -1,11 +1,11 @@
-linux base|Hoy se celebra la segunda edición de la Feria Gamer, una idea que nacío de la nada por una de las docentes del Departamento de Ingeniería de Sistemas de la universidad.|background1
-linux base|Y aunque se supone que es un espacio para compartir y que valoren nuestros logros, se siente como una carga extra en el semestre.|background1
-linux base|Desafortunadamente para mí, aunque en ojos de otros fuí afortunado, mi proyecto no alcanzó el mínimo para que fuera apto de presentarlo.|background1
-linux base| Debido a esto, me seleccionaron para ser quien se pusiera un traje prototipo estilo botarga de la mascota de Sistemas: Lino. Hablando del traje… parece ser que acaba de llegar quién me ayudará con todo esto.|background1
+linux base|(Hoy se celebra la segunda edición de la Feria Gamer, una idea que nacío de la nada por una de las docentes del Departamento de Ingeniería de Sistemas de la universidad.)|background1
+linux base|(Y aunque se supone que es un espacio para compartir y que valoren nuestros logros, se siente como una carga extra en el semestre.)|background1
+linux base|(Desafortunadamente para mí, aunque en ojos de otros fuí afortunado, mi proyecto no alcanzó el mínimo para que fuera apto de presentarlo.)|background1
+linux base| (Debido a esto, me seleccionaron para ser quien se pusiera un traje prototipo estilo botarga de la mascota de Sistemas: Lino. Hablando del traje… parece ser que acaba de llegar quién me ayudará con todo esto.)|background1
 guardia|Oye! Eres el chico que se pondrá el traje, verdad? Tranquilo hermano, te ayudaré a ponerlo, y con todo lo demás. Vamos pa’ la parte trasera.|background1
 linux base|Ah sí, dale… ¿Me recuerdas dónde está la parte trasera?|background1
-linux embarrased|La parte trasera estaba más lejos de lo que pensaba, de hecho. Tuvimos que salir del coliseo y pasar por una ruta para llegar al Terrasse que, incluso con mis cinco semestres en la espalda, no conocía.|background3
-linux embarrased|En el restaurante sí que había una habitación trasera, donde él me ayudó con el traje y me dio algunas indicaciones de como actuar y en qué partes pasar más. El tipo no parecía alguien malo o desagradable, aunque muy relajado para mi gusto.|background3
+linux embarrased|(La parte trasera estaba más lejos de lo que pensaba, de hecho. Tuvimos que salir del coliseo y pasar por una ruta para llegar al Terrasse que, incluso con mis cinco semestres en la espalda, no conocía.)|background3
+linux embarrased|(En el restaurante sí que había una habitación trasera, donde él me ayudó con el traje y me dio algunas indicaciones de como actuar y en qué partes pasar más. El tipo no parecía alguien malo o desagradable, aunque muy relajado para mi gusto.)|background3
 tux bueno| Entonces, eso sería todo?|background3
 guardia|Claro, hermano. Solo sigue todo lo que te dije y te irá bien… pon tu mejor actitud, no tiembles tanto, y todo fluirá naturalmente. Además, a las chicas les gusta los hombres que no les importa humillarse.|background3
 tux bueno|Lo que tu digas, “hermano”.|background3

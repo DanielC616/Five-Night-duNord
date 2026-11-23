@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bkeyuj5gma424"
+path="res://.godot/imported/8bit-loop-120bpm.wav-d839628a96283f9cba11e4e9a86a1088.sample"
+
+[deps]
+
+source_file="res://scenes/scenes 2D/noche 5/music/8bit-loop-120bpm.wav"
+dest_files=["res://.godot/imported/8bit-loop-120bpm.wav-d839628a96283f9cba11e4e9a86a1088.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

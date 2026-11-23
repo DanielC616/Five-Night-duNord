@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b0n3yev4ktdrd"
+path="res://.godot/imported/super_retro_game_ost_1_dirty.ogg-9a07260365052464495f0995c33c230a.oggvorbisstr"
+
+[deps]
+
+source_file="res://scenes/scenes 2D/noche 1 mejorado/music/super_retro_game_ost_1_dirty.ogg"
+dest_files=["res://.godot/imported/super_retro_game_ost_1_dirty.ogg-9a07260365052464495f0995c33c230a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
