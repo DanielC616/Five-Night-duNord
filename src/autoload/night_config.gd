@@ -45,3 +45,16 @@ const PASSIVE_DRAIN_TIME := {
 
 func get_passive_drain_time(night:int) -> float:
 	return PASSIVE_DRAIN_TIME.get(night,4.0)
+
+
+const PHONE_CALLS := {
+	1: "res://assets/audio/phone calls/Night 1.ogg",
+	2: "res://assets/audio/phone calls/Night 2.ogg",
+	3: "res://assets/audio/phone calls/Night 3.ogg",
+	4: "res://assets/audio/phone calls/Night 4.ogg",
+	5: "res://assets/audio/phone calls/Night 5.ogg"
+	# nights without a call just have no entry
+}
+
+func get_phone_call(night: int) -> String:
+	return PHONE_CALLS.get(night, "")

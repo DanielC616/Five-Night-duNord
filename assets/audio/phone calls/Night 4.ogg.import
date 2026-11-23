@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dka3aroink5i3"
+path="res://.godot/imported/Night 4.ogg-a46026beb82df559c3d841e9297ae127.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/phone calls/Night 4.ogg"
+dest_files=["res://.godot/imported/Night 4.ogg-a46026beb82df559c3d841e9297ae127.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
