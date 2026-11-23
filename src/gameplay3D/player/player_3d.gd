@@ -42,8 +42,7 @@ func _physics_process(delta: float) -> void:
 func _input(_event: InputEvent) -> void:
 	#if Input.is_action_just_pressed("Jump") and is_on_floor():
 	#	velocity.y = JUMP_VELOCITY
-	if Input.is_action_just_pressed("quit"):
-		get_tree().quit()
+
 	if Input.is_action_just_pressed("FlashLight_Button"):
 		flash_light_controller.toggle_flashlight()
 	if Input.is_action_just_pressed("Flashlight_flash"):
