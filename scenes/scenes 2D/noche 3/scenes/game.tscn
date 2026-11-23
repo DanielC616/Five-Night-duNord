@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://clrh3450wvm28" path="res://scenes/scenes 2D/noche 3/scenes/game.gd" id="1_3bh6l"]
 [ext_resource type="PackedScene" uid="uid://c1r13f4mphpot" path="res://scenes/scenes 2D/noche 3/scenes/player.tscn" id="1_8lbrc"]
 [ext_resource type="PackedScene" uid="uid://rad47ymcft5e" path="res://scenes/scenes 2D/noche 3/scenes/enemy.tscn" id="2_2tikk"]
+[ext_resource type="Shader" uid="uid://d03iabukwqhg" path="res://assets/shaders/CombinedShader.gdshader" id="2_et1ro"]
 [ext_resource type="PackedScene" uid="uid://drvcpnf2pxs2f" path="res://scenes/scenes 2D/noche 3/scenes/bullet.tscn" id="4_jfobn"]
 [ext_resource type="Texture2D" uid="uid://1agj4t80bnuf" path="res://scenes/scenes 2D/noche 3/Assets/tileset_B.png" id="4_pakij"]
 [ext_resource type="PackedScene" uid="uid://b0bpf1jicrvfn" path="res://scenes/scenes 2D/noche 3/scenes/map.tscn" id="4_ysptp"]
 [ext_resource type="Script" uid="uid://qquxq2kne24y" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/score_manager.gd" id="5_yucyl"]
 [ext_resource type="Script" uid="uid://chgdh5q7tmbrl" path="res://scenes/scenes 2D/noche 3/scenes/enemy_spawner.gd" id="6_0q0nr"]
-[ext_resource type="Shader" uid="uid://bg5d8qf65llgt" path="res://assets/shaders/crtShader.gdshader" id="8_b1xgj"]
 [ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="8_i3wwe"]
 [ext_resource type="Script" uid="uid://cqyorxiltmkud" path="res://scenes/scenes 2D/noche 3/scenes/timer.gd" id="9_fall2"]
 [ext_resource type="Script" uid="uid://dmnw23juk62vc" path="res://scenes/scenes 2D/noche 3/scenes/areas_manager.gd" id="10_gwpsx"]
@@ -20,7 +20,7 @@ viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ga66r"]
 resource_local_to_scene = true
-shader = ExtResource("8_b1xgj")
+shader = ExtResource("2_et1ro")
 shader_parameter/tex = SubResource("ViewportTexture_ftgux")
 shader_parameter/mask_type = 1
 shader_parameter/curve = 0.2550000121125
@@ -31,6 +31,8 @@ shader_parameter/scanline_brightness = 1.0
 shader_parameter/min_scanline_thickness = 0.5
 shader_parameter/aspect = 0.75
 shader_parameter/wobble_strength = 0.0
+shader_parameter/colorblind_mode = 3
+shader_parameter/colorblind_strength = 1.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i3wwe"]
 texture = ExtResource("4_pakij")

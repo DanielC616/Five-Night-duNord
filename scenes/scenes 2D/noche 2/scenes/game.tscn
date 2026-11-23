@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bley23x3w8x0d" path="res://scenes/scenes 2D/noche 2/assets/mvmz/tileset_C.png" id="1_20jol"]
 [ext_resource type="Script" uid="uid://bfn142k486vrn" path="res://scenes/scenes 2D/noche 2/scenes/game.gd" id="1_pluph"]
-[ext_resource type="Shader" uid="uid://bg5d8qf65llgt" path="res://assets/shaders/crtShader.gdshader" id="2_mvy6d"]
+[ext_resource type="Shader" uid="uid://d03iabukwqhg" path="res://assets/shaders/CombinedShader.gdshader" id="2_gvf0q"]
 [ext_resource type="Texture2D" uid="uid://srx37libbwoj" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/mvmz/tileset_C.png" id="2_vmvov"]
 [ext_resource type="Texture2D" uid="uid://dnqvg5fiwxttx" path="res://scenes/scenes 2D/noche 2/assets/mvmz/tileset_D.png" id="3_1awyt"]
 [ext_resource type="PackedScene" uid="uid://b2mrn0e4jsir5" path="res://scenes/scenes 2D/noche 2/scenes/background.tscn" id="4_vmvov"]
@@ -25,7 +25,7 @@ viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ga66r"]
 resource_local_to_scene = true
-shader = ExtResource("2_mvy6d")
+shader = ExtResource("2_gvf0q")
 shader_parameter/tex = SubResource("ViewportTexture_2epl7")
 shader_parameter/mask_type = 1
 shader_parameter/curve = 0.2750000130625
@@ -36,6 +36,8 @@ shader_parameter/scanline_brightness = 1.0
 shader_parameter/min_scanline_thickness = 0.5
 shader_parameter/aspect = 0.75
 shader_parameter/wobble_strength = 0.0
+shader_parameter/colorblind_mode = 3
+shader_parameter/colorblind_strength = 1.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cd0lw"]
 texture = ExtResource("1_20jol")

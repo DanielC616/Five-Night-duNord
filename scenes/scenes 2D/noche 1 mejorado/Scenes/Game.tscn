@@ -22,8 +22,8 @@
 [ext_resource type="Texture2D" uid="uid://vjrlhtrcoxl6" path="res://scenes/scenes 2D/noche 2/assets/Sprites/tileset_B.png" id="22_e3jta"]
 [ext_resource type="PackedScene" uid="uid://b548vhvte0t2v" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/square.tscn" id="22_xfeyn"]
 [ext_resource type="PackedScene" uid="uid://bqd6dxibm5xmn" path="res://scenes/scenes 2D/noche 1 mejorado/Scenes/debuff_overlay.tscn" id="23_e3jta"]
+[ext_resource type="Shader" uid="uid://d03iabukwqhg" path="res://assets/shaders/CombinedShader.gdshader" id="23_xfeyn"]
 [ext_resource type="AudioStream" uid="uid://b0n3yev4ktdrd" path="res://scenes/scenes 2D/noche 1 mejorado/music/super_retro_game_ost_1_dirty.ogg" id="24_5d6ot"]
-[ext_resource type="Shader" uid="uid://bg5d8qf65llgt" path="res://assets/shaders/crtShader.gdshader" id="24_xfeyn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mpb2c"]
 texture = ExtResource("5_7qs7c")
@@ -6277,7 +6277,7 @@ viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mrjva"]
 resource_local_to_scene = true
-shader = ExtResource("24_xfeyn")
+shader = ExtResource("23_xfeyn")
 shader_parameter/tex = SubResource("ViewportTexture_5fpi0")
 shader_parameter/mask_type = 1
 shader_parameter/curve = 0.3550000168625
@@ -6288,6 +6288,8 @@ shader_parameter/scanline_brightness = 1.0
 shader_parameter/min_scanline_thickness = 0.5
 shader_parameter/aspect = 0.750000011875
 shader_parameter/wobble_strength = 0.0
+shader_parameter/colorblind_mode = 3
+shader_parameter/colorblind_strength = 1.0
 
 [node name="Game" type="Control" unique_id=2122449697]
 layout_mode = 3
