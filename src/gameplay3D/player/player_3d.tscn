@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c78prhorxgrd3" path="res://src/gameplay3D/player/player_interact.gd" id="3_v7w0p"]
 [ext_resource type="PackedScene" uid="uid://bgq18p6plhpg3" path="res://src/gameplay3D/player/flash_light_controller.tscn" id="4_3uc31"]
 [ext_resource type="Shader" uid="uid://dsh4flk3vi521" path="res://assets/materials_3D/attempt3.gdshader" id="4_b7kje"]
+[ext_resource type="Texture2D" uid="uid://ug7dmmo36l2v" path="res://assets/ui/crosshair_38.png" id="6_kb5f5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jlijp"]
 height = 1.8
@@ -51,3 +52,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=566984537]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("6_kb5f5")

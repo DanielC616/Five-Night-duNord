@@ -2366,44 +2366,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_hbdsn")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22lod"]
-resource_name = "Material.090"
-cull_mode = 2
-albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
-roughness = 0.5
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_74pul"]
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"format": 34896613377,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
-"name": "Material.090",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
-}]
-blend_shape_mode = 0
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_fsw1i"]
-resource_name = "MapaCompleto_Cube_001"
-_surfaces = [{
-"aabb": AABB(-1, -1, -1, 2, 2, 2),
-"attribute_data": PackedByteArray("/5//f//f/z//3/9//5//P/9f/z//nwAA/5//P/9fAAD/X////5//v/+f////X/+//x//f/9f/z//X/9//x//P/9f/3//n/8//5//f/9f/z//X/+//5//f/+f/7//X/9/"),
-"format": 34896613399,
-"index_count": 36,
-"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_22lod"),
-"name": "Material.090",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 24,
-"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_74pul")
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xqpmd"]
 resource_name = "Material.052"
 cull_mode = 2
@@ -9166,10 +9128,6 @@ mesh = SubResource("ArrayMesh_rl6ha")
 transform = Transform3D(-9.403483e-05, 4.4999924, 1.1546644e-05, 7.615295e-05, -1.931246e-05, 1.6135784, 0.050001204, 0.008462946, -0.0024574941, -20.752695, 0.81843114, 13.846982)
 mesh = SubResource("ArrayMesh_qneud")
 
-[node name="Humano 1_1" type="MeshInstance3D" parent="." unique_id=400244807]
-transform = Transform3D(0.25, 0, 0, 0, 0.9, 0, 0, 0, 0.25, -1.0516804, 0, 0)
-mesh = SubResource("ArrayMesh_fsw1i")
-
 [node name="ParedDerLargaCam9" type="MeshInstance3D" parent="." unique_id=1828603307]
 transform = Transform3D(-9.4035444e-05, 7.56622, 1.154648e-05, 7.615196e-05, -3.2471336e-05, 1.6135784, 0.05000153, 0.01422947, -0.0024574462, -56.365288, 0.818431, 10.016185)
 mesh = SubResource("ArrayMesh_a74f5")
@@ -9350,7 +9308,7 @@ transform = Transform3D(-1.4060348e-07, 0, 1.1794673, 0, 1.1794672, 0, -1.179467
 mesh = SubResource("ArrayMesh_hatf7")
 
 [node name="Silla5" type="MeshInstance3D" parent="." unique_id=1585265131]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_2bk5d")
 
 [node name="Sillas_Cam7" type="MeshInstance3D" parent="." unique_id=398365802]
@@ -9374,11 +9332,11 @@ transform = Transform3D(-1.1920929e-07, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 
 mesh = SubResource("ArrayMesh_vewny")
 
 [node name="Silla6" type="MeshInstance3D" parent="." unique_id=1431783764]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_60rk7")
 
 [node name="Silla6_001" type="MeshInstance3D" parent="." unique_id=756211784]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_pwmcv")
 
 [node name="pcb_5" type="MeshInstance3D" parent="." unique_id=396874781]
@@ -9386,19 +9344,19 @@ transform = Transform3D(0.8191521, -0.5735764, 5.9604645e-08, 0, -1.1920929e-07,
 mesh = SubResource("ArrayMesh_j5uvb")
 
 [node name="Silla6_002" type="MeshInstance3D" parent="." unique_id=1683804201]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_obybr")
 
 [node name="Silla6_003" type="MeshInstance3D" parent="." unique_id=400075010]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_1xmii")
 
 [node name="Silla6_005" type="MeshInstance3D" parent="." unique_id=575596770]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_dshue")
 
 [node name="Silla6_006" type="MeshInstance3D" parent="." unique_id=272401397]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_dxjw2")
 
 [node name="sofa_4_3_003" type="MeshInstance3D" parent="." unique_id=1104908508]
@@ -9406,15 +9364,15 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -32.069492, -0.79758817, 10
 mesh = SubResource("ArrayMesh_ekupm")
 
 [node name="Silla6_009" type="MeshInstance3D" parent="." unique_id=1317027417]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_2wh4t")
 
 [node name="Silla6_010" type="MeshInstance3D" parent="." unique_id=2057575190]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_3a75w")
 
 [node name="Silla6_011" type="MeshInstance3D" parent="." unique_id=1817091826]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_0hcbq")
 
 [node name="StageCam1" type="MeshInstance3D" parent="." unique_id=1335492869]
@@ -9462,7 +9420,7 @@ transform = Transform3D(0.48565763, -1.9485857, 0, 0, 0, -1.0522375, 1.9485857, 
 mesh = SubResource("ArrayMesh_nxhyo")
 
 [node name="Silla6_007" type="MeshInstance3D" parent="." unique_id=1248154245]
-transform = Transform3D(-0.26229993, 0, -0.00093076885, 0, 0.01419124, 0, 0.0014480237, 0, -0.16860263, -9.343136, -0.24164319, -13.2227745)
+transform = Transform3D(-0.26229993, 0, -0.0009307794, 0, 0.01419124, 0, 0.00144804, 0, -0.16860262, -9.343136, -0.24164319, -13.2227745)
 mesh = SubResource("ArrayMesh_uqm3y")
 
 [node name="Techo_001" type="MeshInstance3D" parent="." unique_id=705226482]
@@ -9530,7 +9488,6 @@ mesh = SubResource("ArrayMesh_7akvw")
 
 [node name="TechoI" type="MeshInstance3D" parent="." unique_id=1869706016]
 transform = Transform3D(12.95, 0, 0, 0, 0.2085, 0, 0, 0, 10.1, -20.742, 2.640135, 0.082277)
-visible = false
 mesh = SubResource("ArrayMesh_57io6")
 
 [node name="table_large_2_2_003" type="MeshInstance3D" parent="." unique_id=1941788740]

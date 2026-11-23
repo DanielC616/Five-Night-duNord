@@ -93,7 +93,7 @@ func _get_step_sound_db_distance() -> float:
 		CameraID.Id.CAM_09, CameraID.Id.CAM_10, CameraID.Id.CAM_11:
 			return -18.0
 		CameraID.Id.CAM_01, CameraID.Id.CAM_2A, CameraID.Id.CAM_2B, \
-		CameraID.Id.CAM_08, CameraID.Id.CAM_07, CameraID.Id.CAM_3A, \
+		CameraID.Id.CAM_07, CameraID.Id.CAM_3A, \
 		CameraID.Id.CAM_4A, CameraID.Id.CAM_05:
 			return -14.0
 		CameraID.Id.CAM_3B, CameraID.Id.CAM_4B, CameraID.Id.CAM_06:
