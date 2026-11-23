@@ -7,6 +7,7 @@ var dialogues := DialogueList.new()
 @onready var label: Label = $Dialogue
 
 func _ready() -> void:
+	$"../AudioStreamPlayer".play()
 	dialogues.load_from_file("res://scenes/scenes 2D/noche 5/dialogue/dialogues.txt")
 	print("head: ", dialogues.head)
 	print("current: ", dialogues.current)
@@ -32,3 +33,7 @@ func show_current() -> void:
 	background.texture = BackgroundType.BACKGROUNDS[node.background]
 	sprite.texture = SpriteType.TEXTURES[node.sprite]
 	label.text = node.dialogue
+
+
+func _on_audio_stream_player_finished() -> void:
+	$"../AudioStreamPlayer".play()

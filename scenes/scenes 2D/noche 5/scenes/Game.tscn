@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dgdyqwn4bjv34" path="res://scenes/scenes 2D/noche 5/scenes/dialogue_box.gd" id="3_0vsp1"]
 [ext_resource type="FontFile" uid="uid://bxkjel37jsnh6" path="res://assets/fonts/Pixeled.ttf" id="4_7lg4b"]
 [ext_resource type="Texture2D" uid="uid://bkh1hrqrgfhpt" path="res://scenes/scenes 2D/noche 5/assets/Dialogue Box.png" id="5_6xqqv"]
+[ext_resource type="AudioStream" uid="uid://bkeyuj5gma424" path="res://scenes/scenes 2D/noche 5/music/8bit-loop-120bpm.wav" id="6_ngjfp"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_mrjva"]
 viewport_path = NodePath("SubViewport")
@@ -82,3 +83,11 @@ scale = Vector2(1, 0.8)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_7lg4b")
 autowrap_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1232482215]
+stream = ExtResource("6_ngjfp")
+pitch_scale = 0.46
+autoplay = true
+mix_target = 1
+
+[connection signal="finished" from="AudioStreamPlayer" to="DialogueBox" method="_on_audio_stream_player_finished"]
