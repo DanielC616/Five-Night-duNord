@@ -1091,6 +1091,85 @@ one_shot = true
 [node name="GraceTimer" type="Timer" parent="Animatronics/Lino" unique_id=1619537638]
 one_shot = true
 
+[node name="HotDog" type="Node" parent="Animatronics" unique_id=354898434 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "jumpscare_rig")]
+script = ExtResource("69_8v2he")
+office = NodePath("../../GameSystems/OfficeManager")
+monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
+grace_timer = NodePath("GraceTimer")
+kill_timer = NodePath("KillTimer")
+animatronic_id = "hotdog"
+move_timer = NodePath("MoveTimer")
+jumpscare_rig = NodePath("../Pizza/JumpscareRig")
+
+[node name="GraceTimer" type="Timer" parent="Animatronics/HotDog" unique_id=1279095356]
+
+[node name="MoveTimer" type="Timer" parent="Animatronics/HotDog" unique_id=888564267]
+wait_time = 5.0
+
+[node name="KillTimer" type="Timer" parent="Animatronics/HotDog" unique_id=2005858168]
+
+[node name="Cam_01" type="Node3D" parent="Animatronics/HotDog" unique_id=660242781]
+transform = Transform3D(0.9690738, 0, -0.24677125, 0, 1, 0, 0.24677125, 0, 0.9690738, 35.454746, 4.1054096, -35.355537)
+script = ExtResource("47_0du4q")
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="HotDogRigged" parent="Animatronics/HotDog/Cam_01" unique_id=687632439 instance=ExtResource("70_tgoun")]
+transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -2.9343185, 0.49422455)
+
+[node name="Cam_2B" type="Node3D" parent="Animatronics/HotDog" unique_id=2135514611]
+transform = Transform3D(-0.9551624, 0, 0.29608253, 0, 1, 0, -0.29608253, 0, -0.9551624, 2.8105392, 1.9009631, -30.488447)
+script = ExtResource("47_0du4q")
+id = 2
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="HotDogRigged" parent="Animatronics/HotDog/Cam_2B" unique_id=1257636561 instance=ExtResource("70_tgoun")]
+transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
+
+[node name="Cam_4A" type="Node3D" parent="Animatronics/HotDog" unique_id=161234361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.535556, 1.9507234, -17.463163)
+script = ExtResource("47_0du4q")
+id = 5
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="HotDogRigged" parent="Animatronics/HotDog/Cam_4A" unique_id=1989773256 instance=ExtResource("70_tgoun")]
+transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
+
+[node name="Cam_05" type="Node3D" parent="Animatronics/HotDog" unique_id=1910078330]
+transform = Transform3D(0.2910317, 0, 0.9567134, 0, 1, 0, -0.9567134, 0, 0.2910317, 14.294129, 1.9042467, -26.257605)
+script = ExtResource("47_0du4q")
+id = 7
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="HotDogRigged" parent="Animatronics/HotDog/Cam_05" unique_id=829624443 instance=ExtResource("70_tgoun")]
+transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
+
+[node name="Cam_06" type="Node3D" parent="Animatronics/HotDog" unique_id=1544198074]
+transform = Transform3D(-0.7497058, 0, 0.6617714, 0, 1, 0, -0.6617714, 0, -0.7497058, 13.586239, 1.9327285, -7.952938)
+script = ExtResource("47_0du4q")
+id = 8
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="HotDogRigged" parent="Animatronics/HotDog/Cam_06" unique_id=1359651085 instance=ExtResource("70_tgoun")]
+transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
+
+[node name="Cam_4B" type="Node3D" parent="Animatronics/HotDog" unique_id=680838701]
+transform = Transform3D(0.8264358, 0, -0.56303096, 0, 1, 0, 0.56303096, 0, 0.8264358, 7.829877, -0.32489598, -6.194282)
+script = ExtResource("47_0du4q")
+id = 6
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="HotDogRigged" parent="Animatronics/HotDog/Cam_4B" unique_id=510994978 instance=ExtResource("70_tgoun")]
+transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, -1.0050488, 1.2273889, -1.2089043)
+
+[node name="Right_door" type="Node3D" parent="Animatronics/HotDog" unique_id=306888418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.331038, 1.8713531, -0.93542296)
+script = ExtResource("47_0du4q")
+id = 14
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="HotDogRigged" parent="Animatronics/HotDog/Right_door" unique_id=1678707167 instance=ExtResource("70_tgoun")]
+transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
+
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2144415069]
 transform = Transform3D(0.26038495, 0, -0.9655049, 0, 1, 0, 0.9655049, 0, 0.26038495, 2.203417, 0.8786402, 7.611019)
 
@@ -1166,85 +1245,6 @@ metadata/_edit_lock_ = true
 [node name="Sprite3D" type="Sprite3D" parent="MapaCompleto" unique_id=1993273214]
 transform = Transform3D(-0.42052045, -1.5133991e-10, -0.022055935, -0.0030328117, 0.32428458, 0.013448896, 0.045632962, 0.021552276, -0.20235775, -20.71053, 1.0536588, 9.944954)
 texture = ExtResource("68_yaqht")
-
-[node name="HotDog" type="Node" parent="." unique_id=354898434 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "jumpscare_rig")]
-script = ExtResource("69_8v2he")
-office = NodePath("../GameSystems/OfficeManager")
-monitor = NodePath("../GameSystems/CameraSystem/MonitorController")
-grace_timer = NodePath("GraceTimer")
-kill_timer = NodePath("KillTimer")
-animatronic_id = "hotdog"
-move_timer = NodePath("MoveTimer")
-jumpscare_rig = NodePath("../Animatronics/Pizza/JumpscareRig")
-
-[node name="GraceTimer" type="Timer" parent="HotDog" unique_id=1279095356]
-
-[node name="MoveTimer" type="Timer" parent="HotDog" unique_id=888564267]
-wait_time = 5.0
-
-[node name="KillTimer" type="Timer" parent="HotDog" unique_id=2005858168]
-
-[node name="Cam_01" type="Node3D" parent="HotDog" unique_id=660242781]
-transform = Transform3D(0.9690738, 0, -0.24677125, 0, 1, 0, 0.24677125, 0, 0.9690738, 35.454746, 4.1054096, -35.355537)
-script = ExtResource("47_0du4q")
-metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
-
-[node name="HotDogRigged" parent="HotDog/Cam_01" unique_id=687632439 instance=ExtResource("70_tgoun")]
-transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -2.9343185, 0.49422455)
-
-[node name="Cam_2B" type="Node3D" parent="HotDog" unique_id=2135514611]
-transform = Transform3D(-0.9551624, 0, 0.29608253, 0, 1, 0, -0.29608253, 0, -0.9551624, 2.8105392, 1.9009631, -30.488447)
-script = ExtResource("47_0du4q")
-id = 2
-metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
-
-[node name="HotDogRigged" parent="HotDog/Cam_2B" unique_id=1257636561 instance=ExtResource("70_tgoun")]
-transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
-
-[node name="Cam_4A" type="Node3D" parent="HotDog" unique_id=161234361]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.535556, 1.9507234, -17.463163)
-script = ExtResource("47_0du4q")
-id = 5
-metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
-
-[node name="HotDogRigged" parent="HotDog/Cam_4A" unique_id=1989773256 instance=ExtResource("70_tgoun")]
-transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
-
-[node name="Cam_05" type="Node3D" parent="HotDog" unique_id=1910078330]
-transform = Transform3D(0.2910317, 0, 0.9567134, 0, 1, 0, -0.9567134, 0, 0.2910317, 14.294129, 1.9042467, -26.257605)
-script = ExtResource("47_0du4q")
-id = 7
-metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
-
-[node name="HotDogRigged" parent="HotDog/Cam_05" unique_id=829624443 instance=ExtResource("70_tgoun")]
-transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
-
-[node name="Cam_06" type="Node3D" parent="HotDog" unique_id=1544198074]
-transform = Transform3D(-0.7497058, 0, 0.6617714, 0, 1, 0, -0.6617714, 0, -0.7497058, 13.586239, 1.9327285, -7.952938)
-script = ExtResource("47_0du4q")
-id = 8
-metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
-
-[node name="HotDogRigged" parent="HotDog/Cam_06" unique_id=1359651085 instance=ExtResource("70_tgoun")]
-transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
-
-[node name="Cam_4B" type="Node3D" parent="HotDog" unique_id=680838701]
-transform = Transform3D(0.8264358, 0, -0.56303096, 0, 1, 0, 0.56303096, 0, 0.8264358, 7.829877, -0.32489598, -6.194282)
-script = ExtResource("47_0du4q")
-id = 6
-metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
-
-[node name="HotDogRigged" parent="HotDog/Cam_4B" unique_id=510994978 instance=ExtResource("70_tgoun")]
-transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, -1.0050488, 1.2273889, -1.2089043)
-
-[node name="Right_door" type="Node3D" parent="HotDog" unique_id=306888418]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.331038, 1.8713531, -0.93542296)
-script = ExtResource("47_0du4q")
-id = 14
-metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
-
-[node name="HotDogRigged" parent="HotDog/Right_door" unique_id=1678707167 instance=ExtResource("70_tgoun")]
-transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e-06, 0.007999834, 5.1094397e-05, 0.0074732667, 2.3391363e-05, -0.0028547728, 0.12585449, -1.2723866, 0.49422455)
 
 [connection signal="power_changed" from="GameSystems/PowerSystem" to="UI/PowerPercentage" method="_on_power_system_power_changed"]
 [connection signal="usage_changed" from="GameSystems/PowerSystem" to="UI/UsageStacks" method="_on_power_system_usage_changed"]
