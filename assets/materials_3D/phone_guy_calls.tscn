@@ -57,6 +57,8 @@ mesh = SubResource("ArrayMesh_7jjmj")
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1447127205]
 
 [node name="InteractableObjectComponent" type="Area3D" parent="." unique_id=1060965285]
+collision_layer = 8
+collision_mask = 0
 script = ExtResource("3_0604h")
 metadata/_custom_type_script = "uid://m7b3qonmlg43"
 
