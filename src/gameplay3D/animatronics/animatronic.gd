@@ -88,6 +88,9 @@ func _play_step_sound() -> void:
 		step_sound.volume_db = _get_step_sound_db_distance()
 		step_sound.play()
 
+func set_ai_level(new_level:int):
+	ai_level = new_level
+
 func _get_step_sound_db_distance() -> float:
 	match location:
 		CameraID.Id.CAM_09, CameraID.Id.CAM_10, CameraID.Id.CAM_11:

@@ -1256,7 +1256,7 @@ transform = Transform3D(0.26038495, 0, -0.9655049, 0, 1, 0, 0.9655049, 0, 0.2603
 
 [node name="JumpScareController" type="Node" parent="GameSystems" unique_id=431876066 node_paths=PackedStringArray("animatronics")]
 script = ExtResource("39_ms0kf")
-animatronics = [NodePath("../../Animatronics/Pizza"), NodePath("../../Animatronics/LinoBlackout"), NodePath("../../Animatronics/Paco"), NodePath("../../Animatronics/Pimenton")]
+animatronics = [NodePath("../../Animatronics/Pizza"), NodePath("../../Animatronics/LinoBlackout"), NodePath("../../Animatronics/Paco"), NodePath("../../Animatronics/Pimenton"), NodePath("../../Animatronics/HotDog")]
 
 [node name="PowerSystem" type="Node" parent="GameSystems" unique_id=1201524496]
 script = ExtResource("37_mid3t")
