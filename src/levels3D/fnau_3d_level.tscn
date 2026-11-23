@@ -64,8 +64,8 @@
 [ext_resource type="Script" uid="uid://cgij2or4e5poo" path="res://src/gameplay3D/office/flash_cooldown_manager.gd" id="54_nhlm1"]
 [ext_resource type="Script" uid="uid://c5k4m5xakorxh" path="res://src/gameplay3D/Interactables/camera/camera_flash.gd" id="56_aa7lr"]
 [ext_resource type="Script" uid="uid://bkdqrkx344gu8" path="res://src/gameplay3D/office/emergency_light.gd" id="56_gxlhn"]
-[ext_resource type="AudioStream" uid="uid://chaoj43pptleg" path="res://assets/audio/background/ambience_mx_3_loop.wav" id="65_k31o6"]
 [ext_resource type="Script" uid="uid://di8xreo8hjc25" path="res://src/gameplay3D/victory_system.gd" id="65_pyvts"]
+[ext_resource type="AudioStream" uid="uid://brjwtjhnvxd63" path="res://assets/audio/background/AmbienceLoop.ogg" id="66_okrfe"]
 [ext_resource type="PackedScene" uid="uid://d14vxn4mg2n0n" path="res://src/levels3D/mapa_completo.tscn" id="66_pyvts"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dwe22"]
@@ -94,6 +94,10 @@ adjustment_enabled = true
 adjustment_brightness = 1.3
 
 [sub_resource type="Environment" id="Environment_okrfe"]
+background_mode = 1
+background_color = Color(0.24544176, 0.29708412, 0.215016, 1)
+
+[sub_resource type="Environment" id="Environment_8v2he"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jlijp"]
 size = Vector3(0.585, 2.335, 1.73)
@@ -312,12 +316,13 @@ script = ExtResource("6_kjb1p")
 id = 2
 
 [node name="CAM_3A" type="Camera3D" parent="CameraSystemViewPort" unique_id=1833604122]
-transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+transform = Transform3D(-0.6496074, -0.23961203, 0.72152364, 0.020832645, 0.94306976, 0.33194187, -0.7599845, 0.23066314, -0.6076335, -6.8512273, 3.0212667, -20.631203)
 script = ExtResource("6_kjb1p")
 id = 3
 
 [node name="CAM_3B" type="Camera3D" parent="CameraSystemViewPort" unique_id=1358847788]
-transform = Transform3D(0.062636666, 0, 0.9980364, 0, 1, 0, -0.9980364, 0, 0.062636666, -6.123043, 0.8942759, 0)
+transform = Transform3D(0.54630184, -0.31197092, 0.77732134, 0.01178585, 0.9308182, 0.3652924, -0.83750546, -0.19039853, 0.5121846, -6.123043, 2.7837713, -6.8892303)
+environment = SubResource("Environment_8v2he")
 script = ExtResource("6_kjb1p")
 id = 4
 
@@ -1052,7 +1057,7 @@ time_label = NodePath("../../UI/TimeLabel")
 [node name="Audio" type="Node" parent="." unique_id=465231160]
 
 [node name="BackgroundLoop" type="AudioStreamPlayer" parent="Audio" unique_id=256104783]
-stream = ExtResource("65_k31o6")
+stream = ExtResource("66_okrfe")
 autoplay = true
 
 [node name="MapaCompleto" parent="." unique_id=1446093779 instance=ExtResource("66_pyvts")]
