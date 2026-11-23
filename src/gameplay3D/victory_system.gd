@@ -9,7 +9,7 @@ var hour:int
 
 
 func _process(delta: float) -> void:
-	if game_time < 10.0:
+	if game_time < 89.0:
 		game_time += delta
 	else:
 		change_time()

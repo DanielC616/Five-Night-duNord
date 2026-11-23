@@ -12,9 +12,9 @@ flash_timer = NodePath("Flashduration")
 
 [node name="FlashLight" type="SpotLight3D" parent="." unique_id=165149640]
 light_color = Color(0.7899043, 0.6977078, 0.5543006, 1)
+light_energy = 4.0
 light_volumetric_fog_energy = 0.1
-spot_range = 10.0
-spot_attenuation = 2.0
+spot_range = 35.823
 spot_angle = 30.0
 spot_angle_attenuation = 3.0
 
