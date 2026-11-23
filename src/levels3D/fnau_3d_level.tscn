@@ -60,6 +60,7 @@
 [ext_resource type="AudioStream" uid="uid://dtgxc7ciqicgu" path="res://assets/audio/music/BlackoutSong.ogg" id="50_k31o6"]
 [ext_resource type="Script" uid="uid://d0no3swp83re3" path="res://src/gameplay3D/office/area_3d_stinger.gd" id="52_66n8l"]
 [ext_resource type="Script" uid="uid://b6pll0m4fk68i" path="res://src/gameplay3D/animatronics/pimenton/pimenton.gd" id="52_pyvts"]
+[ext_resource type="PackedScene" uid="uid://bk0pxwit8rd3h" path="res://assets/characters3D/animatronics/paco/PacoRigged.fbx" id="53_tgoun"]
 [ext_resource type="Script" uid="uid://qw2nhmbymaum" path="res://src/gameplay3D/animatronics/lino/lino.gd" id="54_namxd"]
 [ext_resource type="Script" uid="uid://cgij2or4e5poo" path="res://src/gameplay3D/office/flash_cooldown_manager.gd" id="54_nhlm1"]
 [ext_resource type="Script" uid="uid://c5k4m5xakorxh" path="res://src/gameplay3D/Interactables/camera/camera_flash.gd" id="56_aa7lr"]
@@ -846,6 +847,7 @@ metadata/_custom_type_script = "uid://cunbcsuqkrrht"
 one_shot = true
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/Pizza" unique_id=1143350099]
+wait_time = 5.0
 
 [node name="KillTimer" type="Timer" parent="Animatronics/Pizza" unique_id=764427323]
 wait_time = 5.0
@@ -987,13 +989,14 @@ volume_db = -3.0
 
 [node name="Paco" type="Node" parent="Animatronics" unique_id=1622463781 node_paths=PackedStringArray("kill_timer", "flashlight", "light_zone", "camera_flash", "move_timer", "jumpscare_rig")]
 script = ExtResource("48_f6rsp")
-spots = Array[int]([17])
+spots = Array[int]([1, 2, 3, 5])
 kill_timer = NodePath("KillTimer")
 flashlight = NodePath("../../player_3D/head/FlashLightController")
 light_zone = NodePath("../../Temporary_Gameplay_Holder/StingerTriggers/WindowStingerZone")
 camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
 animatronic_id = "paco"
 move_timer = NodePath("MoveTimer")
+start_location = 9
 jumpscare_rig = NodePath("../Pizza/JumpscareRig")
 
 [node name="KillTimer" type="Timer" parent="Animatronics/Paco" unique_id=309056511]
@@ -1003,16 +1006,50 @@ one_shot = true
 [node name="MoveTimer" type="Timer" parent="Animatronics/Paco" unique_id=1496149242]
 wait_time = 5.0
 
-[node name="AnimatronicPose" type="Node3D" parent="Animatronics/Paco" unique_id=1224101681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29390907, 0, -5.593087)
+[node name="Cam_07" type="Node3D" parent="Animatronics/Paco" unique_id=1224101681]
+transform = Transform3D(0.3531483, 0, 0.9355673, 0, 1, 0, -0.9355673, 0, 0.3531483, -21.778355, 0.60824895, -31.082724)
 script = ExtResource("47_0du4q")
-id = 17
+id = 9
 metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 
-[node name="PizzaAnimatronic" parent="Animatronics/Paco/AnimatronicPose" unique_id=275754951 instance=ExtResource("44_fsw4j")]
+[node name="PacoRigged" parent="Animatronics/Paco/Cam_07" unique_id=55355587 instance=ExtResource("53_tgoun")]
+transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
 
-[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Paco/AnimatronicPose/PizzaAnimatronic" unique_id=436046622]
-"libraries/zombie attack" = ExtResource("43_dkcnw")
+[node name="Cam_2A" type="Node3D" parent="Animatronics/Paco" unique_id=1433153068]
+transform = Transform3D(0.8317743, 0, -0.55511403, 0, 1, 0, 0.55511403, 0, 0.8317743, -0.9336068, 0.55965465, -30.395367)
+script = ExtResource("47_0du4q")
+id = 1
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PacoRigged" parent="Animatronics/Paco/Cam_2A" unique_id=132223102 instance=ExtResource("53_tgoun")]
+transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
+
+[node name="Cam_2B" type="Node3D" parent="Animatronics/Paco" unique_id=2109746614]
+transform = Transform3D(0.9838498, 0, 0.17899598, 0, 1, 0, -0.17899598, 0, 0.9838498, 4.706542, 0.5746666, -30.673782)
+script = ExtResource("47_0du4q")
+id = 2
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PacoRigged" parent="Animatronics/Paco/Cam_2B" unique_id=1226126179 instance=ExtResource("53_tgoun")]
+transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
+
+[node name="Cam_3A" type="Node3D" parent="Animatronics/Paco" unique_id=233934284]
+transform = Transform3D(-0.7642875, 0, 0.6448757, 0, 1, 0, -0.6448757, 0, -0.7642875, -8.082752, 0.62305474, -19.074074)
+script = ExtResource("47_0du4q")
+id = 3
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PacoRigged" parent="Animatronics/Paco/Cam_3A" unique_id=864173999 instance=ExtResource("53_tgoun")]
+transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
+
+[node name="Cam_4A" type="Node3D" parent="Animatronics/Paco" unique_id=285761667]
+transform = Transform3D(0.13624845, 0, -0.9906747, 0, 1, 0, 0.9906747, 0, 0.13624845, 8.973395, 0.58416533, -19.206766)
+script = ExtResource("47_0du4q")
+id = 5
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PacoRigged" parent="Animatronics/Paco/Cam_4A" unique_id=776867039 instance=ExtResource("53_tgoun")]
+transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
 
 [node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "jumpscare_rig")]
 script = ExtResource("52_pyvts")
@@ -1133,13 +1170,13 @@ monitor = NodePath("../GameSystems/CameraSystem/MonitorController")
 grace_timer = NodePath("GraceTimer")
 kill_timer = NodePath("KillTimer")
 animatronic_id = "hotdog"
-ai_level = 5
 move_timer = NodePath("MoveTimer")
 jumpscare_rig = NodePath("../Animatronics/Pizza/JumpscareRig")
 
 [node name="GraceTimer" type="Timer" parent="HotDog" unique_id=1279095356]
 
 [node name="MoveTimer" type="Timer" parent="HotDog" unique_id=888564267]
+wait_time = 5.0
 
 [node name="KillTimer" type="Timer" parent="HotDog" unique_id=2005858168]
 
