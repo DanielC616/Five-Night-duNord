@@ -20,3 +20,5 @@ func play(rig: JumpscareRig) -> void:
 	started.emit()
 	await rig.play()
 	finished.emit()
+	get_tree().paused = false
+	SceneChanger.change_scene("res://src/levels2D/death_screen.tscn")

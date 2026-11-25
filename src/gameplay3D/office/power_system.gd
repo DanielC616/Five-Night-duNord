@@ -40,10 +40,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	
+	if is_depleted:
+		return
+	
 	power = maxf(0.0,power-(base_drain + usage * drain_per_stack) * delta)
 	var percentage = _calculate_power_percentage(power)
-	power_changed.emit(percentage)
-	#print(power)
+	_emit_power_state()
+	print(power)
 
 	
 
@@ -59,11 +62,15 @@ func _drain(amount: float) -> void:
 	if is_depleted:
 		return
 	power = maxf(0.0, power - amount)
+	_emit_power_state()      
+
+func _emit_power_state() -> void:
 	var percent := _calculate_power_percentage(power)
 	if percent != _last_percent:
 		_last_percent = percent
 		power_changed.emit(percent)
-	if power <= 0.0:
+	
+	if power <= 0.0 and not is_depleted:
 		is_depleted = true
 		passive_power_drain.stop()
-		power_out.emit()                  
+		power_out.emit()      

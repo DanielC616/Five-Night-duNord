@@ -420,6 +420,7 @@ location = 15
 script = ExtResource("5_7fgjg")
 door = NodePath("..")
 power = NodePath("../../../../GameSystems/PowerSystem")
+stacks = 80
 metadata/_custom_type_script = "uid://cgfpmopyxlrwh"
 
 [node name="Left_Door" parent="Temporary_Gameplay_Holder/Doors" unique_id=487321962 instance=ExtResource("5_37a8p")]
@@ -957,10 +958,11 @@ jumpscare_rig = NodePath("../Lino/JumpscareRig")
 
 [node name="MovementTimer" type="Timer" parent="Animatronics/LinoBlackout" unique_id=1115871639]
 
-[node name="LEFT_DOOR" type="Node3D" parent="Animatronics/LinoBlackout" unique_id=374563454]
+[node name="LEFT_DOOR" type="Node3D" parent="Animatronics/LinoBlackout" unique_id=374563454 node_paths=PackedStringArray("animation_player")]
 transform = Transform3D(1.43, 0, 0, 0, 1.43, 0, 0, 0, 1.43, -3.5381143, 0.46234977, -1.7911124)
 script = ExtResource("47_0du4q")
-id = 14
+id = 13
+animation_player = NodePath("AnimatronicBaseTemplateONEOBJECT11/AnimationPlayer2")
 metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/LinoBlackout/LEFT_DOOR" unique_id=2086135451 instance=ExtResource("42_exeyv")]
@@ -1113,12 +1115,13 @@ one_shot = true
 [node name="GraceTimer" type="Timer" parent="Animatronics/Lino" unique_id=1619537638]
 one_shot = true
 
-[node name="JumpscareRig" type="Node3D" parent="Animatronics/Lino" unique_id=407546062 node_paths=PackedStringArray("camera")]
+[node name="JumpscareRig" type="Node3D" parent="Animatronics/Lino" unique_id=407546062 node_paths=PackedStringArray("camera", "animation_player")]
 transform = Transform3D(0.039813202, 0, 0.99920714, 0, 1, 0, -0.99920714, 0, 0.039813202, 0, 2.2761297, 0.80147743)
 script = ExtResource("44_n5p72")
 camera = NodePath("Camera3D")
+animation_player = NodePath("Node3D/AnimatronicBaseTemplateONEOBJECT11/AnimationPlayer2")
 animation_name = &"mixamo_com"
-duration = 0.1
+duration = 5.0
 metadata/_custom_type_script = "uid://dm82xgeowcglm"
 
 [node name="Camera3D" type="Camera3D" parent="Animatronics/Lino/JumpscareRig" unique_id=164353269]
@@ -1129,6 +1132,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26735646, -0.36760354, -0.0
 
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/JumpscareRig/Node3D" unique_id=1138647914 instance=ExtResource("42_exeyv")]
 transform = Transform3D(-0.0039331075, 0, -0.6249877, 0, 0.62500006, 0, 0.6249877, 0, -0.0039331075, 1.0763543, -0.9642463, 0.09337335)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Lino/JumpscareRig/Node3D/AnimatronicBaseTemplateONEOBJECT11" unique_id=641156903]
+"libraries/zombie attack" = ExtResource("43_dkcnw")
+"libraries/zombie scream" = ExtResource("44_sv3py")
+autoplay = &"zombie attack/mixamo_com"
 
 [node name="LinoEyes" type="Node3D" parent="Animatronics/Lino/JumpscareRig/Node3D" unique_id=493093712]
 transform = Transform3D(-0.97043556, 0, -0.8650178, 0, 1.3, 0, 0.8650178, 0, -0.97043556, 0.86169934, 0.31139278, 0.026655901)
@@ -1255,6 +1263,7 @@ transform = Transform3D(0.26038495, 0, -0.9655049, 0, 1, 0, 0.9655049, 0, 0.2603
 [node name="GameSystems" type="Node" parent="." unique_id=1987001606]
 
 [node name="JumpScareController" type="Node" parent="GameSystems" unique_id=431876066 node_paths=PackedStringArray("animatronics")]
+process_mode = 3
 script = ExtResource("39_ms0kf")
 animatronics = [NodePath("../../Animatronics/Pizza"), NodePath("../../Animatronics/LinoBlackout"), NodePath("../../Animatronics/Paco"), NodePath("../../Animatronics/Pimenton"), NodePath("../../Animatronics/HotDog")]
 

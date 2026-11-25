@@ -24,6 +24,6 @@ func play() -> void:
 	camera.make_current()
 	if sound:
 		sound.play()
-	animation_player.play(animation_name)
+	animation_player.play()
 	await get_tree().create_timer(duration).timeout
-	SceneChanger.change_scene("res://src/levels2D/death_screen.tscn")
+	
