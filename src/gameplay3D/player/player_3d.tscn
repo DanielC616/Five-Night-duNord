@@ -10,9 +10,6 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jlijp"]
 height = 1.8
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_jlijp"]
-height = 1.8
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jlijp"]
 shader = ExtResource("4_b7kje")
 shader_parameter/target_resolution = Vector2(320, 180)
@@ -25,7 +22,6 @@ script = ExtResource("1_dow44")
 shape = SubResource("CapsuleShape3D_jlijp")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=421128186]
-mesh = SubResource("CapsuleMesh_jlijp")
 
 [node name="head" type="Node3D" parent="." unique_id=961128620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6705214, 0)
