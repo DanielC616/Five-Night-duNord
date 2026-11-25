@@ -1115,12 +1115,13 @@ one_shot = true
 [node name="GraceTimer" type="Timer" parent="Animatronics/Lino" unique_id=1619537638]
 one_shot = true
 
-[node name="JumpscareRig" type="Node3D" parent="Animatronics/Lino" unique_id=407546062 node_paths=PackedStringArray("camera", "animation_player")]
+[node name="JumpscareRig" type="Node3D" parent="Animatronics/Lino" unique_id=407546062 node_paths=PackedStringArray("camera", "animation_player", "sound")]
 transform = Transform3D(0.039813202, 0, 0.99920714, 0, 1, 0, -0.99920714, 0, 0.039813202, 0, 2.2761297, 0.80147743)
 script = ExtResource("44_n5p72")
 camera = NodePath("Camera3D")
 animation_player = NodePath("Node3D/AnimatronicBaseTemplateONEOBJECT11/AnimationPlayer2")
 animation_name = &"mixamo_com"
+sound = NodePath("../../../Audio/Jumpscare")
 duration = 5.0
 metadata/_custom_type_script = "uid://dm82xgeowcglm"
 

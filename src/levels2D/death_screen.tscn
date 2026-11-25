@@ -45,3 +45,5 @@ autostart = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1042951086]
 stream = ExtResource("4_suxwb")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
