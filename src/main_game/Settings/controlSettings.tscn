@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bkqgsc74kwhb3"]
+
+[ext_resource type="Script" uid="uid://cdnpk04y63hxr" path="res://src/main_game/Settings/control_settings.gd" id="1_nocs4"]
+[ext_resource type="Texture2D" uid="uid://b83shybac21pv" path="res://assets/textures/Instrucciones.webp" id="1_yk6br"]
+[ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="3_ey12w"]
+
+[node name="Controls" type="Control" unique_id=1583130359]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nocs4")
+
+[node name="Background" type="ColorRect" parent="." unique_id=669358145]
+layout_mode = 0
+offset_left = -36.0
+offset_top = -31.0
+offset_right = 1189.0
+offset_bottom = 740.0
+color = Color(0.047058824, 0.003921569, 0.015686275, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1451409282]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 28.0
+offset_right = 1090.0
+offset_bottom = 570.0
+texture = ExtResource("1_yk6br")
+expand_mode = 1
+
+[node name="GoBack" type="Button" parent="." unique_id=1382049854]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 523.0
+offset_right = 747.0
+offset_bottom = 610.0
+theme_override_fonts/font = ExtResource("3_ey12w")
+theme_override_font_sizes/font_size = 40
+text = "Go Back
+"
+
+[connection signal="pressed" from="GoBack" to="." method="_on_go_back_pressed"]

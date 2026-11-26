@@ -65,6 +65,7 @@
 [ext_resource type="Script" uid="uid://qw2nhmbymaum" path="res://src/gameplay3D/animatronics/lino/lino.gd" id="54_namxd"]
 [ext_resource type="Script" uid="uid://cgij2or4e5poo" path="res://src/gameplay3D/office/flash_cooldown_manager.gd" id="54_nhlm1"]
 [ext_resource type="Script" uid="uid://c5k4m5xakorxh" path="res://src/gameplay3D/Interactables/camera/camera_flash.gd" id="56_aa7lr"]
+[ext_resource type="PackedScene" uid="uid://ch8tve2w3comm" path="res://assets/characters3D/animatronics/pimenton/PimentonRiggedV3.fbx" id="56_bkv5j"]
 [ext_resource type="Script" uid="uid://bkdqrkx344gu8" path="res://src/gameplay3D/office/emergency_light.gd" id="56_gxlhn"]
 [ext_resource type="Script" uid="uid://di8xreo8hjc25" path="res://src/gameplay3D/victory_system.gd" id="65_pyvts"]
 [ext_resource type="AudioStream" uid="uid://brjwtjhnvxd63" path="res://assets/audio/background/AmbienceLoop.ogg" id="66_okrfe"]
@@ -1076,6 +1077,7 @@ transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
 
 [node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "step_sound")]
 script = ExtResource("52_pyvts")
+retreat_location = 12
 kill_timer = NodePath("KillTimer")
 dice_ui = NodePath("../../UI/DiceRollUI")
 animatronic_id = "pimenton"
@@ -1089,7 +1091,79 @@ wait_time = 2.0
 wait_time = 8.853
 one_shot = true
 
-[node name="Lino" type="Node" parent="Animatronics" unique_id=477233033 node_paths=PackedStringArray("kill_timer", "grace_timer", "office", "monitor", "flashlight", "light_zone", "camera_flash", "dice_ui", "move_timer", "step_sound")]
+[node name="Cam_11" type="Node3D" parent="Animatronics/Pimenton" unique_id=1376229019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.590221, 0, -59.066895)
+script = ExtResource("47_0du4q")
+id = 12
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PimentonRiggedV3" parent="Animatronics/Pimenton/Cam_11" unique_id=2130039378 instance=ExtResource("56_bkv5j")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.026649475, 0.72781944, -1.3292923)
+
+[node name="Cam_10" type="Node3D" parent="Animatronics/Pimenton" unique_id=143780380]
+transform = Transform3D(-0.10783992, 0, -0.9941683, 0, 1, 0, 0.9941683, 0, -0.10783992, -1.1189294, 0, -54.184883)
+script = ExtResource("47_0du4q")
+id = 11
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PimentonRiggedV3" parent="Animatronics/Pimenton/Cam_10" unique_id=591651665 instance=ExtResource("56_bkv5j")]
+transform = Transform3D(0.7985224, 0, -0.048600443, 0, 0.8, 0, 0.048600443, 0, 0.7985224, -0.5450363, 0.72781944, 0.87780476)
+
+[node name="Cam_09" type="Node3D" parent="Animatronics/Pimenton" unique_id=596589974]
+transform = Transform3D(-0.10783992, 0, -0.9941683, 0, 1, 0, 0.9941683, 0, -0.10783992, -1.1189294, -0.029904842, -34.587387)
+script = ExtResource("47_0du4q")
+id = 10
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PimentonRiggedV3" parent="Animatronics/Pimenton/Cam_09" unique_id=939990893 instance=ExtResource("56_bkv5j")]
+transform = Transform3D(0.7985224, 0, -0.048600443, 0, 0.8, 0, 0.048600443, 0, 0.7985224, -0.5450363, 0.72781944, 0.87780476)
+
+[node name="Cam_3A" type="Node3D" parent="Animatronics/Pimenton" unique_id=1631324000]
+transform = Transform3D(0.9975911, 0, 0.06936864, 0, 1, 0, -0.06936864, 0, 0.9975911, -7.575683, -0.054858327, -21.893679)
+script = ExtResource("47_0du4q")
+id = 3
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PimentonRiggedV3" parent="Animatronics/Pimenton/Cam_3A" unique_id=1043879685 instance=ExtResource("56_bkv5j")]
+transform = Transform3D(0.7985224, 0, -0.048600443, 0, 0.8, 0, 0.048600443, 0, 0.7985224, -0.5450363, 0.72781944, 0.87780476)
+
+[node name="Cam_4A" type="Node3D" parent="Animatronics/Pimenton" unique_id=1113320910]
+transform = Transform3D(0.9948201, 0, -0.10165203, 0, 1, 0, 0.10165203, 0, 0.9948201, 9.304082, -0.054858327, -16.483597)
+script = ExtResource("47_0du4q")
+id = 5
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PimentonRiggedV3" parent="Animatronics/Pimenton/Cam_4A" unique_id=791036740 instance=ExtResource("56_bkv5j")]
+transform = Transform3D(0.7985224, 0, -0.048600443, 0, 0.8, 0, 0.048600443, 0, 0.7985224, -0.5450363, 0.72781944, 0.87780476)
+
+[node name="Cam_4B" type="Node3D" parent="Animatronics/Pimenton" unique_id=690621792]
+transform = Transform3D(0.9948201, 0, -0.10165203, 0, 1, 0, 0.10165203, 0, 0.9948201, 9.304082, -0.054858327, -10.532261)
+script = ExtResource("47_0du4q")
+id = 6
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PimentonRiggedV3" parent="Animatronics/Pimenton/Cam_4B" unique_id=1267582880 instance=ExtResource("56_bkv5j")]
+transform = Transform3D(0.7985224, 0, -0.048600443, 0, 0.8, 0, 0.048600443, 0, 0.7985224, -0.5450363, 0.72781944, 0.87780476)
+
+[node name="Cam_3B" type="Node3D" parent="Animatronics/Pimenton" unique_id=276642115]
+transform = Transform3D(0.377038, 0, 0.9261978, 0, 1, 0, -0.9261978, 0, 0.377038, -8.202095, -0.054858327, -6.571572)
+script = ExtResource("47_0du4q")
+id = 4
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PimentonRiggedV3" parent="Animatronics/Pimenton/Cam_3B" unique_id=972414443 instance=ExtResource("56_bkv5j")]
+transform = Transform3D(0.7985224, 0, -0.048600443, 0, 0.8, 0, 0.048600443, 0, 0.7985224, -0.5450363, 0.72781944, 0.87780476)
+
+[node name="Oficina" type="Node3D" parent="Animatronics/Pimenton" unique_id=1334890142]
+transform = Transform3D(0.9346974, 0, 0.35544452, 0, 1, 0, -0.35544452, 0, 0.9346974, -1.4141129, -0.06315839, -5.253194)
+script = ExtResource("47_0du4q")
+id = 13
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PimentonRiggedV3" parent="Animatronics/Pimenton/Oficina" unique_id=1462946409 instance=ExtResource("56_bkv5j")]
+transform = Transform3D(0.7985224, 0, -0.048600443, 0, 0.8, 0, 0.048600443, 0, 0.7985224, -0.5450363, 0.72781944, 0.87780476)
+
+[node name="Lino" type="Node" parent="Animatronics" unique_id=477233033 node_paths=PackedStringArray("kill_timer", "grace_timer", "office", "monitor", "flashlight", "light_zone", "camera_flash", "dice_ui", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("54_namxd")
 kill_timer = NodePath("KillTimer")
 grace_timer = NodePath("GraceTimer")
@@ -1101,6 +1175,7 @@ camera_flash = NodePath("../../GameSystems/CameraSystem/CameraFlash")
 dice_ui = NodePath("../../UI/DiceRollUI")
 animatronic_id = "lino"
 move_timer = NodePath("MoveTimer")
+start_location = 11
 step_sound = NodePath("../../Audio/StepSound")
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/Lino" unique_id=2124504771]
@@ -1209,7 +1284,34 @@ metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Window" unique_id=971173852 instance=ExtResource("42_exeyv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70066583, 0)
 
-[node name="HotDog" type="Node" parent="Animatronics" unique_id=354898434 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "step_sound")]
+[node name="Oficina" type="Node3D" parent="Animatronics/Lino" unique_id=550375606]
+transform = Transform3D(0.9228585, 0, 0.3851391, 0, 1, 0, -0.3851391, 0, 0.9228585, -1.0063924, -0.06315839, -4.034256)
+script = ExtResource("47_0du4q")
+id = 15
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Oficina" unique_id=1064336581 instance=ExtResource("42_exeyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70066583, 0)
+
+[node name="Cam_09" type="Node3D" parent="Animatronics/Lino" unique_id=1573580462]
+transform = Transform3D(-0.10783992, 0, -0.9941683, 0, 1, 0, 0.9941683, 0, -0.10783992, -1.1189294, -0.029904842, -34.587387)
+script = ExtResource("47_0du4q")
+id = 10
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_09" unique_id=1046299412 instance=ExtResource("42_exeyv")]
+transform = Transform3D(0.97703505, 0, -0.21307883, 0, 1, 0, 0.21307883, 0, 0.97703505, 0, 0.70066583, 0)
+
+[node name="Cam_10" type="Node3D" parent="Animatronics/Lino" unique_id=535422479]
+transform = Transform3D(-0.10783992, 0, -0.9941683, 0, 1, 0, 0.9941683, 0, -0.10783992, -1.1189294, 0, -54.184883)
+script = ExtResource("47_0du4q")
+id = 11
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_10" unique_id=95508704 instance=ExtResource("42_exeyv")]
+transform = Transform3D(0.97703505, 0, -0.21307883, 0, 1, 0, 0.21307883, 0, 0.97703505, 0, 0.70066583, 0)
+
+[node name="HotDog" type="Node" parent="Animatronics" unique_id=354898434 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("69_8v2he")
 office = NodePath("../../GameSystems/OfficeManager")
 monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")

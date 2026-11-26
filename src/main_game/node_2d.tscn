@@ -29,54 +29,56 @@ texture = ExtResource("2_2nu2l")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1593832707]
 
-[node name="New_game" type="Button" parent="CanvasLayer" unique_id=9356008]
-anchors_preset = -1
-offset_left = 69.0
-offset_top = 298.0
-offset_right = 269.0
-offset_bottom = 352.0
+[node name="HBox1" type="VBoxContainer" parent="CanvasLayer" unique_id=252957981]
+offset_left = 19.0
+offset_top = 323.0
+offset_right = 243.0
+offset_bottom = 551.0
+
+[node name="New_game" type="Button" parent="CanvasLayer/HBox1" unique_id=9356008]
+layout_mode = 2
 theme_override_fonts/font = ExtResource("3_w23vr")
 theme_override_font_sizes/font_size = 32
 text = "New Game"
 script = ExtResource("4_w23vr")
 
-[node name="Continue" type="Button" parent="CanvasLayer" unique_id=384258973]
-offset_left = 60.0
-offset_top = 357.0
-offset_right = 260.0
-offset_bottom = 411.0
+[node name="Continue" type="Button" parent="CanvasLayer/HBox1" unique_id=384258973]
+layout_mode = 2
 theme_override_fonts/font = ExtResource("3_w23vr")
 theme_override_font_sizes/font_size = 32
 text = "Continue"
 
-[node name="6th_Night" type="Button" parent="CanvasLayer" unique_id=207192165]
-offset_left = 58.0
-offset_top = 474.0
-offset_right = 282.0
-offset_bottom = 528.0
+[node name="5th_Night" type="Button" parent="CanvasLayer/HBox1" unique_id=549127967]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_w23vr")
+theme_override_font_sizes/font_size = 32
+text = "5th Night"
+script = ExtResource("6_vfnub")
+
+[node name="6th_Night" type="Button" parent="CanvasLayer/HBox1" unique_id=207192165]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
 theme_override_fonts/font = ExtResource("3_w23vr")
 theme_override_font_sizes/font_size = 32
 text = "6th Night"
 script = ExtResource("5_3tt82")
 
-[node name="Settings" type="Button" parent="CanvasLayer" unique_id=106501629]
-offset_left = 918.0
-offset_top = 577.0
-offset_right = 1118.0
-offset_bottom = 631.0
+[node name="HBox2" type="VBoxContainer" parent="CanvasLayer" unique_id=884885887]
+offset_left = 856.0
+offset_top = 453.0
+offset_right = 1068.0
+offset_bottom = 519.0
+
+[node name="Controls" type="Button" parent="CanvasLayer/HBox2" unique_id=1839033401]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_w23vr")
+theme_override_font_sizes/font_size = 16
+text = "Controls"
+
+[node name="Settings" type="Button" parent="CanvasLayer/HBox2" unique_id=106501629]
+layout_mode = 2
 theme_override_fonts/font = ExtResource("3_w23vr")
 text = "Settings"
-
-[node name="5th_Night" type="Button" parent="CanvasLayer" unique_id=549127967]
-offset_left = 57.0
-offset_top = 411.0
-offset_right = 281.0
-offset_bottom = 465.0
-theme_override_fonts/font = ExtResource("3_w23vr")
-theme_override_font_sizes/font_size = 32
-text = "5th Night"
-script = ExtResource("6_vfnub")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1051379479]
 stream = ExtResource("4_2nu2l")
@@ -85,6 +87,7 @@ autoplay = true
 [node name="Click" type="AudioStreamPlayer" parent="." unique_id=1813820315]
 stream = ExtResource("6_5qdex")
 
-[connection signal="pressed" from="CanvasLayer/6th_Night" to="." method="_on_sixth_night_pressed"]
-[connection signal="pressed" from="CanvasLayer/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="CanvasLayer/5th_Night" to="." method="_on_fifth_night_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBox1/5th_Night" to="." method="_on_fifth_night_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBox1/6th_Night" to="." method="_on_sixth_night_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBox2/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBox2/Settings" to="." method="_on_settings_pressed"]

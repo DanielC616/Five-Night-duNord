@@ -10,6 +10,5 @@ func _ready() -> void:
 	add_child(sounds)
 
 func _on_button_pressed() -> void:
-	print("PRESSED")
 	sounds.play_click()
 	SceneChanger.change_scene("res://src/main_game/node_2d.tscn")
