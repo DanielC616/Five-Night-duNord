@@ -48,11 +48,11 @@ func get_passive_drain_time(night:int) -> float:
 
 
 const PHONE_CALLS := {
-	1: "res://assets/audio/phone calls/Night 1.ogg",
-	2: "res://assets/audio/phone calls/Night 2.ogg",
-	3: "res://assets/audio/phone calls/Night 3.ogg",
-	4: "res://assets/audio/phone calls/Night 4.ogg",
-	5: "res://assets/audio/phone calls/Night 5.ogg"
+	1: "res://assets/audio/phone calls/Night1.ogg",
+	2: "res://assets/audio/phone calls/Night2.ogg",
+	3: "res://assets/audio/phone calls/Night3.ogg",
+	4: "res://assets/audio/phone calls/Night4.ogg",
+	5: "res://assets/audio/phone calls/Night5.ogg"
 	# nights without a call just have no entry
 }
 
