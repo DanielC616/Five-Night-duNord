@@ -1557,10 +1557,9 @@ ui = NodePath("../../UI")
 process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1010665)
 script = ExtResource("44_n5p72")
-duration = null
-shake_strength = null
 camera = NodePath("Camera3D")
 sound = NodePath("../../../Audio/Jumpscare")
+shake_strength = null
 metadata/_custom_type_script = "uid://dm82xgeowcglm"
 
 [node name="CharactersContainer" type="Node3D" parent="GameSystems/JumpScareController/JumpscareRig" unique_id=181085600]

@@ -81,8 +81,16 @@ var _dormant := false
 
 
 func _ready() -> void:
+	
+	if not PlayerData.beat_game and PlayerData.level < 6:
+		for child in get_children():
+			if child is Node3D:
+				child.visible = false
+		queue_free()
+		return
+		
 	super()
-
+	
 	kill_timer.timeout.connect(_on_kill_timeout)
 	grace_timer.timeout.connect(_on_grace_timeout)
 	entered_office.connect(_on_entered_office)
