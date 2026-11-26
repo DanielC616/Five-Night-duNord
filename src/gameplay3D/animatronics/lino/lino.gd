@@ -11,6 +11,10 @@ signal mode_changed(new_mode: Mode)
 @export var stingers: Dictionary[Lino.Mode, AudioStream]
 
 
+@export_group("Shared")
+@export var mode_start_locations: Dictionary[Mode, CameraID.Id]
+
+
 # -----Rutas------
 
 const DOORS: Array[CameraID.Id] = [CameraID.Id.LEFT_DOOR, CameraID.Id.RIGHT_DOOR]
@@ -41,6 +45,7 @@ const DRAGON_ROUTES := {
 	CameraID.Id.CAM_3A: [CameraID.Id.CAM_4A],
 	CameraID.Id.CAM_4A: [CameraID.Id.WINDOW],
 	CameraID.Id.WINDOW: [CameraID.Id.LEFT_DOOR],
+	CameraID.Id.CAM_11: [CameraID.Id.CAM_2A],
 }
 const DRAGON_ATTACK_POINTS: Array[CameraID.Id] = [
 	CameraID.Id.LEFT_DOOR, CameraID.Id.RIGHT_DOOR,
@@ -91,9 +96,16 @@ func _ready() -> void:
 		dice_ui.roll_completed.connect(_on_roll_completed)
 
 	current_mode = Mode.values().pick_random()
+	location = _start_for(current_mode)
+	_show_pose()
+	_play_trigger(current_mode)
 
 
 # unos metodos auxiliares
+
+func _start_for(mode: Mode) -> CameraID.Id:
+	return mode_start_locations.get(mode, start_location)
+
 
 func _is_walker() -> bool:
 	return current_mode == Mode.PIZZA or current_mode == Mode.HOTDOG
@@ -105,8 +117,14 @@ func _walker_routes() -> Dictionary:
 
 # Opportunities
 
+
 #para su opportunity si se pasa del maximo de oportunidades cambia de modo
 func _on_opportunity() -> void:
+	if not _location_valid_for_mode():
+		_recover()
+		return
+	
+	
 	_opps_in_mode += 1
 	if _opps_in_mode >= opportunities_per_mode and not _is_busy():
 		_switch_mode()
@@ -117,11 +135,27 @@ func _on_opportunity() -> void:
 		Mode.STALKER:            _stalker_step()
 		Mode.DRAGON:             _dragon_step()
 
+func _location_valid_for_mode() -> bool:
+	match current_mode:
+		Mode.PIZZA, Mode.HOTDOG:
+			return _walker_routes().has(location) or location in DOORS or is_in_office()
+		Mode.STALKER:
+			return location == _start_for(Mode.STALKER) or location in stalker_spots
+		Mode.DRAGON:
+			return DRAGON_ROUTES.has(location) or location in DRAGON_ATTACK_POINTS
+	return true
+	
+func _recover() -> void:
+	kill_timer.stop()
+	grace_timer.stop()
+	_move_to(_start_for(current_mode))
+
+
 
 func _is_busy() -> bool:
 	match current_mode:
 		Mode.PIZZA, Mode.HOTDOG: return location in DOORS or is_in_office()
-		Mode.STALKER:            return location != start_location
+		Mode.STALKER:            return location != _start_for(Mode.STALKER)
 		Mode.DRAGON:             return location in DRAGON_ATTACK_POINTS
 	return false
 
@@ -135,18 +169,23 @@ func _switch_mode(hide_dice := true) -> void:
 	if dice_ui and hide_dice:
 		dice_ui.hide()
 
-	if location != start_location:
-		_move_to(start_location)
-
 	var others: Array = Mode.values().filter(func(m): return m != current_mode)
 	current_mode = others.pick_random()
 	_opps_in_mode = 0
-	if stingers.has(current_mode):
-		stinger_player.stream = stingers[current_mode]
-		stinger_player.play()
 
+	var home := _start_for(current_mode)
+	if location != home:
+		_move_to(home)
+	else:
+		_show_pose()
+
+	_play_trigger(current_mode)
 	mode_changed.emit(current_mode)
 
+func _play_trigger(mode: Lino.Mode):
+	if stingers.has(mode):
+		stinger_player.stream = stingers[mode]
+		stinger_player.play()
 
 func _repel(hide_dice := true) -> void:
 	if _dormant:
@@ -216,7 +255,7 @@ func _on_monitor_closed() -> void:
 # Paco logic
 
 func _stalker_step() -> void:
-	if location != start_location or stalker_spots.is_empty():
+	if location != _start_for(Mode.STALKER) or stalker_spots.is_empty():
 		return
 	_move_to(stalker_spots.pick_random())
 	kill_timer.start()

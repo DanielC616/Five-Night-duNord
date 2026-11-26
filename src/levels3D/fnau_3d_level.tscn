@@ -1031,7 +1031,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26493144, 0.8684988, 0.2395
 stream = ExtResource("50_k31o6")
 volume_db = -3.0
 
-[node name="Paco" type="Node" parent="Animatronics" unique_id=1622463781 node_paths=PackedStringArray("kill_timer", "flashlight", "light_zone", "camera_flash", "stinger", "screamer", "move_timer", "step_sound")]
+[node name="Paco" type="Node" parent="Animatronics" unique_id=1622463781 node_paths=PackedStringArray("kill_timer", "flashlight", "light_zone", "camera_flash", "stinger", "screamer", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("48_f6rsp")
 spots = Array[int]([1, 2, 3, 5])
 kill_timer = NodePath("KillTimer")
@@ -1044,6 +1044,7 @@ animatronic_id = "paco"
 move_timer = NodePath("MoveTimer")
 start_location = 9
 step_sound = NodePath("../../Audio/StepSound")
+jumpscare_rig = NodePath("../../GameSystems/JumpScareController/JumpscareRig")
 
 [node name="KillTimer" type="Timer" parent="Animatronics/Paco" unique_id=309056511]
 wait_time = 7.0
@@ -1121,14 +1122,16 @@ transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="Animatronics/Paco/Window/PacoRigged" unique_id=1527252868]
 "libraries/zombie scream" = ExtResource("44_sv3py")
 
-[node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "step_sound")]
+[node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("52_pyvts")
 retreat_location = 12
 kill_timer = NodePath("KillTimer")
 dice_ui = NodePath("../../UI/DiceRollUI")
 animatronic_id = "pimenton"
 move_timer = NodePath("MovementTimer")
+start_location = 12
 step_sound = NodePath("../../Audio/StepSound")
+jumpscare_rig = NodePath("../../GameSystems/JumpScareController/JumpscareRig")
 
 [node name="MovementTimer" type="Timer" parent="Animatronics/Pimenton" unique_id=12661819]
 wait_time = 4.2
@@ -1241,8 +1244,14 @@ stingers = Dictionary[int, AudioStream]({
 2: ExtResource("59_ittb0"),
 3: ExtResource("61_yvr3q")
 })
+mode_start_locations = Dictionary[int, int]({
+0: 0,
+1: 0,
+2: 9
+})
 kill_timer = NodePath("KillTimer")
 grace_timer = NodePath("GraceTimer")
+dormant_delay = 4.0
 office = NodePath("../../GameSystems/OfficeManager")
 monitor = NodePath("../../GameSystems/CameraSystem/MonitorController")
 stalker_spots = Array[int]([1, 2, 3, 5])

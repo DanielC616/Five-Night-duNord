@@ -7,6 +7,7 @@ const ROUTES: Dictionary = {
 	CameraID.Id.CAM_3A: [CameraID.Id.CAM_4A],
 	CameraID.Id.CAM_4A: [CameraID.Id.WINDOW],
 	CameraID.Id.WINDOW:  [CameraID.Id.LEFT_DOOR],
+	CameraID.Id.CAM_11: [CameraID.Id.CAM_2A],
 }
 
 const ATTACK_POINTS: Array[CameraID.Id] = [

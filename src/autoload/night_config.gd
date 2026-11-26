@@ -2,7 +2,7 @@ extends Node
 
 # AI level 0 = inactive, 20 = max aggression
 const NIGHTS := {
-	1: {"pizza": 2,  "hotdog": 1, "paco": 0, "pimenton": 0, "lino": 0},
+	1: {"pizza": 2,  "hotdog": 1, "paco": 0, "pimenton": 0, "lino": 10},
 	2: {"pizza": 0,  "hotdog": 5, "paco": 2, "pimenton": 2, "lino": 0},
 	3: {"pizza": 2,  "hotdog": 4, "paco": 6, "pimenton": 4, "lino": 0},
 	4: {"pizza": 5,  "hotdog": 7, "paco": 5, "pimenton": 0, "lino": 0},
