@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://44qsea1086gd"]
+
+[ext_resource type="Script" uid="uid://bh1yqdxj26ey5" path="res://src/main_game/sounds.gd" id="1_dbx7g"]
+[ext_resource type="AudioStream" uid="uid://cyujkupa76ixk" path="res://assets/audio/sfx/ui/ui_click_mx_2.ogg" id="2_eetat"]
+
+[node name="Sounds" type="Node" unique_id=1086134826]
+script = ExtResource("1_dbx7g")
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1121692213]
+stream = ExtResource("2_eetat")

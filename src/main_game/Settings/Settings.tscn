@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://nrawcyyp50ye"]
+
+[ext_resource type="Script" uid="uid://g1srti35gjvl" path="res://src/main_game/Settings/settings.gd" id="1_xl3g1"]
+[ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="2_cy5n3"]
+[ext_resource type="Script" uid="uid://42yxixo82kec" path="res://src/main_game/Settings/volume.gd" id="3_cy5n3"]
+
+[node name="Settings" type="Control" unique_id=378247158]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xl3g1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=677435345]
+layout_mode = 0
+offset_right = 1156.0
+offset_bottom = 733.0
+color = Color(0.045374736, 0.0057603978, 0.01435844, 1)
+
+[node name="Back" type="Button" parent="." unique_id=1568877852]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 622.0
+offset_right = 226.0
+offset_bottom = 685.0
+theme_override_fonts/font = ExtResource("2_cy5n3")
+theme_override_font_sizes/font_size = 40
+text = "Back
+ 
+"
+
+[node name="Volume" type="Control" parent="." unique_id=1916834423]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_cy5n3")
+
+[node name="Volume" type="HSlider" parent="Volume" unique_id=291507316]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 200.0
+offset_right = 986.0
+offset_bottom = 256.0
+max_value = 200.0
+
+[node name="VolumeText" type="Label" parent="Volume" unique_id=811680413]
+layout_mode = 0
+offset_left = 398.0
+offset_top = 165.0
+offset_right = 533.0
+offset_bottom = 209.0
+theme_override_fonts/font = ExtResource("2_cy5n3")
+theme_override_font_sizes/font_size = 30
+text = "Volume"
+
+[node name="VolumeNumber" type="Label" parent="Volume" unique_id=1356261247]
+layout_mode = 0
+offset_left = 1005.0
+offset_top = 208.0
+offset_right = 1073.0
+offset_bottom = 245.0
+theme_override_fonts/font = ExtResource("2_cy5n3")
+theme_override_font_sizes/font_size = 30
+
+[connection signal="pressed" from="Back" to="." method="_on_button_pressed"]
