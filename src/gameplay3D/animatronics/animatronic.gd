@@ -82,7 +82,8 @@ func _show_pose() -> void:
 		
 func _play_step_sound() -> void:
 	if location in NEAR_LOCATIONS and step_sound_3d:
-		step_sound_3d.global_position = _poses[location].global_position
+		if _poses.has(location):
+			step_sound_3d.global_position = _poses[location].global_position
 		step_sound_3d.play()
 	elif step_sound:
 		step_sound.volume_db = _get_step_sound_db_distance()
