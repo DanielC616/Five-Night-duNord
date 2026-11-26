@@ -3,7 +3,8 @@ extends Node3D
 
 signal turned_on
 signal turned_off
-signal beam_hit(collider: Object)
+signal beam_hit(collider: Object) #if you see this, its an error of the editor
+# beam_hit IS being used by Paco's AI
 signal shine_started
 signal shine_stopped
 

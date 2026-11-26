@@ -51,7 +51,7 @@ func _move_to(new_location:CameraID.Id) -> void:
 	_show_pose()
 	_play_step_sound()
 	moved.emit(old_location, new_location)
-	print("I've moved from"+str(old_location)+str(new_location))
+
 
 
 func enter_office() -> void:

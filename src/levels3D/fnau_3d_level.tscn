@@ -1691,6 +1691,7 @@ autoplay = true
 
 [node name="Jumpscare" type="AudioStreamPlayer" parent="Audio" unique_id=1959882717]
 stream = ExtResource("71_n1dhv")
+volume_db = -3.0
 
 [node name="StepSound" type="AudioStreamPlayer" parent="Audio" unique_id=1471742575]
 stream = ExtResource("72_5hxsp")
