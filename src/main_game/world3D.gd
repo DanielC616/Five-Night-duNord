@@ -51,3 +51,8 @@ func _on_fifth_night_pressed() -> void:
 func _on_settings_pressed() -> void:
 	sounds.play_click()
 	SceneChanger.change_scene("res://src/main_game/Settings/Settings.tscn")
+
+
+func _on_controls_pressed() -> void:
+	sounds.play_click()
+	SceneChanger.change_scene("res://src/main_game/Settings/controlSettings.tscn")
