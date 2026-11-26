@@ -6,7 +6,7 @@ const ROUTES := {
 	CameraID.Id.CAM_4A: [CameraID.Id.CAM_4B, CameraID.Id.CAM_05, CameraID.Id.CAM_06],
 	CameraID.Id.CAM_05: [CameraID.Id.CAM_4A],
 	CameraID.Id.CAM_06: [CameraID.Id.CAM_4B],
-	CameraID.Id.CAM_4B: [CameraID.Id.CAM_06, CameraID.Id.LEFT_DOOR]
+	CameraID.Id.CAM_4B: [CameraID.Id.CAM_06, CameraID.Id.RIGHT_DOOR]
 }
  
 func _pick_next() -> CameraID.Id:

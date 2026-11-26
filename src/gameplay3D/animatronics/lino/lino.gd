@@ -35,7 +35,7 @@ const CHICA_ROUTES := {
 	CameraID.Id.CAM_4A: [CameraID.Id.CAM_4B, CameraID.Id.CAM_05, CameraID.Id.CAM_06],
 	CameraID.Id.CAM_05: [CameraID.Id.CAM_4A],
 	CameraID.Id.CAM_06: [CameraID.Id.CAM_4B],
-	CameraID.Id.CAM_4B: [CameraID.Id.CAM_06, CameraID.Id.LEFT_DOOR]
+	CameraID.Id.CAM_4B: [CameraID.Id.CAM_06, CameraID.Id.RIGHT_DOOR]
 }
 
 # Pimenton
@@ -148,8 +148,11 @@ func _location_valid_for_mode() -> bool:
 func _recover() -> void:
 	kill_timer.stop()
 	grace_timer.stop()
-	_move_to(_start_for(current_mode))
-
+	var home := _start_for(current_mode)
+	if home == location:
+		push_warning("Lino: start %s is not valid for mode %s" % [home, Mode.keys()[current_mode]])
+		return
+	_move_to(home)
 
 
 func _is_busy() -> bool:

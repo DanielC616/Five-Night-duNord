@@ -407,15 +407,16 @@ id = 8
 spot_range = 5.762
 
 [node name="CAM_07" type="Camera3D" parent="CameraSystemViewPort" unique_id=1284247374]
-transform = Transform3D(0.7066074, -0.24327005, 0.664474, 0.020368762, 0.945649, 0.32455054, -0.70731264, -0.21579528, 0.67315775, -14.143784, 2.868518, -26.901365)
+transform = Transform3D(0.7066074, -0.24327005, 0.664474, 0.020368762, 0.945649, 0.32455054, -0.70731264, -0.21579528, 0.67315775, -15.399059, 2.8, -26.8)
+environment = ExtResource("4_capsn")
 script = ExtResource("6_kjb1p")
 id = 9
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CameraSystemViewPort/CAM_07" unique_id=1760259829]
 light_color = Color(0.9612712, 0.890322, 0.7622322, 1)
-light_energy = 3.364
-spot_range = 3.268
-spot_attenuation = 2.14
+light_energy = 5.5
+spot_range = 18.0
+spot_attenuation = 0.5
 
 [node name="CAM_09" type="Camera3D" parent="CameraSystemViewPort" unique_id=1324209636]
 transform = Transform3D(-0.50678134, 0, 0.8620747, 0, 1, 0, -0.8620747, 0, -0.50678134, 4.029461, 2.5230744, -35.439854)
@@ -1268,6 +1269,7 @@ step_sound = NodePath("../../Audio/StepSound")
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/Lino" unique_id=2124504771]
 wait_time = 4.2
+autostart = true
 
 [node name="KillTimer" type="Timer" parent="Animatronics/Lino" unique_id=1365100717]
 one_shot = true
@@ -1555,10 +1557,10 @@ ui = NodePath("../../UI")
 process_mode = 3
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1010665)
 script = ExtResource("44_n5p72")
-camera = NodePath("Camera3D")
-sound = NodePath("../../../Audio/Jumpscare")
 duration = null
 shake_strength = null
+camera = NodePath("Camera3D")
+sound = NodePath("../../../Audio/Jumpscare")
 metadata/_custom_type_script = "uid://dm82xgeowcglm"
 
 [node name="CharactersContainer" type="Node3D" parent="GameSystems/JumpScareController/JumpscareRig" unique_id=181085600]

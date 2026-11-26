@@ -13,6 +13,8 @@ func _ready() -> void:
 		cameras[cam.id] = cam
 		_set_light(cam, false)
 
+	active_cam = cameras.get(CameraID.Id.CAM_01)
+
 	if not monitor:
 		monitor = get_node_or_null("../MonitorController") as MonitorController
 	if monitor:
