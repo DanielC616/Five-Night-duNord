@@ -5,7 +5,7 @@ extends Node2D
 @onready var sifth_night: Button = $"CanvasLayer/HBox1/6th_Night"
 @onready var settings: Button = $CanvasLayer/HBox2/Settings
 @onready var controls: Button = $CanvasLayer/HBox2/Controls
-@onready var fifth_night: Button = $"CanvasLayer/HBox2/5th_Night"
+@onready var fifth_night: Button = $"CanvasLayer/HBox1/5th_Night"
 
 #For UI Click sound effect and more
 var sounds: Sounds
