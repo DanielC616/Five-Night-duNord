@@ -86,4 +86,5 @@ autoplay = true
 stream = ExtResource("6_5qdex")
 
 [connection signal="pressed" from="CanvasLayer/6th_Night" to="." method="_on_sixth_night_pressed"]
+[connection signal="pressed" from="CanvasLayer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/5th_Night" to="." method="_on_fifth_night_pressed"]

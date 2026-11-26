@@ -7,15 +7,22 @@ extends Node2D
 @onready var settings: Button = $CanvasLayer/Settings
 @onready var fifth_night: Button = $"CanvasLayer/5th_Night"
 
+#For UI Click sound effect and more
+var sounds: Sounds
+const SOUNDS_SCENE := preload("res://src/main_game/sounds.tscn")
 
 
 
 func _ready() -> void:
+	
+	sounds = SOUNDS_SCENE.instantiate()
+	add_child(sounds)
+	
 	new_game_b.pressed.connect(_on_new_game_pressed)
 	continue_b.pressed.connect(start_game)
 
 func start_game() -> void:
-	_sound_effect()
+	sounds.play_click()
 	SceneChanger.change_scene("res://src/levels3D/fnau_3d_level.tscn")
 	
 func _on_new_game_pressed() -> void:
@@ -23,22 +30,24 @@ func _on_new_game_pressed() -> void:
 	PlayerData.beat_game = false
 	PlayerData.beat6 = false
 	PlayerData.save()
-	_sound_effect()
+	sounds.play_click()
 	SceneChanger.change_scene("res://src/levels2D/control.tscn")
 
 
 func _on_sixth_night_pressed() -> void:
 	if PlayerData.beat_game == true:
 		PlayerData.level = 6
-		_sound_effect()
+		sounds.play_click()
 		start_game()
 
 
 func _on_fifth_night_pressed() -> void:
 	if PlayerData.beat_game == true:
 		PlayerData.level = 5
-		_sound_effect()
+		sounds.play_click()
 		start_game()
 
-func _sound_effect() -> void:
-	$Click.play()
+
+func _on_settings_pressed() -> void:
+	sounds.play_click()
+	SceneChanger.change_scene("res://src/main_game/Settings/Settings.tscn")
