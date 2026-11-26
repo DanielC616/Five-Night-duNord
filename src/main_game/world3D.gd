@@ -33,6 +33,7 @@ func _on_sixth_night_pressed() -> void:
 		_sound_effect()
 		start_game()
 
+
 func _on_fifth_night_pressed() -> void:
 	if PlayerData.beat_game == true:
 		PlayerData.level = 5

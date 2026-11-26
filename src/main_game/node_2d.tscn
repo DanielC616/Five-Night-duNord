@@ -5,7 +5,9 @@
 [ext_resource type="FontFile" uid="uid://dxwgvd5kou30h" path="res://assets/fonts/BetterVCR 25.09.ttf" id="3_w23vr"]
 [ext_resource type="AudioStream" uid="uid://dm5vsflw3jn7x" path="res://assets/audio/music/distorted_reality_mx_1_loop.wav" id="4_2nu2l"]
 [ext_resource type="Script" uid="uid://bim6s00r1mdkc" path="res://src/main_game/new_game.gd" id="4_w23vr"]
+[ext_resource type="Script" uid="uid://k55okfo8icr7" path="res://src/levels2D/6_th_night.gd" id="5_3tt82"]
 [ext_resource type="AudioStream" uid="uid://cyujkupa76ixk" path="res://assets/audio/sfx/ui/ui_click_mx_2.ogg" id="6_5qdex"]
+[ext_resource type="Script" uid="uid://d1vhk18utkq1x" path="res://src/levels2D/5_th_night.gd" id="6_vfnub"]
 
 [node name="main_game" type="Node2D" unique_id=1205428173]
 script = ExtResource("1_78fwv")
@@ -52,9 +54,11 @@ offset_left = 58.0
 offset_top = 474.0
 offset_right = 282.0
 offset_bottom = 528.0
+theme_override_colors/font_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
 theme_override_fonts/font = ExtResource("3_w23vr")
 theme_override_font_sizes/font_size = 32
 text = "6th Night"
+script = ExtResource("5_3tt82")
 
 [node name="Settings" type="Button" parent="CanvasLayer" unique_id=106501629]
 offset_left = 918.0
@@ -72,6 +76,7 @@ offset_bottom = 465.0
 theme_override_fonts/font = ExtResource("3_w23vr")
 theme_override_font_sizes/font_size = 32
 text = "5th Night"
+script = ExtResource("6_vfnub")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1051379479]
 stream = ExtResource("4_2nu2l")
