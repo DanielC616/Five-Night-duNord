@@ -12,6 +12,6 @@ func set_active(active: bool) -> void:
 	if animation_player == null:
 		return
 	if active:
-		animation_player.play(animation_name)
+		animation_player.play()
 	else:
 		animation_player.stop()
