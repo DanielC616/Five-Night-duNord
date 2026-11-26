@@ -5,6 +5,7 @@ signal flashed(camera: CameraID.Id)
 
 @export var switcher: CameraSwitcher
 @export var cooldown_manager: FlashCooldownManager
+@export var sound:AudioStreamPlayer
 
 var is_disabled: bool = false
 
@@ -21,3 +22,4 @@ func trigger() -> void:
 	
 	cooldown_manager.trigger_cooldown()
 	flashed.emit(_current_cam)
+	sound.play()

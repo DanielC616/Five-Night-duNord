@@ -7,6 +7,7 @@ extends Animatronic
 @export var flashlight: FlashLight
 @export var light_zone: Area3D
 @export var camera_flash: CameraFlash
+@export var stinger:AudioStreamPlayer
 @export var screamer:AudioStreamPlayer
 
 var phases := PhaseList.new()
@@ -34,11 +35,12 @@ func _on_opportunity() -> void:
 	if spots.is_empty():
 		return
 	attacking = true
+	screamer.play()
 	_move_to(spots.pick_random())
 	kill_timer.start()
 
-func _on_phase_changed(phase: int) -> void:
-	screamer.play()
+func _on_phase_changed(_phase: int) -> void:
+	stinger.play()
 
 func _on_flashed(camera: CameraID.Id) -> void:
 	if attacking and location == camera:

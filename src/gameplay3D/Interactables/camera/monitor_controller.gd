@@ -7,6 +7,8 @@ signal closing
 signal closed
 
 @export var sprite: AnimatedSprite2D
+@onready var audio1: AudioStreamPlayer = $AudioStreamPlayer
+@onready var audio2: AudioStreamPlayer = $AudioStreamPlayer2
 
 var is_open:bool = false
 var _busy:bool = false
@@ -30,12 +32,14 @@ func toggle() -> void:
 		opening.emit()
 		sprite.show()
 		sprite.play()
+		audio1.play()
 		await sprite.animation_finished
 		is_open = true
 		opened.emit()
 	else:
 		closing.emit()
 		sprite.play_backwards()
+		audio2.play()
 		await sprite.animation_finished
 		sprite.hide()
 		is_open = false

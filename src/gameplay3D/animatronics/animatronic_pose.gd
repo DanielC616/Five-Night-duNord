@@ -23,6 +23,8 @@ func set_active(active: bool) -> void:
 					anim_name = a
 					break
 			animation_player.play(anim_name)
+			animation_player.seek(animation_player.current_animation_length, true)
+			animation_player.pause()
 		else:
 			animation_player.play()
 	else:

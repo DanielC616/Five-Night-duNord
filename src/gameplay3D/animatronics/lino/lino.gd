@@ -5,6 +5,12 @@ enum Mode { PIZZA, HOTDOG, STALKER, DRAGON }
 
 signal mode_changed(new_mode: Mode)
 
+
+@onready var stinger_player: AudioStreamPlayer = $AudioStreamPlayer
+
+@export var stingers: Dictionary[Lino.Mode, AudioStream]
+
+
 # -----Rutas------
 
 const DOORS: Array[CameraID.Id] = [CameraID.Id.LEFT_DOOR, CameraID.Id.RIGHT_DOOR]
@@ -135,6 +141,10 @@ func _switch_mode(hide_dice := true) -> void:
 	var others: Array = Mode.values().filter(func(m): return m != current_mode)
 	current_mode = others.pick_random()
 	_opps_in_mode = 0
+	if stingers.has(current_mode):
+		stinger_player.stream = stingers[current_mode]
+		stinger_player.play()
+
 	mode_changed.emit(current_mode)
 
 
