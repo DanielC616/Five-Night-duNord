@@ -15,6 +15,7 @@ func _ready() -> void:
 	
 	monitor.opened.connect(show)
 	monitor.closing.connect(hide)
+	monitor.closed.connect(hide)
 	
 	for button: CameraButton in find_children("*", "CameraButton"):
 		button.camera_selected.connect(camera_selected.emit)

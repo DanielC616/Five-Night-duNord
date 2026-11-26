@@ -95,14 +95,14 @@ func set_ai_level(new_level:int):
 func _get_step_sound_db_distance() -> float:
 	match location:
 		CameraID.Id.CAM_09, CameraID.Id.CAM_10, CameraID.Id.CAM_11:
-			return -18.0
+			return -4.0
 		CameraID.Id.CAM_01, CameraID.Id.CAM_2A, CameraID.Id.CAM_2B, \
 		CameraID.Id.CAM_07, CameraID.Id.CAM_3A, \
 		CameraID.Id.CAM_4A, CameraID.Id.CAM_05:
-			return -14.0
+			return 0.0
 		CameraID.Id.CAM_3B, CameraID.Id.CAM_4B, CameraID.Id.CAM_06:
-			return -10.0
+			return 4.0
 		CameraID.Id.OFFICE:
-			return -6.0
-	return -8.0   # para las puertas, ventanas y demás
+			return 8.0
+	return 2.0   # para las puertas, ventanas y demás
 @abstract func _on_opportunity() -> void

@@ -46,4 +46,14 @@ func disable() -> void:
 	if is_open:
 		toggle()
 	_disabled = true
+
+func force_close() -> void:
+	_disabled = true
+	_busy = false
+	is_open = false
+	if sprite:
+		sprite.stop()
+		sprite.hide()
+	closed.emit()
+
 	

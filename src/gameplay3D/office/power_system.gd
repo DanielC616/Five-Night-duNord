@@ -24,8 +24,6 @@ func change_usage(stacks: int) -> void:
 	usage_changed.emit(usage)
 	#print for debug
 	#little comment, it worked (only monitor for now)
-	print("power usage has been changed")
-	print(usage)
 
 
 func _ready() -> void:
@@ -44,11 +42,8 @@ func _process(delta: float) -> void:
 		return
 	
 	power = maxf(0.0,power-(base_drain + usage * drain_per_stack) * delta)
-	var percentage = _calculate_power_percentage(power)
 	_emit_power_state()
-	print(power)
 
-	
 
 func _calculate_power_percentage(val_power:float) -> int:
 	return roundi((val_power/initial_power)*100)

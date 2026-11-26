@@ -9,9 +9,21 @@ extends Node3D
 
 func set_active(active: bool) -> void:
 	visible = active
-	if animation_player == null:
+	if not animation_player:
+		animation_player = find_child("AnimationPlayer*", true, false) as AnimationPlayer
+	if not animation_player:
 		return
+
 	if active:
-		animation_player.play()
+		var anim_list := animation_player.get_animation_list()
+		if not anim_list.is_empty():
+			var anim_name: String = anim_list[0]
+			for a in anim_list:
+				if a != "RESET" and not a.ends_with("/RESET"):
+					anim_name = a
+					break
+			animation_player.play(anim_name)
+		else:
+			animation_player.play()
 	else:
 		animation_player.stop()
