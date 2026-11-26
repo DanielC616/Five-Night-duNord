@@ -2,23 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chq3gulic7fp3"
-path="res://.godot/imported/PimentonRiggedV2_5.png-857cf590fa3e85266e5989ddc9b62609.ctex"
+uid="uid://b6hrb6mb35uhp"
+path.s3tc="res://.godot/imported/PimentonRiggedV3_3.png-abb504c70b9f43342271d7d64d08717a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "3f62fb4cf77fb858f7c3e9c6a61b957c"
+"md5": "0d3f4d6d813adadfbc47fc92b3e09a8f"
 }
 
 [deps]
 
-source_file="res://assets/characters3D/animatronics/pimenton/PimentonRiggedV2_5.png"
-dest_files=["res://.godot/imported/PimentonRiggedV2_5.png-857cf590fa3e85266e5989ddc9b62609.ctex"]
+source_file="res://assets/characters3D/animatronics/pimenton/PimentonRiggedV3_3.png"
+dest_files=["res://.godot/imported/PimentonRiggedV3_3.png-abb504c70b9f43342271d7d64d08717a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

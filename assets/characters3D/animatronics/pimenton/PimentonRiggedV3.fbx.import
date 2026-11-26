@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://covb5vkeyfqys"
-path="res://.godot/imported/PimentonRiggedV2.fbx-64a7b911eeda888f2298b9b16a30697d.scn"
+uid="uid://ch8tve2w3comm"
+path="res://.godot/imported/PimentonRiggedV3.fbx-840f3a7dc7162ae57cc61111bd75ac3a.scn"
 
 [deps]
 
-source_file="res://assets/characters3D/animatronics/pimenton/PimentonRiggedV2.fbx"
-dest_files=["res://.godot/imported/PimentonRiggedV2.fbx-64a7b911eeda888f2298b9b16a30697d.scn"]
+source_file="res://assets/characters3D/animatronics/pimenton/PimentonRiggedV3.fbx"
+dest_files=["res://.godot/imported/PimentonRiggedV3.fbx-840f3a7dc7162ae57cc61111bd75ac3a.scn"]
 
 [params]
 
@@ -42,6 +42,7 @@ materials/extract_path=""
 _subresources={
 "nodes": {
 "PATH:Armature/Skeleton3D": {
+"rest_pose/selected_animation": "Armature|mixamo_com",
 "retarget/bone_map": Resource("uid://lfd7ofr1lger", "res://assets/characters3D/animatronics/new_bone_map.tres")
 }
 }

@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b16dk7823dugc"
-path.s3tc="res://.godot/imported/PimentonRiggedV2_1.png-031e628eadae3cd311bc7d05d754c0f3.s3tc.ctex"
+uid="uid://bijcas1j180er"
+path.s3tc="res://.godot/imported/PimentonRiggedV3_0.png-c0f8198c4e3f24c56ea2a9d752fb9a97.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "d7be18501592b12c290cdfdb8334e0e8"
+"md5": "5008b917dd36acb2764f0f08ce42a1c4"
 }
 
 [deps]
 
-source_file="res://assets/characters3D/animatronics/pimenton/PimentonRiggedV2_1.png"
-dest_files=["res://.godot/imported/PimentonRiggedV2_1.png-031e628eadae3cd311bc7d05d754c0f3.s3tc.ctex"]
+source_file="res://assets/characters3D/animatronics/pimenton/PimentonRiggedV3_0.png"
+dest_files=["res://.godot/imported/PimentonRiggedV3_0.png-c0f8198c4e3f24c56ea2a9d752fb9a97.s3tc.ctex"]
 
 [params]
 
