@@ -9,11 +9,13 @@ extends Node2D
 
 
 
+
 func _ready() -> void:
 	new_game_b.pressed.connect(_on_new_game_pressed)
 	continue_b.pressed.connect(start_game)
 
 func start_game() -> void:
+	_sound_effect()
 	SceneChanger.change_scene("res://src/levels3D/fnau_3d_level.tscn")
 	
 func _on_new_game_pressed() -> void:
@@ -21,15 +23,22 @@ func _on_new_game_pressed() -> void:
 	PlayerData.beat_game = false
 	PlayerData.beat6 = false
 	PlayerData.save()
+	_sound_effect()
 	SceneChanger.change_scene("res://src/levels2D/control.tscn")
 
 
 func _on_sixth_night_pressed() -> void:
 	if PlayerData.beat_game == true:
 		PlayerData.level = 6
+		_sound_effect()
 		start_game()
+
 
 func _on_fifth_night_pressed() -> void:
 	if PlayerData.beat_game == true:
 		PlayerData.level = 5
+		_sound_effect()
 		start_game()
+
+func _sound_effect() -> void:
+	$Click.play()

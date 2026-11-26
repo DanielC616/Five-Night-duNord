@@ -889,7 +889,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42471123, 0, -1.5798211)
 "libraries/zombie attack" = ExtResource("43_dkcnw")
 
 [node name="Cam_2A" type="Node3D" parent="Animatronics/Pizza" unique_id=866156614]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -7.513867, 1.2439213, -30.814676)
+transform = Transform3D(0.7479892, 0, 0.05488299, 0, 0.75, 0, -0.05488299, 0, 0.7479892, -8.956644, 1.2439213, -30.814676)
 script = ExtResource("47_0du4q")
 id = 1
 metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
@@ -1026,7 +1026,7 @@ metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
 
 [node name="Cam_2A" type="Node3D" parent="Animatronics/Paco" unique_id=1433153068]
-transform = Transform3D(0.8317743, 0, -0.55511403, 0, 1, 0, 0.55511403, 0, 0.8317743, -0.9336068, 0.55965465, -30.395367)
+transform = Transform3D(0.6478776, 0, -0.76174456, 0, 1, 0, 0.76174456, 0, 0.6478776, -2.0006397, 0.55965465, -30.395367)
 script = ExtResource("47_0du4q")
 id = 1
 metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
@@ -1156,6 +1156,104 @@ surface_material_override/0 = SubResource("StandardMaterial3D_c7bbg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1891396, 0.1267004, 0.17801023)
 omni_range = 1.0
 omni_attenuation = 0.096
+
+[node name="Cam_2B" type="Node3D" parent="Animatronics/Lino" unique_id=94607819]
+transform = Transform3D(0.90480286, 0, 0.4258306, 0, 1, 0, -0.4258306, 0, 0.90480286, 4.1511517, 0.6863444, -30.469671)
+script = ExtResource("47_0du4q")
+id = 2
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_2B" unique_id=826768916 instance=ExtResource("42_exeyv")]
+
+[node name="Cam_2A" type="Node3D" parent="Animatronics/Lino" unique_id=1025258422]
+transform = Transform3D(0.96493137, 0, -0.26250237, 0, 1, 0, 0.26250237, 0, 0.96493137, -3.0963633, 0.7725549, -30.262054)
+script = ExtResource("47_0du4q")
+id = 1
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_2A" unique_id=1009795110 instance=ExtResource("42_exeyv")]
+
+[node name="Cam_3A" type="Node3D" parent="Animatronics/Lino" unique_id=1078582110]
+transform = Transform3D(0.9893943, 0, -0.14525428, 0, 1, 0, 0.14525428, 0, 0.9893943, -7.103888, 0.7441651, -18.642044)
+script = ExtResource("47_0du4q")
+id = 3
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_3A" unique_id=827540772 instance=ExtResource("42_exeyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7556677, 0, 0.38781643)
+
+[node name="Cam_3B" type="Node3D" parent="Animatronics/Lino" unique_id=712964846]
+transform = Transform3D(0.23509938, 0, 0.7646753, 0, 0.8, 0, -0.7646753, 0, 0.23509938, -6.2931285, 0.7217779, -7.337189)
+script = ExtResource("47_0du4q")
+id = 4
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_3B" unique_id=1815998189 instance=ExtResource("42_exeyv")]
+
+[node name="Cam_4A" type="Node3D" parent="Animatronics/Lino" unique_id=127371730]
+transform = Transform3D(0.19579981, 0, -0.980644, 0, 1, 0, 0.980644, 0, 0.19579981, 7.529274, 0.6985359, -17.828724)
+script = ExtResource("47_0du4q")
+id = 5
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_4A" unique_id=122933990 instance=ExtResource("42_exeyv")]
+
+[node name="Cam_4B" type="Node3D" parent="Animatronics/Lino" unique_id=361116952]
+transform = Transform3D(0.6924911, 0, 0.4005697, 0, 0.79999995, 0, -0.4005697, 0, 0.6924911, 7.3687415, 0.71869636, -7.9538207)
+script = ExtResource("47_0du4q")
+id = 6
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_4B" unique_id=158974700 instance=ExtResource("42_exeyv")]
+
+[node name="Cam_05" type="Node3D" parent="Animatronics/Lino" unique_id=1632796280]
+transform = Transform3D(0.7906917, 0, -0.6122148, 0, 1, 0, 0.6122148, 0, 0.7906917, 13.937759, 0.6726748, -26.191774)
+script = ExtResource("47_0du4q")
+id = 7
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_05" unique_id=1505422823 instance=ExtResource("42_exeyv")]
+
+[node name="Cam_06" type="Node3D" parent="Animatronics/Lino" unique_id=1791695423]
+transform = Transform3D(0.4789689, 0, 0.87783194, 0, 1, 0, -0.87783194, 0, 0.4789689, 15.107762, 0.7262733, -6.5020313)
+script = ExtResource("47_0du4q")
+id = 8
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_06" unique_id=494772269 instance=ExtResource("42_exeyv")]
+
+[node name="Cam_07" type="Node3D" parent="Animatronics/Lino" unique_id=2023809220]
+transform = Transform3D(0.66097236, 0, 0.75041026, 0, 1, 0, -0.75041026, 0, 0.66097236, -15.830945, 0.74623907, -28.852505)
+script = ExtResource("47_0du4q")
+id = 9
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_07" unique_id=1488291340 instance=ExtResource("42_exeyv")]
+
+[node name="Left_door" type="Node3D" parent="Animatronics/Lino" unique_id=1737968471]
+transform = Transform3D(-0.18900628, 0, 0.87992984, 0, 0.9, 0, -0.87992984, 0, -0.18900628, -4.1625504, 0.67013144, -0.70988727)
+script = ExtResource("47_0du4q")
+id = 13
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Left_door" unique_id=1013478184 instance=ExtResource("42_exeyv")]
+
+[node name="Right_door" type="Node3D" parent="Animatronics/Lino" unique_id=128405780]
+transform = Transform3D(-0.08642754, 0, -0.8958405, 0, 0.9, 0, 0.8958405, 0, -0.08642754, 3.4193907, 0.6997496, -0.66417694)
+script = ExtResource("47_0du4q")
+id = 14
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Right_door" unique_id=1994300341 instance=ExtResource("42_exeyv")]
+
+[node name="Window" type="Node3D" parent="Animatronics/Lino" unique_id=487268494]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, -6.2260785)
+script = ExtResource("47_0du4q")
+id = 16
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Window" unique_id=971173852 instance=ExtResource("42_exeyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70066583, 0)
 
 [node name="HotDog" type="Node" parent="Animatronics" unique_id=354898434 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("69_8v2he")
