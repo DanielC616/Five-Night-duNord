@@ -1075,6 +1075,15 @@ transform = Transform3D(-0.16833976, 0, -0.98572904, 0, 1, 0, 0.98572904, 0, -0.
 [node name="PacoRigged" parent="Animatronics/Paco/JumpscareRig" unique_id=914474028 instance=ExtResource("53_tgoun")]
 transform = Transform3D(-9.1239286e-05, 0, -0.007999479, 0, 0.008, 0, 0.007999479, 0, -9.1239286e-05, 1.3543814, -1.801528, -0.053965054)
 
+[node name="Window" type="Node3D" parent="Animatronics/Paco" unique_id=127607763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56646, -6.236345)
+script = ExtResource("47_0du4q")
+id = 16
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="PacoRigged" parent="Animatronics/Paco/Window" unique_id=1131615471 instance=ExtResource("53_tgoun")]
+transform = Transform3D(0.008, 0, 0, 0, 0.008, 0, 0, 0, 0.008, 0, 0, 0)
+
 [node name="Pimenton" type="Node" parent="Animatronics" unique_id=196113768 node_paths=PackedStringArray("kill_timer", "dice_ui", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("52_pyvts")
 kill_timer = NodePath("KillTimer")
