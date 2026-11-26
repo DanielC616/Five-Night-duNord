@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var flash_light_controller: Node3D = %FlashLightController
 @export var monitor:MonitorController
+@onready var camera: Camera3D = $head/Camera3D
 
 
 const SPEED = 5.0
@@ -9,6 +10,7 @@ const JUMP_VELOCITY = 4.5
 
 
 func _ready() -> void:
+	camera.fov = FOV_Setting.fov
 	if monitor:
 		monitor.opening.connect(_on_monitor_opening)
 		monitor.closed.connect(set_active.bind(true))
