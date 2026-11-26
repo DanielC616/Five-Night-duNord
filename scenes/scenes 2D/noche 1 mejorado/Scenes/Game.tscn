@@ -6332,6 +6332,8 @@ script = ExtResource("22_33g57")
 
 [node name="Hud" parent="SubViewport/Game2" unique_id=592384955 instance=ExtResource("4_er5pk")]
 
+[node name="Square" parent="SubViewport/Game2" unique_id=1002100927 instance=ExtResource("22_xfeyn")]
+
 [node name="Objects" type="Node2D" parent="SubViewport/Game2" unique_id=1703756781]
 
 [node name="Tree" type="Node2D" parent="SubViewport/Game2/Objects" unique_id=1958300784]
@@ -6404,8 +6406,6 @@ position = Vector2(-1064.9999, -250.99998)
 [node name="Player" parent="SubViewport/Game2" unique_id=1067602157 instance=ExtResource("1_00254")]
 z_index = 3
 position = Vector2(430, 226)
-
-[node name="Square" parent="SubViewport/Game2" unique_id=1002100927 instance=ExtResource("22_xfeyn")]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1389614964]
 material = SubResource("ShaderMaterial_mrjva")
