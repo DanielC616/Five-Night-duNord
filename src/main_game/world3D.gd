@@ -1,11 +1,12 @@
 extends Node2D
 
-@onready var new_game_b: Button = $CanvasLayer/New_game
-@onready var continue_b: Button = $CanvasLayer/Continue
-@onready var sifth_night: Button = $"CanvasLayer/6th_Night"
+@onready var new_game_b: Button = $CanvasLayer/HBox1/New_game
+@onready var continue_b: Button = $CanvasLayer/HBox1/Continue
+@onready var sifth_night: Button = $"CanvasLayer/HBox1/6th_Night"
 @onready var custom_night: Button = $CanvasLayer/Custom_night
-@onready var settings: Button = $CanvasLayer/Settings
-@onready var fifth_night: Button = $"CanvasLayer/5th_Night"
+@onready var settings: Button = $CanvasLayer/HBox2/Settings
+@onready var controls: Button = $CanvasLayer/HBox2/Controls
+@onready var fifth_night: Button = $"CanvasLayer/HBox2/5th_Night"
 
 #For UI Click sound effect and more
 var sounds: Sounds
