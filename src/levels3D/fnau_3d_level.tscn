@@ -1339,6 +1339,33 @@ metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
 [node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Window" unique_id=971173852 instance=ExtResource("42_exeyv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70066583, 0)
 
+[node name="Oficina" type="Node3D" parent="Animatronics/Lino" unique_id=550375606]
+transform = Transform3D(0.9228585, 0, 0.3851391, 0, 1, 0, -0.3851391, 0, 0.9228585, -1.0063924, -0.06315839, -4.034256)
+script = ExtResource("47_0du4q")
+id = 15
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Oficina" unique_id=1064336581 instance=ExtResource("42_exeyv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70066583, 0)
+
+[node name="Cam_09" type="Node3D" parent="Animatronics/Lino" unique_id=1573580462]
+transform = Transform3D(-0.10783992, 0, -0.9941683, 0, 1, 0, 0.9941683, 0, -0.10783992, -1.1189294, -0.029904842, -34.587387)
+script = ExtResource("47_0du4q")
+id = 10
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_09" unique_id=1046299412 instance=ExtResource("42_exeyv")]
+transform = Transform3D(0.97703505, 0, -0.21307883, 0, 1, 0, 0.21307883, 0, 0.97703505, 0, 0.70066583, 0)
+
+[node name="Cam_10" type="Node3D" parent="Animatronics/Lino" unique_id=535422479]
+transform = Transform3D(-0.10783992, 0, -0.9941683, 0, 1, 0, 0.9941683, 0, -0.10783992, -1.1189294, 0, -54.184883)
+script = ExtResource("47_0du4q")
+id = 11
+metadata/_custom_type_script = "uid://d0ldtpwbrxmba"
+
+[node name="AnimatronicBaseTemplateONEOBJECT11" parent="Animatronics/Lino/Cam_10" unique_id=95508704 instance=ExtResource("42_exeyv")]
+transform = Transform3D(0.97703505, 0, -0.21307883, 0, 1, 0, 0.21307883, 0, 0.97703505, 0, 0.70066583, 0)
+
 [node name="HotDog" type="Node" parent="Animatronics" unique_id=354898434 node_paths=PackedStringArray("office", "monitor", "grace_timer", "kill_timer", "move_timer", "step_sound", "jumpscare_rig")]
 script = ExtResource("69_8v2he")
 office = NodePath("../../GameSystems/OfficeManager")
