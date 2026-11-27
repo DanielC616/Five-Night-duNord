@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://cqyorxiltmkud" path="res://scenes/scenes 2D/noche 3/scenes/timer.gd" id="9_fall2"]
 [ext_resource type="Script" uid="uid://dmnw23juk62vc" path="res://scenes/scenes 2D/noche 3/scenes/areas_manager.gd" id="10_gwpsx"]
 [ext_resource type="PackedScene" uid="uid://dyugjw1s573ef" path="res://scenes/scenes 2D/noche 3/scenes/square3.tscn" id="13_50k5i"]
-[ext_resource type="AudioStream" uid="uid://5nbxniw61blc" path="res://scenes/scenes 2D/noche 3/music/Ambientacion_Minijuego_2.ogg" id="14_et1ro"]
+[ext_resource type="AudioStream" uid="uid://5nbxniw61blc" path="res://assets/audio/music/Ambientacion_Minijuego_2.ogg" id="14_et1ro"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_ftgux"]
 viewport_path = NodePath("SubViewport")
