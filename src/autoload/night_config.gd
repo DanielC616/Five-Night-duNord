@@ -3,7 +3,7 @@ extends Node
 # AI level 0 = inactive, 20 = max aggression
 const NIGHTS := {
 	1: {"pizza": 2,  "hotdog": 1, "paco": 0, "pimenton": 0, "lino": 0},
-	2: {"pizza": 0,  "hotdog": 5, "paco": 2, "pimenton": 2, "lino": 0},
+	2: {"pizza": 1,  "hotdog": 5, "paco": 2, "pimenton": 2, "lino": 0},
 	3: {"pizza": 2,  "hotdog": 4, "paco": 6, "pimenton": 4, "lino": 0},
 	4: {"pizza": 5,  "hotdog": 7, "paco": 5, "pimenton": 0, "lino": 0},
 	5: {"pizza": 10,  "hotdog": 12, "paco": 6, "pimenton": 10, "lino": 0},
@@ -37,14 +37,16 @@ func get_bumps(hour: int) -> Dictionary:
 	return HOURLY_BUMPS.get(hour, {})
 
 const PASSIVE_DRAIN_TIME := {
-	1:89.0,
-	2:6.0,
-	3:5.0,
-	4:4.0,
+	1: 18.0,
+	2: 12.0,
+	3: 9.5,
+	4: 8.0,
+	5: 7.0,
+	6: 6.5,
 }
 
 func get_passive_drain_time(night:int) -> float:
-	return PASSIVE_DRAIN_TIME.get(night,4.0)
+	return PASSIVE_DRAIN_TIME.get(night, 6.5)
 
 
 const PHONE_CALLS := {

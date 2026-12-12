@@ -1272,6 +1272,7 @@ wait_time = 4.2
 autostart = true
 
 [node name="KillTimer" type="Timer" parent="Animatronics/Lino" unique_id=1365100717]
+wait_time = 7.0
 one_shot = true
 
 [node name="GraceTimer" type="Timer" parent="Animatronics/Lino" unique_id=1619537638]
@@ -1455,11 +1456,14 @@ move_timer = NodePath("MoveTimer")
 step_sound = NodePath("../../Audio/StepSound")
 
 [node name="GraceTimer" type="Timer" parent="Animatronics/HotDog" unique_id=1279095356]
+one_shot = true
 
 [node name="MoveTimer" type="Timer" parent="Animatronics/HotDog" unique_id=888564267]
 wait_time = 5.0
 
 [node name="KillTimer" type="Timer" parent="Animatronics/HotDog" unique_id=2005858168]
+wait_time = 5.0
+one_shot = true
 
 [node name="Cam_01" type="Node3D" parent="Animatronics/HotDog" unique_id=660242781]
 transform = Transform3D(0.9690738, 0, -0.24677125, 0, 1, 0, 0.24677125, 0, 0.9690738, 35.454746, 4.1054096, -35.355537)
@@ -1549,7 +1553,7 @@ transform = Transform3D(-0.0028548632, 4.5759916e-05, -0.0074731307, -5.5215687e
 [node name="JumpScareController" type="Node" parent="GameSystems" unique_id=431876066 node_paths=PackedStringArray("animatronics", "monitor", "ui")]
 process_mode = 3
 script = ExtResource("39_ms0kf")
-animatronics = [NodePath("../../Animatronics/Pizza"), NodePath("../../Animatronics/LinoBlackout"), NodePath("../../Animatronics/Paco"), NodePath("../../Animatronics/Pimenton"), NodePath("../../Animatronics/HotDog")]
+animatronics = [NodePath("../../Animatronics/Pizza"), NodePath("../../Animatronics/LinoBlackout"), NodePath("../../Animatronics/Paco"), NodePath("../../Animatronics/Pimenton"), NodePath("../../Animatronics/HotDog"), NodePath("../../Animatronics/Lino")]
 monitor = NodePath("../CameraSystem/MonitorController")
 ui = NodePath("../../UI")
 
@@ -1635,7 +1639,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2551153, 0.6734928)
 
 [node name="PowerSystem" type="Node" parent="GameSystems" unique_id=1201524496]
 script = ExtResource("37_mid3t")
-base_drain = 0.05
 
 [node name="PassivePowerDrain" type="Timer" parent="GameSystems/PowerSystem" unique_id=433723704]
 wait_time = 10.0

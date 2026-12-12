@@ -5,8 +5,8 @@ signal power_changed (percent:int)
 signal usage_changed(stacks:int)
 signal power_out
 
-@export var base_drain:float = 0.1
-@export var drain_per_stack:float = 0.1
+@export var base_drain:float = 0.07
+@export var drain_per_stack:float = 0.07
 
 var initial_power:float = 100
 var power:float

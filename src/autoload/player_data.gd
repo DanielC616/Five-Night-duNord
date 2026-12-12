@@ -1,8 +1,8 @@
 extends Node
 
-var level:int = 2
+var level:int = 1
 #progress level es el maximo nivel alcanzado, entonces cargar un nivel diferente no lo avanza
-var progress_level:int = 2
+var progress_level:int = 1
 var beat_game:bool = false
 var beat6:bool = false
 

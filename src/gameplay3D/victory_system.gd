@@ -41,5 +41,5 @@ func change_time():
 func _apply_ai_bumps(h: int) -> void:
 	var bumps := NightConfig.get_bumps(h)
 	for anim in get_tree().get_nodes_in_group("animatronics"):
-		if bumps.has(anim.animatronic_id):
+		if anim.ai_level > 0 and bumps.has(anim.animatronic_id):
 			anim.set_ai_level(anim.ai_level + bumps[anim.animatronic_id])
